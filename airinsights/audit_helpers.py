@@ -13,10 +13,12 @@ Created on Mon Sep 14 15:20:39 2026
 
 import pandas as pd
 import numpy as np
-from airinsights.helpers import _validate_hourly
+from airinsights.helpers import _validate_hourly #TODO - add import of STANDARD_UNITS once helpers updated
 
+#TODO - remove after helpers update (Setting constant here temporarily)
+STANDARD_UNITS = {"mg/m3", "ug/m3", "ng/m3", "ppb", "ppm"}
 
-#-- Default QC threshold checks for audit_data_flagging()
+#-- Default QC thresholds for audit_data_flagging()
 
 # Range - invalid
 default_range_thresholds = {'BC':{'min':-400,'max':500000},'CO':{'min':0,'max':15},'NO2':{'min':-1,'max':500},
@@ -40,65 +42,71 @@ unrealistic_pollutant_comparisons = {'unr_ps':[['PM2_5','PM10'],['NO2','NOx'],['
 #-- Standard units for default thresholds
 default_threshold_units = {'BC':'ng/m3','CO':'ppm','NO2': 'ppb', 'NO': 'ppb', 'O3': 'ppb', 'PM2_5': 'ug/m3', 'PM10':'ug/m3','SO2': 'ppb','VOC': 'ppm'}
 
+# Min,max criteria per performance metric (for audit_performance_evaluation.py)
+performance_metric_criteria = {'R-squared':[0.7,1],'Slope':[0.65,1.35],'Intercept':[-5,5],'COD':[0,0.45]}
+
 #-- Converting units
-def _unit_conversions(x:int | float,unit:str,convert_unit:str,standard_pollutant:str | None = None):
+def _unit_conversions(x:int | float,unit:str,convert_unit:str,standard_pollutant:str = None):
     
     '''
-    Converts a unit to another unit (convert_unit). Available options are based on plausaible pollutant concentration units and defaults:
+    Converts a unit to another unit (convert_unit). 
     
-    ppm --> ug/m3 (CO ppm default) - standard_pollutant field is needed for these conversions
+    standard_pollutant is optional and should only be provided if ppb/ppm is being converted to ug/m3 or mg/m3
     
-    ppb --> ug/m3 (NO, NO2, SO2 ppb default) - standard_pollutant field is needed for these conversions
+    Available options are based on plausible pollutant concentration units and defaults:
     
-    ng/m3 --> ug/m3 (BC ng/m3 default)
+    ppm --> ug/m3 (CO ppm default) - standard_pollutant field is required
     
-    ug/m3 --> ng/m3 (PM2.5 and PM10 ug/m3 default)
-    
-    ppb --> ppm (NO, NO2, SO2 ppb default)
+    ppm --> mg/m3 (CO ppm default) - standard_pollutant field is required
     
     ppm --> ppb (CO, VOC ppm default)
     
-    Assumptions: gas-phase data will be provided in ppb, ppm, or ug/m3 and PM will be provided in ug/m3 or ng/m3.
+    ppb --> ug/m3 (NO, NO2, SO2 ppb default) - standard_pollutant field is required
+    
+    ppb --> mg/m3 (NO, NO2, SO2 ppb default) - standard_pollutant field is required
+    
+    ppb --> ppm (NO, NO2, SO2 ppb default)
+    
+    ug/m3 --> ng/m3 (PM2.5 and PM10 ug/m3 default)
+    
+    ng/m3 --> ug/m3 (BC ng/m3 default)
+    
+    Assumptions: gas-phase data is in ppb, ppm, ug/m3, or mg/m3 and BC and PM are in ug/m3 or ng/m3.
     
     '''
     
-    #-- Defining what unit pairs are related by a factor of 1000
-    mply_1000 = [['ug/m3','ng/m3'],['ppm','ppb']]
-    div_1000 = [['ng/m3','ug/m3'],['ppb','ppm']]
-    
+    non_standard_unit = set([unit,convert_unit]) - STANDARD_UNITS
+    if non_standard_unit:
+        raise ValueError(f"{', '.join(sorted(map(str,non_standard_unit)))} not in STANDARD_UNITS list. "
+                         f"Standard units are {', '.join(sorted(STANDARD_UNITS))}.")
+
     #-- Molecular weights (g/mol) for mass/volume concentration conversions (assumes volume of a mole of gas is 24.45 based on 25C and 1atm, also assumes NO2 mw for NOx)
-    #TODO - Do we need a mw input field for non standard pollutants (e.g., H2S)?
     mws = {'CO':28.01,'NO2':46.01,'NO':30.01,'NOx':46.01,'O3':48,'SO2':64.06}
+    non_mws = ['BC','PM1','PM2_5','PM10']
+    if (standard_pollutant is None) | (standard_pollutant in non_mws):
+        mw = np.nan
+    elif standard_pollutant not in mws.keys():
+        raise ValueError(f'{standard_pollutant} is not in list of standard gas-phase molecular weights.')
+    else:
+        mw = mws[standard_pollutant]
+    
+    conversion_dict = {'ppb':{'ppm':0.001,'ug/m3':(mw/24.45),'mg/m3':(mw/24.45)/1000},'ppm':{'ppb':1000,'ug/m3':(mw/24.45)*1000,'mg/m3':(mw/24.45)},
+                       'ug/m3':{'ng/m3':1000},'ng/m3':{'ug/m3':0.001}}
     
     #-- Perform unit conversions
-    if any([unit,convert_unit] == i for i in mply_1000) :
-        return round(x*1000,3)
-    
-    elif any([unit,convert_unit] == i for i in div_1000) :
-        return round(x/1000,3)
-    
-    elif ([unit,convert_unit] == ['ppb','ug/m3']) | ([unit,convert_unit] == ['ppm','ug/m3']):
-        
-        # Check if standard_pollutant is in mw dictionary. Don't check this earlier, since could be non-mw related pollutant (e.g., PM2_5) or a non-standard pollutant (e.g., CH4)
-        if standard_pollutant not in mws.keys():
-            raise ValueError(f'{standard_pollutant} not in available list of molecular weights')
-        
+    if unit in conversion_dict.keys() and convert_unit in conversion_dict[unit].keys():
+        result = x * conversion_dict[unit][convert_unit]
+        if pd.isna(result):
+            raise ValueError('A standard_pollutant needs to be provided for this unit conversion.')
         else:
-            mw = mws[standard_pollutant]
-        
-        if unit == 'ppb':
-            return round(mw * x / 24.45,3)
-        
-        elif unit == 'ppm':
-            return round((mw * x / 24.45)/1000,3)
-    
+            return result
     elif unit == convert_unit:
         return x
-    
     else:
         raise ValueError(f'Conversion between {unit} and {convert_unit} is not available. See function description.')
-    
-    
+
+
+
 #-- Convert default flagging thresholds to user-provided units
 def _convert_thresholds(config_dict):
     
@@ -129,7 +137,7 @@ def _convert_thresholds(config_dict):
             cnv_min = _unit_conversions(rng_min,default_threshold_units[sp],config_dict['pollutant_map'][sp]['unit'],sp)
             cnv_max = _unit_conversions(rng_max,default_threshold_units[sp],config_dict['pollutant_map'][sp]['unit'],sp)
             
-            cnv_default_range_thresholds.update({sp:{'min':cnv_min,'max':cnv_max}})
+            cnv_default_range_thresholds.update({sp:{'min':round(cnv_min,3),'max':round(cnv_max,3)}})
             
         if sp in default_roc_thresholds:
             
@@ -137,7 +145,7 @@ def _convert_thresholds(config_dict):
             roc_val = default_roc_thresholds[sp]
             cnv_roc_val = _unit_conversions(roc_val,default_threshold_units[sp],config_dict['pollutant_map'][sp]['unit'],sp)
             
-            cnv_default_roc_thresholds.update({sp:cnv_roc_val})
+            cnv_default_roc_thresholds.update({sp:round(cnv_roc_val,3)})
 
         if sp in default_sticking_hrs_thresholds:
             
@@ -146,7 +154,7 @@ def _convert_thresholds(config_dict):
             hr_val = default_sticking_hrs_thresholds[sp]['stck_hr_count']
             cnv_sticking_val = _unit_conversions(sticking_val,default_threshold_units[sp],config_dict['pollutant_map'][sp]['unit'],sp)
 
-            cnv_default_sticking_hrs_thresholds.update({sp:{'stck_hr_count':hr_val,'min_val':cnv_sticking_val}})
+            cnv_default_sticking_hrs_thresholds.update({sp:{'stck_hr_count':hr_val,'min_val':round(cnv_sticking_val,3)}})
         
     #-- Combine converted thresholds with rest of default thresholds (if none of the pollutants in the config have default thresholds, the full default thresholds are returned unconverted)
     range_thresholds = default_range_thresholds | cnv_default_range_thresholds
@@ -161,7 +169,7 @@ def _convert_thresholds(config_dict):
 
 
 #-- Hourly to complete daily averages
-def _daily_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int or float) -> pd.DataFrame:
+def _daily_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | float) -> pd.DataFrame:
     
     """
     Average hourly data to complete daily data.
@@ -197,7 +205,7 @@ def _daily_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int or f
 
 
 #-- Daily to complete monthly averages
-def _month_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int or float) -> pd.DataFrame:
+def _month_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | float) -> pd.DataFrame:
     
     """
     Average daily data to complete monthly data.
@@ -246,7 +254,7 @@ def _month_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int or f
     
     
 #-- Monthly to complete 12-month averages
-def _annual_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int or float,gap_test:bool=True) -> pd.DataFrame:
+def _annual_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | float,gap_test:bool=True) -> pd.DataFrame:
     
     """
     Average monthly data to complete annual data.
@@ -289,24 +297,20 @@ def _annual_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int or 
         full_month_range = pd.date_range(full_month_range[0],periods=len(full_month_range) + (12 - grp_check_remainder),freq='MS')
         
     #-- Reindex df with the full_month_range to ensure that each site,pollutant has a record per month, so that annual completeness checks are accurate
-    # We can't just reindex with full_month_range, and need to create a new full multi-index with site,pollutant
+    # We can't just reindex with full_month_range, and need to create a new full multi-index with site,pollutant pairs
     
     # Create unique list of site and pollutant values for multi-index
     index_cols = [config_dict['site_col'],config_dict['pollutant_col']]
-    unique_idx = [df[cl].unique() for cl in index_cols]
     
     # Define actual site, pollutant pairs to subset by later (not all sites may measure the same pollutants, but reindex loses this detail)
     sp_pairs = df[index_cols].drop_duplicates()
-   
-    # Build a multi-index based on unique sites,pollutants, and full_month_range
-    full_index = pd.MultiIndex.from_product(unique_idx + [full_month_range],names = index_cols + [config_dict['timestamp_col']])
+
+    # Build a multi-index based on actual sites,pollutant pairs and full_month_range
+    full_index = pd.MultiIndex.from_frame(sp_pairs.merge(pd.DataFrame({config_dict['timestamp_col']:full_month_range}),how='cross'))
     
     # Reindex df with new multi-index (fills in any missing months per site,pollutant with nan value)
     df = df.set_index(index_cols+[config_dict['timestamp_col']])[config_dict['value_col']].reindex(full_index).reset_index()
-    
-    # Trim df back to expected site,pairs (not all sites may measure the same pollutants)
-    df = df.merge(sp_pairs, on=index_cols, how='right')
-    
+
     #-- Set up completeness related columns
     
     # Incomp = integer column (1,0) in month_df where 1 = True, incomplete month
