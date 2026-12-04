@@ -13,6 +13,7 @@ Created on Mon Sep 14 15:20:39 2026
 
 import pandas as pd
 import numpy as np
+from datetime import timedelta
 from airinsights.helpers import _validate_hourly #TODO - add import of STANDARD_UNITS once helpers updated
 
 #TODO - remove after helpers update (Setting constant here temporarily)
@@ -215,14 +216,11 @@ def _month_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | fl
     """
     
     # Check that input data has daily resolution and throw error otherwise
-    df = input_data.copy()
-    freq_check = df.set_index(config_dict['timestamp_col']).groupby([config_dict['site_col'],config_dict['pollutant_col']]).resample('D')[config_dict['value_col']].count().max()
-    
+    df = input_data.copy()    
+    freq_check = df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['timestamp_col']].diff().min().days
     if freq_check != 1:
-        
         raise ValueError('Input data for _month_comp must have daily resolution.')
-        
-
+    
     # Define the start and end of the complete month range of the dataset to get accurate total expected days per month to compare to for completeness (year is important due to leap years)
     date_min = df[config_dict['timestamp_col']].min() 
     date_max = df[config_dict['timestamp_col']].max() 
@@ -241,7 +239,6 @@ def _month_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | fl
               .rename(columns = {'mean':config_dict['value_col']})
               .reset_index()
               .merge(month_ref, on = config_dict['timestamp_col'],how='right')) #how=right to ensure that any months missing from the dataset get put back in as nan
-    
     
     # NaN any monthly averages that do not meet completeness threshold
     month_df[config_dict['value_col']] = np.where(month_df['count'] < round((comp_threshold/100)*month_df['Days_per_Month']),np.nan,month_df[config_dict['value_col']])
@@ -268,10 +265,8 @@ def _annual_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | f
     # Check that input data has monthly resolution and throw error otherwise
     df = input_data.copy()
     
-    freq_check = df.set_index(config_dict['timestamp_col']).groupby([config_dict['site_col'],config_dict['pollutant_col']]).resample('MS')[config_dict['value_col']].count().max()
-    
-    if freq_check != 1:
-        
+    freq_check = df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['timestamp_col']].diff().min().days
+    if (freq_check < 28) | (freq_check > 31) | (np.isnan(freq_check)):
         raise ValueError('Input data for _annual_comp must have monthly resolution.')
     
     month_count_thresh = round((comp_threshold/100)*12)    
