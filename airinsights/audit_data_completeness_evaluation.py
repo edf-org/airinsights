@@ -28,9 +28,9 @@ from airinsights.audit_helpers import _daily_comp, _month_comp, _annual_comp
 
 def audit_data_completeness_evaluation(input_data : pd.DataFrame,
                     config_dict : dict,
-                    comp_threshold : int | float | None = 75, 
+                    comp_threshold : int | float = 75, 
                     month_gap_test : bool = True,
-                    output_file_path : str | None = os.getcwd()
+                    output_file_path : str = None
                     ):
     """Comprehensive data completeness evaluation based on comp_threshold, showing site and network-wide completeness and coinciding data use guidance.
 
@@ -45,6 +45,7 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
     
     comp_threshold : int, optional
         Data completeness threshold (%) to use for daily, monthly, and annual completeness calculations. Default is 75%, comp_threshold = 75.
+        The associated threshold for minimum complete number of hours, days, and months is rounded.
         
      month_gap_test : bool, default True
          Adds a condition to the annual completeness requirement that no more than 2 consecutive months can be missing per year (as a proxy for seasonal completeness).
@@ -66,11 +67,11 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
 
     Site-specific monthly and annual data completeness heatmap per pollutant (.jpg's saved to output_file_path)
         Heatmap visualizes site data completeness with rows represent sites and columns represent time periods (months, years)
-        Heatmaps are ouput in groups of 12 (months or years) to help with readability.
+        Heatmaps are output in groups of 12 (months or years) to help with readability.
     
     Network-wide data completeness heatmap per pollutant - ONLY if more than one site in DataFrame (.jpg's saved to output_file_path)
         Heatmap visualizes network-wide data completeness with rows represent pollutants, columns represent time periods (months, years), and cells contain % of network with complete data
-        Heatmaps are ouput in groups of 12 (months or years) to help with readability.
+        Heatmaps are output in groups of 12 (months or years) to help with readability.
         
     Data Completness Evaluation Summary (.txt file saved to output_file_path)
         Text file containing data use guidance based on annual network completeness and summary of any daily network-wide completeness issues found.
@@ -89,7 +90,9 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
     hr_df = input_data.copy()
     hr_df = _validate_hourly(hr_df,config_dict)
     
-    # Validate all function inputs
+    # Validate all function inputs (and set output_file_path as current working directory if not specified)
+    if output_file_path is None:
+        output_file_path = os.getcwd()
     _validate_inputs(hr_df, config_dict, comp_threshold, output_file_path)
     
     # Extract geographic coordinates for all sites (to join back in later with returned df)
@@ -147,7 +150,7 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
     #-- Review daily data completeness, generating network-level time series, and additional guiding text
     # Aggregate day_df to daily network completeness to use for further guidance messaging and plotting
     day_network = (day_df.groupby([config_dict['timestamp_col'],config_dict['pollutant_col']])
-                  .agg(**{'Complete_Site_Count': (config_dict['value_col'], 'count')})
+                  .agg(Complete_Site_Count = (config_dict['value_col'], 'count'))
                   .reset_index()
                   .assign(Total_Site_Count = lambda d: d[config_dict['pollutant_col']].map(network_size),
                           Network_Perct = lambda d: round((d['Complete_Site_Count']/d['Total_Site_Count'])*100)))
