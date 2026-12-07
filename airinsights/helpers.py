@@ -16,6 +16,7 @@ import yaml
 from pathlib import Path
 import pandas as pd
 import warnings
+import inspect
 import unicodedata
 
 STANDARD_POLLUTANTS = {
@@ -96,8 +97,12 @@ def build_config(
     if file_ext != ".yaml":
         raise ValueError("config file path must end in .yaml")
 
-    if not pollutant_map:
-        raise ValueError("pollutant_map is required but missing. See function documentation for details.") 
+    default_map = inspect.signature(build_config).parameters["pollutant_map"].default 
+    if pollutant_map is default_map:
+        warnings.warn(
+            "Using the default pollutant_map. Check that the names and units match your data:\n"
+            f"{pollutant_map}"
+        )
 
     config_dict = {
         "local_tz": local_tz,
