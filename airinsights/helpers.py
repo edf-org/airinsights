@@ -32,7 +32,7 @@ STANDARD_POLLUTANTS = {
     "SO2"
 }
 
-STANDARD_UNITS = {"ug/m3", "ng/m3", "ppb", "ppm"}
+STANDARD_UNITS = {"mg/m3", "ug/m3", "ng/m3", "ppb", "ppm"}
 
 def build_config(
     local_tz : str,
@@ -85,7 +85,7 @@ def build_config(
         Dictionary specifying the pollutant(s) to analyze. The keys must
         be standard Airinsights pollutant names (e.g., "PM2_5", "NO2", "O3"). 
         Each value is a dict with the pollutant's 'name' in the input data (column header in wide data, or 
-        value in the pollutant column in long data) and its 'unit' (standard units: ug/m3, ng/m3, ppb, ppm).
+        value in the pollutant column in long data) and its 'unit' (standard units: mg/m3, ug/m3, ng/m3, ppb, ppm).
         For example: {"PM2_5": {"name": "pm25", "unit": "ug/m3"}, "NO2": {"name": "no2", "unit": "ppb"}}.
     value_col : str, default 'value'
         Applies only when input data is in long format. Name of the column containing the measurement values. 
