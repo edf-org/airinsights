@@ -12,9 +12,11 @@
 #   site_col (str): Name of the column containing unique identifiers for the monitoring site
 #   lat_col (str): Name of the column containing the latitude of the monitoring site
 #   lon_col (str): Name of the column containing the longitude of the monitoring site
-#   pollutant_map (dict): Dictionary of pollutant names with standard names as the key and input data names as value.
-#       For example: "PM2_5": "pm2_5"
-#       Standard name options: "BC","PM1","PM2_5","PM10","NO","NO2","NOx","O3","CO","SO2"
+#   pollutant_map (dict of dict): Dictionary specifying the pollutant(s) to analyze. The keys must
+#     be standard Airinsights pollutant names (e.g., "PM2_5", "NO2", "O3"). 
+#     Each value is a dict with the pollutant's 'name' in the input data (column header in wide data, or 
+#     value in the pollutant column in long data) and its 'unit' (standard units: mg/m3, ug/m3, ng/m3, ppb, ppm).
+#     For example: {"PM2_5": {"name": "pm25", "unit": "ug/m3"}, "NO2": {"name": "no2", "unit": "ppb"}}.
 #   value_col (str): When data is in 'long' format, the name of the column with measurement values 
 
 ### Required Inputs ###
@@ -26,12 +28,12 @@ site_col: "site_name"
 lat_col: "lat"
 lon_col: "lon"
 pollutant_map: 
-    "PM2_5": "pm25" # fill these with info from your data
-    "PM10": "pm10" 
-    "O3": "o3" 
-    "NO2": "no2" 
-    "SO2": "so2" 
-    "CO": "co" 
+    "PM2_5": {name: "pm25", unit: "ug/m3"} # fill these with info from your data
+    "PM10": {name: "pm10", unit: "ug/m3"} 
+    "O3": {name: "o3", unit: "ppm"} 
+    "NO2": {name: "no2", unit: "ppm"} 
+    "SO2": {name: "so2", unit: "ppm"} 
+    "CO": {name: "co", unit: "ppm"} 
 
 ### Required if data is 'long' format ###
 value_col: "value"
