@@ -333,9 +333,10 @@ def _grouped_plotting(df,group_size,comp_type,avg_period,heatmap_colors,legend,o
                     annot=annot_grp,annot_kws={'size':(fontsize-2)},fmt=fmt)
         plt.ylabel('')
         plt.xlabel('')
-        plt.xticks(fontsize=fontsize,rotation=45,ha='center')
+        plt.xticks(rotation=45,ha='center')
+        plt.yticks(rotation=0)
         # Create site completeness legend with comp_threshold
-        plt.legend(handles = legend,loc='center left',bbox_to_anchor=(1, 0.5),fontsize=fontsize)
+        plt.legend(handles = legend,loc='center left',bbox_to_anchor=(1, 0.5))
         plt.title(title + f'\n{title_period}',fontsize=16)
         plt.tight_layout()
         plt.savefig(Path(output_file_path,title + f" {title_period.replace('/','_')}.png"),dpi=300)
@@ -377,9 +378,9 @@ def _assign_network_category(d):
  
 #-- Provide data use guidance based on annual data completeness per annual_period
 def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
-
-    # Note: df should be pivoted annual_df output from _generate_site_heatmap() for accurate data completeness guidance
-    
+    '''
+    df should be pivoted annual_df output from _generate_site_heatmap() for accurate data completeness guidance
+    '''
     # Start guidance message list
     msg_list = [f'{p} analysis guidance per year based on annual data completeness...']
     
@@ -400,10 +401,12 @@ def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
                 msg_list += ['Spatial hotspot analysis is not recommended (>=5 complete sites needed).']
             msg_list += [f'Sites: {comp_p_sites}']
         else:
-            msg_list += [f'- {c} - no sites meet the data completeness threshold ({comp_threshold}%). Seasonal analysis and spatial hotspot analysis for {p} are not advised due to major network data completeness issues. Analysis should be limited to specific periods with sufficient data. See output Monthly completeness plots.']
+            msg_list += [f'- {c} - no sites meet the data completeness threshold ({comp_threshold}%). Seasonal analysis and spatial hotspot analysis for {p} are not advised '
+                         'due to major network data completeness issues. Analysis should be limited to specific periods with '
+                         'sufficient data. See output Monthly completeness plots.']
         # If end of annual period is in the future, add note to end of guidance.
         if pd.to_datetime(c.split('-')[-1]) > datetime.datetime.now():
-            msg_list += [f'Note: end of {c} period is in the future.']
+            msg_list += ['Note: the end of this period is in the future.']
     # If there are multiple annual periods, also provide data use guidance on long-term trend analysis
     if len(cols)>1:
 
@@ -415,7 +418,8 @@ def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
             msg_list += [f'{len(m_comp_sites)} sites(s) out of {total_p_sites} site(s) in your network have enough data across all years {cols.tolist()} for long-term trend analysis.']
             msg_list += [f"Sites: {', '.join(m_comp_sites)})"]
         else:
-            msg_list += [f'No site(s) meet the data completeness threshold ({comp_threshold}%) across all annual periods {cols.tolist()}. Long-term trend analysis is not advised due to major network data completeness issues. Analysis should be limited to specific periods with sufficient data. See output Annual and Monthly completeness plots.']
+            msg_list += [f'No site(s) meet the data completeness threshold ({comp_threshold}%) across all annual periods {cols.tolist()}. Long-term trend analysis is not advised due to major network data completeness issues. '
+                         'Analysis should be limited to specific periods with sufficient data. See output Annual and Monthly completeness plots.']
 
 
     return ['\n'.join(msg_list)]
@@ -430,7 +434,7 @@ def _generate_daily_comp_visual(df,config_dict,output_file_path,avg_period):
     dfn = df.copy().pivot(index=config_dict['timestamp_col'],columns = config_dict['pollutant_col'],values = 'Network_Perct')
     
     #If more than one pollutant and all pivoted data columns are equal (i.e., completeness across pollutants doesn't vary), show just one line; otherwise outputs are all overlaid
-    if (len(dfn.columns)>1) & (dfn.eq(dfn.iloc[:, 0], axis=0).all(1).all()):
+    if (len(dfn.columns)>1) & (dfn.eq(dfn.iloc[:, 0], axis=0).all().all()):
         dfn = dfn.iloc[:,[0]].rename(columns = {dfn.columns[0] : 'All Pollutants'}) # Take first column and rename to "All Pollutants"
     
     # Loop through pollutants and add to plot
