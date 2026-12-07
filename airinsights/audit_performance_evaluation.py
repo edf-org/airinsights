@@ -1,15 +1,16 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Sep 30 13:18:06 2026
-
-"""
-"""
-@author: TD Enviro
-"""
-
-
-
+# Copyright 2026 Environmental Defense Fund, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+# 
+#   http://www.apache.org/licenses/LICENSE-2.0
+# 
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 import pandas as pd
 import numpy as np
@@ -92,7 +93,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         Strip plot per metric with all site comparison results shown (evaluation comparisons are visually distinguished from the rest, where relevant)
     
     Site Median Evaluation Results table(.csv saved to output_file_path)
-        Median evaluation results per site and pollutant (limited to evaluation comparison distance) to help investigate any issues sites highlighted in Performance Evaluation Summary
+        Median evaluation results per site and pollutant (limited to evaluation comparison distance):
     
             **Pollutant**: Pollutant evaluated
            
@@ -111,7 +112,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
             **Median Comparison Distance (km)**: median evaluation site comparison distance across data that informed the site median result
 
     Verbose Site Evaluation Results table(.csv saved to output_file_path)
-        A pandas DataFrame of bias and precision results per site comparison (all comparison distances).
+        A pandas DataFrame of bias and precision results per site comparison (all comparison distances):
             
             **Pollutant**: Pollutant evaluated
            
@@ -129,17 +130,18 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
             
             **Distance (km)**: Distance between the site pair
     
-        
     Notes
     -----
-
+    
+        Both Site Median Evaluation and Versbor Site Evaluation Results tables are helpful for investigating 
+        any sites with issues highlighted in Performance Evaluation Summary.
 
     """
     
     # Copy input data
     hr_df = input_data.copy()
     
-    # Validate all function inputs (and set output_file_path as current working directory if not specified)
+    # Set output_file_path as current working directory if not specified
     if output_file_path is None:
         output_file_path = os.getcwd()
     
@@ -155,7 +157,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         # Average hr_df to daily
         day_df = _daily_comp(hr_df, config_dict,comp_threshold=75)
         
-        # Create table of site distance (use input data since has lat,lon columns)
+        # Create table of site pair distances (use input data since it has lat,lon columns)
         site_distance_lookup = _create_site_distance_lookup(hr_df,config_dict)
         
         #--Step 1) - Perform bias and precision calculations
@@ -166,7 +168,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         id_cols = ['Pollutant','Site','Comparison Site','Evaluation','Comparison Days']
         full_result_df = (pd.concat([bias_df,prec_df],axis=0)
                            .melt(id_vars = id_cols,var_name = 'Metric',value_name='Result')
-                           .dropna(subset='Result') # remove any rows where the result is NA (metric wasn't calculated for this pair or no data/data was all negative for COD)
+                           .dropna(subset='Result') # remove any rows where the result is NA (metric wasn't calculated for this pair, no data, or data was all negative for COD)
                            .merge(site_distance_lookup,on=['Site','Comparison Site']) # merge with site pair distances
                            .sort_values(by = ['Pollutant','Site','Comparison Site','Evaluation'])
                            [['Pollutant','Site','Comparison Site','Evaluation','Metric','Result', # reorder columns to match standard format
@@ -194,7 +196,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         bias_msg, bias_summary_df = _create_bias_guidance(network_median_df,eval_comp_dist_km,all_p)
         # Creates data use guidance msg from site median precision results (and summary_df for _site_median_issues)
         prec_msg, prec_summary_df = _create_precision_guidance(network_median_df,eval_comp_dist_km,all_p,performance_metric_criteria)
-        # Create msg describing any issues sites from review of individual site median results
+        # Create msg describing any issue sites from review of individual site median results
         performance_summary_df = pd.concat([bias_summary_df,prec_summary_df],axis=0)
         problem_sites_msg = _site_median_issues(site_median_df,performance_metric_criteria,performance_summary_df)
 
@@ -250,14 +252,14 @@ def _validate_inputs(df,config_dict,eval_comp_dist_km,sites,regulatory_sites,out
     # Validate that data frequency is hourly
     _validate_hourly(df,config_dict)
     
-    # Distance format and value checks 
+    # Validate format and value of eval_comp_dist_km
     _validate_distance(eval_comp_dist_km)
     
     # Check that output_file_path exists
     if not Path(output_file_path).exists():
         raise ValueError('Provided output_file_path does not exist.')
     
-    # Validate whether can perform bias or precision evaluations (will also update regulatory_sites list based on available data and rules)
+    # Validate whether bias or precision evaluations can be performed (will also update regulatory_sites list based on available data and rules)
     do_bias_eval, reg_sites = _validate_bias_inputs(sites, regulatory_sites, config_dict['site_col'])
     do_prec_eval, prec_sites = _validate_precision_inputs(sites,reg_sites)
         
@@ -295,7 +297,7 @@ def _validate_bias_inputs(sites,regulatory_sites,site_col):
         elif len(matched_sites) < len(regulatory_sites):
             missing_sites = set(regulatory_sites) - matched_sites
             warnings.warn(
-                "The following regulatory sites are not preset in the data but were provided: "
+                "The following regulatory sites are not present in the data but were provided: "
                 f"{', '.join(missing_sites)}")
         
         regulatory_sites = list(matched_sites) # update regulatory site list to only include available ones
@@ -383,8 +385,8 @@ def _distribution_msg(df,config_dict):
 def _calculate_bias_metrics(do_eval,df,sites,regulatory_sites,config_dict):
     '''
     df should contain daily data
-    
     '''
+    # Only proceed with bias calculations if do_eval is True, else return empty dataframe
     if do_eval:
     
         # To reference
@@ -438,7 +440,7 @@ def _calculate_precision_metrics(do_eval,df,config_dict,non_reg_sites):
     df should contain daily data 
     
     '''
-    # Check whether can perform bias calculations with regulatory sites as is
+    # Only proceed with precision calculations if do_eval is True, else return empty dataframe
     if do_eval:
     
         # To reference
@@ -447,11 +449,11 @@ def _calculate_precision_metrics(do_eval,df,config_dict,non_reg_sites):
         site_col = config_dict['site_col']
         value_col = config_dict['value_col']
         
-        # NaN negative data from comparison (breaks COD)
-        df_prec = df.copy() #maybe don't need this?
+        # NaN negative data from comparison (breaks COD calculation)
+        df_prec = df.copy()
         df_prec[df_prec[value_col]<0] = np.nan
         
-        # Perform precision on only non regulatory sites (if mix of reg and non reg present)
+        # Perform precision calculations on only non-regulatory sites (if mix of reg and non reg present)
         df_prec = df_prec[df_prec[site_col].isin(non_reg_sites)]
         
         summary_df = pd.DataFrame()
@@ -463,7 +465,7 @@ def _calculate_precision_metrics(do_eval,df,config_dict,non_reg_sites):
             
             # Get number of valid comparison days per pair (used in COD calculation below)
             valid_days = dfp.notna().astype(int) # mask version of pivoted daily data (0 = not valid, 1 = valid)
-            comparison_days = valid_days.T @ valid_days # matrix multiplication of valid_days to get correct sum of valid comparison days per site pair (row - column pair in multiplication)
+            comparison_days = valid_days.T @ valid_days # matrix multiplication of valid_days to get correct sum of valid comparison days per site pair
             
             for col in dfp.columns:
                 
@@ -596,7 +598,7 @@ def _create_bias_guidance(df,eval_comp_dist_km,all_p):
         bias_p = network_bias['Pollutant'].unique()
         
         #-- Setup and add warnings to message
-        # Identify any pollutants that are not in this eval category but in the input data
+        # Identify any pollutants that are not in this eval category but are in the input data
         missing_polls = [p for p in all_p if p not in bias_p]
         # Identify any pollutants where minimum comparisons distance is greater than evaluation comparison distance (for later warning)
         warning_dist_polls = network_bias[network_bias['Min Comparison Distance (km)'].astype(float) > eval_comp_dist_km]['Pollutant'].unique()
