@@ -33,7 +33,7 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
                     month_gap_test : bool = True,
                     output_file_path : str = None
                     ):
-    """Comprehensive data completeness evaluation based on comp_threshold, showing site and network-wide completeness and coinciding data use guidance.
+    """Performs comprehensive data completeness evaluation per pollutant on a monthly and annual basis with coinciding data use guidance. Site and the network-wide results and visuals are shared.
 
 
     Parameters
@@ -399,7 +399,7 @@ def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
                 msg_list += ['There are also enough complete sites in the network for spatial hotspot analysis (>=5).']
             else:
                 msg_list += ['Spatial hotspot analysis is not recommended (>=5 complete sites needed).']
-            msg_list += [f'Sites: {comp_p_sites}']
+            msg_list += [f'Sites: {", ".join(comp_p_sites)}']
         else:
             msg_list += [f'- {c} - no sites meet the data completeness threshold ({comp_threshold}%). Seasonal analysis and spatial hotspot analysis for {p} are not advised '
                          'due to major network data completeness issues. Analysis should be limited to specific periods with '
@@ -418,7 +418,7 @@ def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
             msg_list += [f'{len(m_comp_sites)} sites(s) out of {total_p_sites} site(s) in your network have enough data across all years {cols.tolist()} for long-term trend analysis.']
             msg_list += [f"Sites: {', '.join(m_comp_sites)})"]
         else:
-            msg_list += [f'No site(s) meet the data completeness threshold ({comp_threshold}%) across all annual periods {cols.tolist()}. Long-term trend analysis is not advised due to major network data completeness issues. '
+            msg_list += [f'No site(s) meet the data completeness threshold ({comp_threshold}%) across all annual periods {", ".join(cols)}. Long-term trend analysis is not advised due to major network data completeness issues. '
                          'Analysis should be limited to specific periods with sufficient data. See output Annual and Monthly completeness plots.']
 
 
