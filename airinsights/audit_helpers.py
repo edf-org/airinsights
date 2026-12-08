@@ -201,9 +201,9 @@ def _month_comp(input_data:pd.DataFrame,config_dict:dict,comp_threshold:int | fl
     Monthly completeness requirement: meets % completeness threshold per month (i.e., # of complete days per month meet %)
     
     """
-    # Check that input data has daily resolution and throw error otherwise
+    # Check that input data has daily resolution and throw error otherwise (sing median, to not throw error if data contains shift between DST to Standard Time)
     df = input_data.copy()    
-    freq_check = df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['timestamp_col']].diff().min().days
+    freq_check = df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['timestamp_col']].diff().median().days
     if freq_check != 1:
         raise ValueError('Input data for _month_comp must have daily resolution.')
     
