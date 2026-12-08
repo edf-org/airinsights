@@ -102,7 +102,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
         also outputs interactive plotly time series of Suspect (and Invalid) data for review (.html's saved to new "Suspect Data for Review" folder in output_file_path).
     
     If Suspect or Invalid data makes up 1% or more of all input data for any site,pollutant pair, 
-        also outputs Data Flagging Highlights (.csv saved to output_file_path), highlighting site,pollutant pairs with 1% or more of flagged data.
+        also outputs Data Flagging Highlights (.csv saved to output_file_path), highlighting site,pollutant pairs with 1% or more of their data flagged.
         
         **site_col**: site of site,pollutant pair that was flagged (column name provided by user in config)
         
@@ -283,7 +283,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
     # Save out qc_tbl if not empty and print statement letting user know
     if not qc_tbl.empty:
         qc_tbl.to_csv(Path(output_file_path,'Data Flagging Highlights.csv'),index=False)
-        print(f'Major data flagging issues (flags >= 1%) have been summarized in Data Flagging Highlights.csv and saved to {output_file_path}.'
+        print(f'Major data flagging issues (flags >= 1%) have been highlighted in Data Flagging Highlights.csv and saved to {output_file_path}. '
               'Recommend reviewing these site(s), pollutant(s) to diagnose cause of recurring data flags.',end='\n\n')
 
     #-- Prepare output
