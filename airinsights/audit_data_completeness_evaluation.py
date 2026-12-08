@@ -393,7 +393,7 @@ def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
         total_p_sites = network_size_dict[p]
         
         if len(comp_p_sites)>=1:
-            msg_list += [f'- {c}: {len(comp_p_sites)} site(s) out of {total_p_sites} site(s) in your network have enough data this year for {p} seasonal analysis.']
+            msg_list += [f'- {c}: {len(comp_p_sites)} out of {total_p_sites} site(s) in your network have enough data this year for {p} seasonal analysis.']
             # Determine whether there are enough complete sites in the annual period for spatial hotspot analysis
             if len(comp_p_sites)>=5:
                 msg_list += ['There are also enough complete sites in the network for spatial hotspot analysis (>=5).']
@@ -415,7 +415,7 @@ def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
         m_comp_sites = list(multi_annual_comp[multi_annual_comp==1].index)
         
         if len(m_comp_sites)>1:
-            msg_list += [f'{len(m_comp_sites)} sites(s) out of {total_p_sites} site(s) in your network have enough data across all years {cols.tolist()} for long-term trend analysis.']
+            msg_list += [f'{len(m_comp_sites)} out of {total_p_sites} site(s) in your network have enough data across all years {cols.tolist()} for long-term trend analysis.']
             msg_list += [f"Sites: {', '.join(m_comp_sites)})"]
         else:
             msg_list += [f'No site(s) meet the data completeness threshold ({comp_threshold}%) across all annual periods {", ".join(cols)}. Long-term trend analysis is not advised due to major network data completeness issues. '
