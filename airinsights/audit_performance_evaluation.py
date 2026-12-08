@@ -203,7 +203,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         #--Step 5) - Merge all bias and precision messages
         # Add msg reminding user what evaluation comparison distance was used before showing the bias and precision guiding text
         eval_comp_dist_msg = [f"Evaluation comparison distance set at {eval_comp_dist_km}km.\n"
-        "Note: Evaluations are based on available data, and actual evaluation comparison distances may be greater (these are listed below, where relevant.)"]
+        "Note: Evaluations are based on available data, and actual evaluation comparison distances may be greater (these are listed below, where relevant)."]
         # Add msg letting user know where to find verbose results
         note_msg = ["Note: Site-specific bias and precision results (regardless of site comparison distance) can be "
                         "reviewed in 'Verbose Site Evaluation Results.csv'"]
