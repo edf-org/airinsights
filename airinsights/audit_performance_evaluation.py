@@ -111,7 +111,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
             
             **Median Comparison Distance (km)**: median evaluation site comparison distance across data that informed the site median result
 
-    Verbose Site Evaluation Results table(.csv saved to output_file_path)
+    All Site Comparison Results table(.csv saved to output_file_path)
         A pandas DataFrame of bias and precision results per site comparison (all comparison distances):
             
             **Pollutant**: Pollutant evaluated
@@ -204,9 +204,9 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         # Add msg reminding user what evaluation comparison distance was used before showing the bias and precision guiding text
         eval_comp_dist_msg = [f"Evaluation comparison distance set at {eval_comp_dist_km}km.\n"
         "Note: Evaluations are based on available data, and actual evaluation comparison distances may be greater (these are listed below, where relevant)."]
-        # Add msg letting user know where to find verbose results
+        # Add msg letting user know where to find all comparison results
         note_msg = ["Note: Site-specific bias and precision results (regardless of site comparison distance) can be "
-                        "reviewed in 'Verbose Site Evaluation Results.csv'"]
+                        "reviewed in 'All Site Comparison Results.csv'"]
         # Create full_msg list and join msgs with line breaks for readability
         eval_msg = ['\n\n'.join(eval_comp_dist_msg + bias_msg + prec_msg + note_msg + problem_sites_msg)]
         
@@ -219,7 +219,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         site_median_df.to_csv(Path(output_file_path,'Site Median Evaluation Results.csv'),index=False)
         full_result_df['Distance (km)'] = full_result_df['Distance (km)'].map(lambda x: f"{x:.{2}f}")
         full_result_df = full_result_df.drop('Eval Bool',axis=1)
-        full_result_df.to_csv(Path(output_file_path,'Verbose Site Evaluation Results.csv'),index=False)
+        full_result_df.to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
         
     # Return empty network_df and eval_msg if could not perform bias and precision evaluation
     else:
