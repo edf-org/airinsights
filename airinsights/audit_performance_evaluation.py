@@ -661,7 +661,7 @@ def _create_precision_guidance(df,eval_comp_dist_km,all_p,metric_criteria):
     
     '''
     # Start precision msg with main question evaluation helps answer
-    prec_msg = ["Precision evaluation, answering 'Can data be compared across sites (e.g., spatial hot spot analysis)?'"]
+    prec_msg = ["Precision evaluation, answering 'Can data be compared across sites (e.g., spatial analysis)?'"]
     prec_summary_df = []
     
     # Subset df to precision-related data
