@@ -23,7 +23,7 @@ default_range_thresholds = {'BC':{'min':-400,'max':500000},'CO':{'min':0,'max':1
                                   'NO':{'min':-1,'max':3000},'O3':{'min':-5,'max':250},'PM2_5':{'min':-5,'max':1000},
                                   'PM10':{'min':-5,'max':10000},'SO2':{'min':-5,'max':300},'VOC':{'min':-1,'max':300}}
 # Common error codes - suspect
-common_error_codes = [-9999, 865, 895, 995, 985, 999, 999.9, 985, 9999, 99999,1000,2000,3000,4000,5000,6000,7000,8000,9000]
+common_error_codes = [-9999, 865, 895, 985, 995, 999, 999.9, 9999, 99999,1000,2000,3000,4000,5000,6000,7000,8000,9000]
 # Rate of change - suspect
 default_roc_thresholds = {'NO2':50,'O3':60,'PM2_5':150,'PM10':300}
 # Sticking - suspect
