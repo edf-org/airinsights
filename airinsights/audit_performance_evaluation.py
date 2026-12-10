@@ -625,18 +625,17 @@ def _create_bias_guidance(df,eval_comp_dist_km,all_p):
                 
                 # option 1) R-squared and all other criteria met
                 if (pdf[['Slope','Intercept']]).all().all():
-                    bias_msg += [f"  {p} - Yes, data are accurate (all criteria met ({', '.join(bias_metrics)})."]
+                    bias_msg += [f"  {p} - Yes, data are accurate (all criteria met ({', '.join(bias_metrics)}))."]
                     bias_summary_df.append({'Pollutant':p,'Evaluation':'Bias','Pass':True})
                 
                 # option 2) R-squared met but slope and/or intercept not met
                 else:
-                    bias_msg += [f'  {p} - Maybe, but data correction may be needed (R-squared criteria met, '
-                                 'but intercept and/or slope criteria outside of ideal range.']
+                    bias_msg += [f'  {p} - Maybe, but data correction may be needed (R-squared criteria met, but intercept and/or slope criteria outside of ideal range.)']
                     bias_summary_df.append({'Pollutant':p,'Evaluation':'Bias','Pass':True})
     
             # option 3) R-squared not met
             else:
-                bias_msg += [f"  {p} - No, data are not accurate (most important criteria, R-squared, was not met."]
+                bias_msg += [f"  {p} - No, data are not accurate (most important criteria, R-squared, was not met.)"]
                 bias_summary_df.append({'Pollutant':p,'Evaluation':'Bias','Pass':False})
             
             # Add median and range of eval comparison distances for pollutants that were outside of set eval_comp_dist
