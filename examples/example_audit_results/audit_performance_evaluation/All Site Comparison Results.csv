@@ -1,0 +1,1074 @@
+Pollutant,Site,Comparison Site,Evaluation,Metric,Result,Comparison Days,Distance (km)
+NO2,Clarity Collocation 1,Clarity Collocation 3,Precision,COD,0.28,88,0.01
+NO2,Clarity Collocation 1,Clarity Collocation 4,Precision,COD,0.11,88,0.01
+NO2,Clarity Collocation 1,GESCC Hoyt,Precision,COD,0.15,88,18.98
+NO2,Clarity Collocation 1,GESCC Larpenteur,Precision,COD,0.07,41,18.54
+NO2,Clarity Collocation 1,GESCC Office,Precision,COD,0.27,88,17.18
+NO2,Clarity Collocation 1,GESCC Orange,Precision,COD,0.09,88,18.37
+NO2,Clarity Collocation 1,GESCC White Bear,Precision,COD,0.14,88,18.10
+NO2,Clarity Collocation 1,Minneapolis - Near Road (MPCA),Bias,Slope,0.32,88,0.01
+NO2,Clarity Collocation 1,Minneapolis - Near Road (MPCA),Bias,Intercept,10.63,88,0.01
+NO2,Clarity Collocation 1,Minneapolis - Near Road (MPCA),Bias,R-squared,0.59,88,0.01
+NO2,Clarity Collocation 1,NENO Burgess,Precision,COD,0.15,88,10.54
+NO2,Clarity Collocation 1,NENO Jackson,Precision,COD,0.09,12,12.54
+NO2,Clarity Collocation 1,NENO Mackubin,Precision,COD,0.07,40,10.71
+NO2,Clarity Collocation 1,UPDC Ashland,Precision,COD,0.12,88,6.30
+NO2,Clarity Collocation 1,UPDC Carroll,Precision,COD,0.03,88,7.51
+NO2,Clarity Collocation 1,UPDC Feronia,Precision,COD,0.14,88,5.93
+NO2,Clarity Collocation 1,UPDC Selby,Precision,COD,0.1,88,7.23
+NO2,Clarity Collocation 1,W7th 7th,Precision,COD,0.06,88,12.20
+NO2,Clarity Collocation 1,W7th Arbor,Precision,COD,0.05,88,10.67
+NO2,Clarity Collocation 1,W7th Fire HQ,Precision,COD,0.1,88,10.98
+NO2,Clarity Collocation 1,W7th Saint City Dental,Precision,COD,0.04,88,10.38
+NO2,Clarity Collocation 3,Clarity Collocation 1,Precision,COD,0.28,88,0.01
+NO2,Clarity Collocation 3,Clarity Collocation 4,Precision,COD,0.19,92,0.00
+NO2,Clarity Collocation 3,GESCC Hoyt,Precision,COD,0.17,92,18.99
+NO2,Clarity Collocation 3,GESCC Larpenteur,Precision,COD,0.28,45,18.55
+NO2,Clarity Collocation 3,GESCC Office,Precision,COD,0.11,92,17.19
+NO2,Clarity Collocation 3,GESCC Orange,Precision,COD,0.33,92,18.37
+NO2,Clarity Collocation 3,GESCC White Bear,Precision,COD,0.17,92,18.11
+NO2,Clarity Collocation 3,Minneapolis - Near Road (MPCA),Bias,Slope,0.33,92,0.00
+NO2,Clarity Collocation 3,Minneapolis - Near Road (MPCA),Bias,Intercept,5.05,92,0.00
+NO2,Clarity Collocation 3,Minneapolis - Near Road (MPCA),Bias,R-squared,0.38,92,0.00
+NO2,Clarity Collocation 3,NENO Burgess,Precision,COD,0.19,92,10.54
+NO2,Clarity Collocation 3,NENO Jackson,Precision,COD,0.44,12,12.55
+NO2,Clarity Collocation 3,NENO Mackubin,Precision,COD,0.27,40,10.72
+NO2,Clarity Collocation 3,UPDC Ashland,Precision,COD,0.18,92,6.30
+NO2,Clarity Collocation 3,UPDC Carroll,Precision,COD,0.29,92,7.52
+NO2,Clarity Collocation 3,UPDC Feronia,Precision,COD,0.17,92,5.93
+NO2,Clarity Collocation 3,UPDC Selby,Precision,COD,0.34,92,7.23
+NO2,Clarity Collocation 3,W7th 7th,Precision,COD,0.27,92,12.20
+NO2,Clarity Collocation 3,W7th Arbor,Precision,COD,0.3,92,10.67
+NO2,Clarity Collocation 3,W7th Fire HQ,Precision,COD,0.22,92,10.98
+NO2,Clarity Collocation 3,W7th Saint City Dental,Precision,COD,0.29,92,10.38
+NO2,Clarity Collocation 4,Clarity Collocation 1,Precision,COD,0.11,88,0.01
+NO2,Clarity Collocation 4,Clarity Collocation 3,Precision,COD,0.19,92,0.00
+NO2,Clarity Collocation 4,GESCC Hoyt,Precision,COD,0.09,92,18.99
+NO2,Clarity Collocation 4,GESCC Larpenteur,Precision,COD,0.08,45,18.55
+NO2,Clarity Collocation 4,GESCC Office,Precision,COD,0.18,92,17.19
+NO2,Clarity Collocation 4,GESCC Orange,Precision,COD,0.17,92,18.37
+NO2,Clarity Collocation 4,GESCC White Bear,Precision,COD,0.07,92,18.11
+NO2,Clarity Collocation 4,Minneapolis - Near Road (MPCA),Bias,Slope,0.36,92,0.00
+NO2,Clarity Collocation 4,Minneapolis - Near Road (MPCA),Bias,Intercept,7.92,92,0.00
+NO2,Clarity Collocation 4,Minneapolis - Near Road (MPCA),Bias,R-squared,0.54,92,0.00
+NO2,Clarity Collocation 4,NENO Burgess,Precision,COD,0.08,92,10.54
+NO2,Clarity Collocation 4,NENO Jackson,Precision,COD,0.18,12,12.55
+NO2,Clarity Collocation 4,NENO Mackubin,Precision,COD,0.09,40,10.72
+NO2,Clarity Collocation 4,UPDC Ashland,Precision,COD,0.06,92,6.30
+NO2,Clarity Collocation 4,UPDC Carroll,Precision,COD,0.12,92,7.52
+NO2,Clarity Collocation 4,UPDC Feronia,Precision,COD,0.06,92,5.93
+NO2,Clarity Collocation 4,UPDC Selby,Precision,COD,0.19,92,7.23
+NO2,Clarity Collocation 4,W7th 7th,Precision,COD,0.11,92,12.20
+NO2,Clarity Collocation 4,W7th Arbor,Precision,COD,0.14,92,10.67
+NO2,Clarity Collocation 4,W7th Fire HQ,Precision,COD,0.08,92,10.98
+NO2,Clarity Collocation 4,W7th Saint City Dental,Precision,COD,0.12,92,10.38
+NO2,GESCC Hoyt,Clarity Collocation 1,Precision,COD,0.15,88,18.98
+NO2,GESCC Hoyt,Clarity Collocation 3,Precision,COD,0.17,92,18.99
+NO2,GESCC Hoyt,Clarity Collocation 4,Precision,COD,0.09,92,18.99
+NO2,GESCC Hoyt,GESCC Larpenteur,Precision,COD,0.14,45,0.64
+NO2,GESCC Hoyt,GESCC Office,Precision,COD,0.16,92,1.89
+NO2,GESCC Hoyt,GESCC Orange,Precision,COD,0.2,92,1.13
+NO2,GESCC Hoyt,GESCC White Bear,Precision,COD,0.04,92,2.90
+NO2,GESCC Hoyt,Minneapolis - Near Road (MPCA),Bias,Slope,0.04,92,18.99
+NO2,GESCC Hoyt,Minneapolis - Near Road (MPCA),Bias,Intercept,9.89,92,18.99
+NO2,GESCC Hoyt,Minneapolis - Near Road (MPCA),Bias,R-squared,0.01,92,18.99
+NO2,GESCC Hoyt,NENO Burgess,Precision,COD,0.1,92,8.57
+NO2,GESCC Hoyt,NENO Jackson,Precision,COD,0.24,12,6.45
+NO2,GESCC Hoyt,NENO Mackubin,Precision,COD,0.11,40,8.29
+NO2,GESCC Hoyt,UPDC Ashland,Precision,COD,0.07,92,13.88
+NO2,GESCC Hoyt,UPDC Carroll,Precision,COD,0.15,92,12.24
+NO2,GESCC Hoyt,UPDC Feronia,Precision,COD,0.07,92,13.55
+NO2,GESCC Hoyt,UPDC Selby,Precision,COD,0.21,92,12.77
+NO2,GESCC Hoyt,W7th 7th,Precision,COD,0.13,92,8.40
+NO2,GESCC Hoyt,W7th Arbor,Precision,COD,0.16,92,11.09
+NO2,GESCC Hoyt,W7th Fire HQ,Precision,COD,0.09,92,11.03
+NO2,GESCC Hoyt,W7th Saint City Dental,Precision,COD,0.15,92,12.75
+NO2,GESCC Larpenteur,Clarity Collocation 1,Precision,COD,0.07,41,18.54
+NO2,GESCC Larpenteur,Clarity Collocation 3,Precision,COD,0.28,45,18.55
+NO2,GESCC Larpenteur,Clarity Collocation 4,Precision,COD,0.08,45,18.55
+NO2,GESCC Larpenteur,GESCC Hoyt,Precision,COD,0.14,45,0.64
+NO2,GESCC Larpenteur,GESCC Office,Precision,COD,0.21,45,1.71
+NO2,GESCC Larpenteur,GESCC Orange,Precision,COD,0.11,45,1.41
+NO2,GESCC Larpenteur,GESCC White Bear,Precision,COD,0.12,45,3.22
+NO2,GESCC Larpenteur,Minneapolis - Near Road (MPCA),Bias,Slope,0.13,45,18.55
+NO2,GESCC Larpenteur,Minneapolis - Near Road (MPCA),Bias,Intercept,11.48,45,18.55
+NO2,GESCC Larpenteur,Minneapolis - Near Road (MPCA),Bias,R-squared,0.08,45,18.55
+NO2,GESCC Larpenteur,NENO Burgess,Precision,COD,0.11,45,8.21
+NO2,GESCC Larpenteur,NENO Jackson,Precision,COD,0.13,12,6.06
+NO2,GESCC Larpenteur,NENO Mackubin,Precision,COD,0.08,14,7.84
+NO2,GESCC Larpenteur,UPDC Ashland,Precision,COD,0.11,45,13.57
+NO2,GESCC Larpenteur,UPDC Carroll,Precision,COD,0.06,45,11.92
+NO2,GESCC Larpenteur,UPDC Feronia,Precision,COD,0.12,45,13.19
+NO2,GESCC Larpenteur,UPDC Selby,Precision,COD,0.1,45,12.46
+NO2,GESCC Larpenteur,W7th 7th,Precision,COD,0.05,45,8.25
+NO2,GESCC Larpenteur,W7th Arbor,Precision,COD,0.07,45,10.94
+NO2,GESCC Larpenteur,W7th Fire HQ,Precision,COD,0.08,45,10.90
+NO2,GESCC Larpenteur,W7th Saint City Dental,Precision,COD,0.06,45,12.62
+NO2,GESCC Office,Clarity Collocation 1,Precision,COD,0.27,88,17.18
+NO2,GESCC Office,Clarity Collocation 3,Precision,COD,0.11,92,17.19
+NO2,GESCC Office,Clarity Collocation 4,Precision,COD,0.18,92,17.19
+NO2,GESCC Office,GESCC Hoyt,Precision,COD,0.16,92,1.89
+NO2,GESCC Office,GESCC Larpenteur,Precision,COD,0.21,45,1.71
+NO2,GESCC Office,GESCC Orange,Precision,COD,0.32,92,1.22
+NO2,GESCC Office,GESCC White Bear,Precision,COD,0.16,92,2.24
+NO2,GESCC Office,Minneapolis - Near Road (MPCA),Bias,Slope,0.05,92,17.19
+NO2,GESCC Office,Minneapolis - Near Road (MPCA),Bias,Intercept,7.33,92,17.19
+NO2,GESCC Office,Minneapolis - Near Road (MPCA),Bias,R-squared,0.02,92,17.19
+NO2,GESCC Office,NENO Burgess,Precision,COD,0.16,92,6.72
+NO2,GESCC Office,NENO Jackson,Precision,COD,0.29,12,4.64
+NO2,GESCC Office,NENO Mackubin,Precision,COD,0.24,40,6.56
+NO2,GESCC Office,UPDC Ashland,Precision,COD,0.18,92,11.99
+NO2,GESCC Office,UPDC Carroll,Precision,COD,0.28,92,10.36
+NO2,GESCC Office,UPDC Feronia,Precision,COD,0.16,92,11.68
+NO2,GESCC Office,UPDC Selby,Precision,COD,0.34,92,10.88
+NO2,GESCC Office,W7th 7th,Precision,COD,0.26,92,6.55
+NO2,GESCC Office,W7th Arbor,Precision,COD,0.29,92,9.24
+NO2,GESCC Office,W7th Fire HQ,Precision,COD,0.21,92,9.20
+NO2,GESCC Office,W7th Saint City Dental,Precision,COD,0.28,92,10.91
+NO2,GESCC Orange,Clarity Collocation 1,Precision,COD,0.09,88,18.37
+NO2,GESCC Orange,Clarity Collocation 3,Precision,COD,0.33,92,18.37
+NO2,GESCC Orange,Clarity Collocation 4,Precision,COD,0.17,92,18.37
+NO2,GESCC Orange,GESCC Hoyt,Precision,COD,0.2,92,1.13
+NO2,GESCC Orange,GESCC Larpenteur,Precision,COD,0.11,45,1.41
+NO2,GESCC Orange,GESCC Office,Precision,COD,0.32,92,1.22
+NO2,GESCC Orange,GESCC White Bear,Precision,COD,0.19,92,1.81
+NO2,GESCC Orange,Minneapolis - Near Road (MPCA),Bias,Slope,0.05,92,18.37
+NO2,GESCC Orange,Minneapolis - Near Road (MPCA),Bias,Intercept,14.24,92,18.37
+NO2,GESCC Orange,Minneapolis - Near Road (MPCA),Bias,R-squared,0.01,92,18.37
+NO2,GESCC Orange,NENO Burgess,Precision,COD,0.2,92,7.86
+NO2,GESCC Orange,NENO Jackson,Precision,COD,0.11,12,5.83
+NO2,GESCC Orange,NENO Mackubin,Precision,COD,0.11,40,7.77
+NO2,GESCC Orange,UPDC Ashland,Precision,COD,0.18,92,13.07
+NO2,GESCC Orange,UPDC Carroll,Precision,COD,0.08,92,11.44
+NO2,GESCC Orange,UPDC Feronia,Precision,COD,0.19,92,12.80
+NO2,GESCC Orange,UPDC Selby,Precision,COD,0.08,92,11.95
+NO2,GESCC Orange,W7th 7th,Precision,COD,0.09,92,7.42
+NO2,GESCC Orange,W7th Arbor,Precision,COD,0.08,92,10.09
+NO2,GESCC Orange,W7th Fire HQ,Precision,COD,0.15,92,10.02
+NO2,GESCC Orange,W7th Saint City Dental,Precision,COD,0.08,92,11.73
+NO2,GESCC White Bear,Clarity Collocation 1,Precision,COD,0.14,88,18.10
+NO2,GESCC White Bear,Clarity Collocation 3,Precision,COD,0.17,92,18.11
+NO2,GESCC White Bear,Clarity Collocation 4,Precision,COD,0.07,92,18.11
+NO2,GESCC White Bear,GESCC Hoyt,Precision,COD,0.04,92,2.90
+NO2,GESCC White Bear,GESCC Larpenteur,Precision,COD,0.12,45,3.22
+NO2,GESCC White Bear,GESCC Office,Precision,COD,0.16,92,2.24
+NO2,GESCC White Bear,GESCC Orange,Precision,COD,0.19,92,1.81
+NO2,GESCC White Bear,Minneapolis - Near Road (MPCA),Bias,Slope,0.08,92,18.10
+NO2,GESCC White Bear,Minneapolis - Near Road (MPCA),Bias,Intercept,9.6,92,18.10
+NO2,GESCC White Bear,Minneapolis - Near Road (MPCA),Bias,R-squared,0.05,92,18.10
+NO2,GESCC White Bear,NENO Burgess,Precision,COD,0.09,92,7.59
+NO2,GESCC White Bear,NENO Jackson,Precision,COD,0.24,12,5.85
+NO2,GESCC White Bear,NENO Mackubin,Precision,COD,0.12,40,7.87
+NO2,GESCC White Bear,UPDC Ashland,Precision,COD,0.05,92,12.45
+NO2,GESCC White Bear,UPDC Carroll,Precision,COD,0.14,92,10.87
+NO2,GESCC White Bear,UPDC Feronia,Precision,COD,0.05,92,12.34
+NO2,GESCC White Bear,UPDC Selby,Precision,COD,0.2,92,11.33
+NO2,GESCC White Bear,W7th 7th,Precision,COD,0.12,92,6.47
+NO2,GESCC White Bear,W7th Arbor,Precision,COD,0.16,92,9.04
+NO2,GESCC White Bear,W7th Fire HQ,Precision,COD,0.08,92,8.92
+NO2,GESCC White Bear,W7th Saint City Dental,Precision,COD,0.14,92,10.58
+NO2,NENO Burgess,Clarity Collocation 1,Precision,COD,0.15,88,10.54
+NO2,NENO Burgess,Clarity Collocation 3,Precision,COD,0.19,92,10.54
+NO2,NENO Burgess,Clarity Collocation 4,Precision,COD,0.08,92,10.54
+NO2,NENO Burgess,GESCC Hoyt,Precision,COD,0.1,92,8.57
+NO2,NENO Burgess,GESCC Larpenteur,Precision,COD,0.11,45,8.21
+NO2,NENO Burgess,GESCC Office,Precision,COD,0.16,92,6.72
+NO2,NENO Burgess,GESCC Orange,Precision,COD,0.2,92,7.86
+NO2,NENO Burgess,GESCC White Bear,Precision,COD,0.09,92,7.59
+NO2,NENO Burgess,Minneapolis - Near Road (MPCA),Bias,Slope,0.14,92,10.54
+NO2,NENO Burgess,Minneapolis - Near Road (MPCA),Bias,Intercept,9.06,92,10.54
+NO2,NENO Burgess,Minneapolis - Near Road (MPCA),Bias,R-squared,0.11,92,10.54
+NO2,NENO Burgess,NENO Jackson,Precision,COD,0.1,12,2.19
+NO2,NENO Burgess,NENO Mackubin,Precision,COD,0.09,40,1.60
+NO2,NENO Burgess,UPDC Ashland,Precision,COD,0.08,92,5.42
+NO2,NENO Burgess,UPDC Carroll,Precision,COD,0.15,92,3.79
+NO2,NENO Burgess,UPDC Feronia,Precision,COD,0.06,92,4.98
+NO2,NENO Burgess,UPDC Selby,Precision,COD,0.22,92,4.35
+NO2,NENO Burgess,W7th 7th,Precision,COD,0.15,92,3.03
+NO2,NENO Burgess,W7th Arbor,Precision,COD,0.17,92,4.40
+NO2,NENO Burgess,W7th Fire HQ,Precision,COD,0.11,92,4.60
+NO2,NENO Burgess,W7th Saint City Dental,Precision,COD,0.15,92,5.98
+NO2,NENO Jackson,Clarity Collocation 1,Precision,COD,0.09,12,12.54
+NO2,NENO Jackson,Clarity Collocation 3,Precision,COD,0.44,12,12.55
+NO2,NENO Jackson,Clarity Collocation 4,Precision,COD,0.18,12,12.55
+NO2,NENO Jackson,GESCC Hoyt,Precision,COD,0.24,12,6.45
+NO2,NENO Jackson,GESCC Larpenteur,Precision,COD,0.13,12,6.06
+NO2,NENO Jackson,GESCC Office,Precision,COD,0.29,12,4.64
+NO2,NENO Jackson,GESCC Orange,Precision,COD,0.11,12,5.83
+NO2,NENO Jackson,GESCC White Bear,Precision,COD,0.24,12,5.85
+NO2,NENO Jackson,Minneapolis - Near Road (MPCA),Bias,Slope,0.41,12,12.55
+NO2,NENO Jackson,Minneapolis - Near Road (MPCA),Bias,Intercept,11.04,12,12.55
+NO2,NENO Jackson,Minneapolis - Near Road (MPCA),Bias,R-squared,0.16,12,12.55
+NO2,NENO Jackson,NENO Burgess,Precision,COD,0.1,12,2.19
+NO2,NENO Jackson,NENO Mackubin,Precision,COD,0.07,12,2.02
+NO2,NENO Jackson,UPDC Ashland,Precision,COD,0.21,12,7.61
+NO2,NENO Jackson,UPDC Carroll,Precision,COD,0.1,12,5.97
+NO2,NENO Jackson,UPDC Feronia,Precision,COD,0.21,12,7.15
+NO2,NENO Jackson,UPDC Selby,Precision,COD,0.1,12,6.53
+NO2,NENO Jackson,W7th 7th,Precision,COD,0.12,12,3.70
+NO2,NENO Jackson,W7th Arbor,Precision,COD,0.09,12,5.96
+NO2,NENO Jackson,W7th Fire HQ,Precision,COD,0.16,12,6.06
+NO2,NENO Jackson,W7th Saint City Dental,Precision,COD,0.07,12,7.66
+NO2,NENO Mackubin,Clarity Collocation 1,Precision,COD,0.07,40,10.71
+NO2,NENO Mackubin,Clarity Collocation 3,Precision,COD,0.27,40,10.72
+NO2,NENO Mackubin,Clarity Collocation 4,Precision,COD,0.09,40,10.72
+NO2,NENO Mackubin,GESCC Hoyt,Precision,COD,0.11,40,8.29
+NO2,NENO Mackubin,GESCC Larpenteur,Precision,COD,0.08,14,7.84
+NO2,NENO Mackubin,GESCC Office,Precision,COD,0.24,40,6.56
+NO2,NENO Mackubin,GESCC Orange,Precision,COD,0.11,40,7.77
+NO2,NENO Mackubin,GESCC White Bear,Precision,COD,0.12,40,7.87
+NO2,NENO Mackubin,Minneapolis - Near Road (MPCA),Bias,Slope,0.05,40,10.72
+NO2,NENO Mackubin,Minneapolis - Near Road (MPCA),Bias,Intercept,11.34,40,10.72
+NO2,NENO Mackubin,Minneapolis - Near Road (MPCA),Bias,R-squared,0.01,40,10.72
+NO2,NENO Mackubin,NENO Burgess,Precision,COD,0.09,40,1.60
+NO2,NENO Mackubin,NENO Jackson,Precision,COD,0.07,12,2.02
+NO2,NENO Mackubin,UPDC Ashland,Precision,COD,0.09,40,6.38
+NO2,NENO Mackubin,UPDC Carroll,Precision,COD,0.07,40,4.84
+NO2,NENO Mackubin,UPDC Feronia,Precision,COD,0.1,40,5.69
+NO2,NENO Mackubin,UPDC Selby,Precision,COD,0.14,40,5.41
+NO2,NENO Mackubin,W7th 7th,Precision,COD,0.08,40,4.50
+NO2,NENO Mackubin,W7th Arbor,Precision,COD,0.08,40,5.99
+NO2,NENO Mackubin,W7th Fire HQ,Precision,COD,0.09,40,6.19
+NO2,NENO Mackubin,W7th Saint City Dental,Precision,COD,0.07,40,7.53
+NO2,UPDC Ashland,Clarity Collocation 1,Precision,COD,0.12,88,6.30
+NO2,UPDC Ashland,Clarity Collocation 3,Precision,COD,0.18,92,6.30
+NO2,UPDC Ashland,Clarity Collocation 4,Precision,COD,0.06,92,6.30
+NO2,UPDC Ashland,GESCC Hoyt,Precision,COD,0.07,92,13.88
+NO2,UPDC Ashland,GESCC Larpenteur,Precision,COD,0.11,45,13.57
+NO2,UPDC Ashland,GESCC Office,Precision,COD,0.18,92,11.99
+NO2,UPDC Ashland,GESCC Orange,Precision,COD,0.18,92,13.07
+NO2,UPDC Ashland,GESCC White Bear,Precision,COD,0.05,92,12.45
+NO2,UPDC Ashland,Minneapolis - Near Road (MPCA),Bias,Slope,0.16,92,6.30
+NO2,UPDC Ashland,Minneapolis - Near Road (MPCA),Bias,Intercept,9.26,92,6.30
+NO2,UPDC Ashland,Minneapolis - Near Road (MPCA),Bias,R-squared,0.25,92,6.30
+NO2,UPDC Ashland,NENO Burgess,Precision,COD,0.08,92,5.42
+NO2,UPDC Ashland,NENO Jackson,Precision,COD,0.21,12,7.61
+NO2,UPDC Ashland,NENO Mackubin,Precision,COD,0.09,40,6.38
+NO2,UPDC Ashland,UPDC Carroll,Precision,COD,0.12,92,1.64
+NO2,UPDC Ashland,UPDC Feronia,Precision,COD,0.04,92,1.15
+NO2,UPDC Ashland,UPDC Selby,Precision,COD,0.19,92,1.12
+NO2,UPDC Ashland,W7th 7th,Precision,COD,0.11,92,6.14
+NO2,UPDC Ashland,W7th Arbor,Precision,COD,0.14,92,4.37
+NO2,UPDC Ashland,W7th Fire HQ,Precision,COD,0.07,92,4.68
+NO2,UPDC Ashland,W7th Saint City Dental,Precision,COD,0.13,92,4.28
+NO2,UPDC Carroll,Clarity Collocation 1,Precision,COD,0.03,88,7.51
+NO2,UPDC Carroll,Clarity Collocation 3,Precision,COD,0.29,92,7.52
+NO2,UPDC Carroll,Clarity Collocation 4,Precision,COD,0.12,92,7.52
+NO2,UPDC Carroll,GESCC Hoyt,Precision,COD,0.15,92,12.24
+NO2,UPDC Carroll,GESCC Larpenteur,Precision,COD,0.06,45,11.92
+NO2,UPDC Carroll,GESCC Office,Precision,COD,0.28,92,10.36
+NO2,UPDC Carroll,GESCC Orange,Precision,COD,0.08,92,11.44
+NO2,UPDC Carroll,GESCC White Bear,Precision,COD,0.14,92,10.87
+NO2,UPDC Carroll,Minneapolis - Near Road (MPCA),Bias,Slope,0.19,92,7.51
+NO2,UPDC Carroll,Minneapolis - Near Road (MPCA),Bias,Intercept,11.84,92,7.51
+NO2,UPDC Carroll,Minneapolis - Near Road (MPCA),Bias,R-squared,0.21,92,7.51
+NO2,UPDC Carroll,NENO Burgess,Precision,COD,0.15,92,3.79
+NO2,UPDC Carroll,NENO Jackson,Precision,COD,0.1,12,5.97
+NO2,UPDC Carroll,NENO Mackubin,Precision,COD,0.07,40,4.84
+NO2,UPDC Carroll,UPDC Ashland,Precision,COD,0.12,92,1.64
+NO2,UPDC Carroll,UPDC Feronia,Precision,COD,0.14,92,1.59
+NO2,UPDC Carroll,UPDC Selby,Precision,COD,0.08,92,0.58
+NO2,UPDC Carroll,W7th 7th,Precision,COD,0.04,92,4.70
+NO2,UPDC Carroll,W7th Arbor,Precision,COD,0.04,92,3.47
+NO2,UPDC Carroll,W7th Fire HQ,Precision,COD,0.09,92,3.80
+NO2,UPDC Carroll,W7th Saint City Dental,Precision,COD,0.03,92,4.04
+NO2,UPDC Feronia,Clarity Collocation 1,Precision,COD,0.14,88,5.93
+NO2,UPDC Feronia,Clarity Collocation 3,Precision,COD,0.17,92,5.93
+NO2,UPDC Feronia,Clarity Collocation 4,Precision,COD,0.06,92,5.93
+NO2,UPDC Feronia,GESCC Hoyt,Precision,COD,0.07,92,13.55
+NO2,UPDC Feronia,GESCC Larpenteur,Precision,COD,0.12,45,13.19
+NO2,UPDC Feronia,GESCC Office,Precision,COD,0.16,92,11.68
+NO2,UPDC Feronia,GESCC Orange,Precision,COD,0.19,92,12.80
+NO2,UPDC Feronia,GESCC White Bear,Precision,COD,0.05,92,12.34
+NO2,UPDC Feronia,Minneapolis - Near Road (MPCA),Bias,Slope,0.22,92,5.93
+NO2,UPDC Feronia,Minneapolis - Near Road (MPCA),Bias,Intercept,8.46,92,5.93
+NO2,UPDC Feronia,Minneapolis - Near Road (MPCA),Bias,R-squared,0.29,92,5.93
+NO2,UPDC Feronia,NENO Burgess,Precision,COD,0.06,92,4.98
+NO2,UPDC Feronia,NENO Jackson,Precision,COD,0.21,12,7.15
+NO2,UPDC Feronia,NENO Mackubin,Precision,COD,0.1,40,5.69
+NO2,UPDC Feronia,UPDC Ashland,Precision,COD,0.04,92,1.15
+NO2,UPDC Feronia,UPDC Carroll,Precision,COD,0.14,92,1.59
+NO2,UPDC Feronia,UPDC Selby,Precision,COD,0.21,92,1.41
+NO2,UPDC Feronia,W7th 7th,Precision,COD,0.13,92,6.27
+NO2,UPDC Feronia,W7th Arbor,Precision,COD,0.16,92,4.95
+NO2,UPDC Feronia,W7th Fire HQ,Precision,COD,0.09,92,5.28
+NO2,UPDC Feronia,W7th Saint City Dental,Precision,COD,0.14,92,5.19
+NO2,UPDC Selby,Clarity Collocation 1,Precision,COD,0.1,88,7.23
+NO2,UPDC Selby,Clarity Collocation 3,Precision,COD,0.34,92,7.23
+NO2,UPDC Selby,Clarity Collocation 4,Precision,COD,0.19,92,7.23
+NO2,UPDC Selby,GESCC Hoyt,Precision,COD,0.21,92,12.77
+NO2,UPDC Selby,GESCC Larpenteur,Precision,COD,0.1,45,12.46
+NO2,UPDC Selby,GESCC Office,Precision,COD,0.34,92,10.88
+NO2,UPDC Selby,GESCC Orange,Precision,COD,0.08,92,11.95
+NO2,UPDC Selby,GESCC White Bear,Precision,COD,0.2,92,11.33
+NO2,UPDC Selby,Minneapolis - Near Road (MPCA),Bias,Slope,0.03,92,7.23
+NO2,UPDC Selby,Minneapolis - Near Road (MPCA),Bias,Intercept,15.07,92,7.23
+NO2,UPDC Selby,Minneapolis - Near Road (MPCA),Bias,R-squared,0.0,92,7.23
+NO2,UPDC Selby,NENO Burgess,Precision,COD,0.22,92,4.35
+NO2,UPDC Selby,NENO Jackson,Precision,COD,0.1,12,6.53
+NO2,UPDC Selby,NENO Mackubin,Precision,COD,0.14,40,5.41
+NO2,UPDC Selby,UPDC Ashland,Precision,COD,0.19,92,1.12
+NO2,UPDC Selby,UPDC Carroll,Precision,COD,0.08,92,0.58
+NO2,UPDC Selby,UPDC Feronia,Precision,COD,0.21,92,1.41
+NO2,UPDC Selby,W7th 7th,Precision,COD,0.09,92,5.06
+NO2,UPDC Selby,W7th Arbor,Precision,COD,0.07,92,3.54
+NO2,UPDC Selby,W7th Fire HQ,Precision,COD,0.16,92,3.87
+NO2,UPDC Selby,W7th Saint City Dental,Precision,COD,0.09,92,3.85
+NO2,W7th 7th,Clarity Collocation 1,Precision,COD,0.06,88,12.20
+NO2,W7th 7th,Clarity Collocation 3,Precision,COD,0.27,92,12.20
+NO2,W7th 7th,Clarity Collocation 4,Precision,COD,0.11,92,12.20
+NO2,W7th 7th,GESCC Hoyt,Precision,COD,0.13,92,8.40
+NO2,W7th 7th,GESCC Larpenteur,Precision,COD,0.05,45,8.25
+NO2,W7th 7th,GESCC Office,Precision,COD,0.26,92,6.55
+NO2,W7th 7th,GESCC Orange,Precision,COD,0.09,92,7.42
+NO2,W7th 7th,GESCC White Bear,Precision,COD,0.12,92,6.47
+NO2,W7th 7th,Minneapolis - Near Road (MPCA),Bias,Slope,0.09,92,12.20
+NO2,W7th 7th,Minneapolis - Near Road (MPCA),Bias,Intercept,12.2,92,12.20
+NO2,W7th 7th,Minneapolis - Near Road (MPCA),Bias,R-squared,0.03,92,12.20
+NO2,W7th 7th,NENO Burgess,Precision,COD,0.15,92,3.03
+NO2,W7th 7th,NENO Jackson,Precision,COD,0.12,12,3.70
+NO2,W7th 7th,NENO Mackubin,Precision,COD,0.08,40,4.50
+NO2,W7th 7th,UPDC Ashland,Precision,COD,0.11,92,6.14
+NO2,W7th 7th,UPDC Carroll,Precision,COD,0.04,92,4.70
+NO2,W7th 7th,UPDC Feronia,Precision,COD,0.13,92,6.27
+NO2,W7th 7th,UPDC Selby,Precision,COD,0.09,92,5.06
+NO2,W7th 7th,W7th Arbor,Precision,COD,0.06,92,2.69
+NO2,W7th 7th,W7th Fire HQ,Precision,COD,0.08,92,2.66
+NO2,W7th 7th,W7th Saint City Dental,Precision,COD,0.06,92,4.38
+NO2,W7th Arbor,Clarity Collocation 1,Precision,COD,0.05,88,10.67
+NO2,W7th Arbor,Clarity Collocation 3,Precision,COD,0.3,92,10.67
+NO2,W7th Arbor,Clarity Collocation 4,Precision,COD,0.14,92,10.67
+NO2,W7th Arbor,GESCC Hoyt,Precision,COD,0.16,92,11.09
+NO2,W7th Arbor,GESCC Larpenteur,Precision,COD,0.07,45,10.94
+NO2,W7th Arbor,GESCC Office,Precision,COD,0.29,92,9.24
+NO2,W7th Arbor,GESCC Orange,Precision,COD,0.08,92,10.09
+NO2,W7th Arbor,GESCC White Bear,Precision,COD,0.16,92,9.04
+NO2,W7th Arbor,Minneapolis - Near Road (MPCA),Bias,Slope,0.12,92,10.67
+NO2,W7th Arbor,Minneapolis - Near Road (MPCA),Bias,Intercept,12.81,92,10.67
+NO2,W7th Arbor,Minneapolis - Near Road (MPCA),Bias,R-squared,0.14,92,10.67
+NO2,W7th Arbor,NENO Burgess,Precision,COD,0.17,92,4.40
+NO2,W7th Arbor,NENO Jackson,Precision,COD,0.09,12,5.96
+NO2,W7th Arbor,NENO Mackubin,Precision,COD,0.08,40,5.99
+NO2,W7th Arbor,UPDC Ashland,Precision,COD,0.14,92,4.37
+NO2,W7th Arbor,UPDC Carroll,Precision,COD,0.04,92,3.47
+NO2,W7th Arbor,UPDC Feronia,Precision,COD,0.16,92,4.95
+NO2,W7th Arbor,UPDC Selby,Precision,COD,0.07,92,3.54
+NO2,W7th Arbor,W7th 7th,Precision,COD,0.06,92,2.69
+NO2,W7th Arbor,W7th Fire HQ,Precision,COD,0.11,92,0.33
+NO2,W7th Arbor,W7th Saint City Dental,Precision,COD,0.03,92,1.72
+NO2,W7th Fire HQ,Clarity Collocation 1,Precision,COD,0.1,88,10.98
+NO2,W7th Fire HQ,Clarity Collocation 3,Precision,COD,0.22,92,10.98
+NO2,W7th Fire HQ,Clarity Collocation 4,Precision,COD,0.08,92,10.98
+NO2,W7th Fire HQ,GESCC Hoyt,Precision,COD,0.09,92,11.03
+NO2,W7th Fire HQ,GESCC Larpenteur,Precision,COD,0.08,45,10.90
+NO2,W7th Fire HQ,GESCC Office,Precision,COD,0.21,92,9.20
+NO2,W7th Fire HQ,GESCC Orange,Precision,COD,0.15,92,10.02
+NO2,W7th Fire HQ,GESCC White Bear,Precision,COD,0.08,92,8.92
+NO2,W7th Fire HQ,Minneapolis - Near Road (MPCA),Bias,Slope,0.18,92,10.98
+NO2,W7th Fire HQ,Minneapolis - Near Road (MPCA),Bias,Intercept,10.09,92,10.98
+NO2,W7th Fire HQ,Minneapolis - Near Road (MPCA),Bias,R-squared,0.13,92,10.98
+NO2,W7th Fire HQ,NENO Burgess,Precision,COD,0.11,92,4.60
+NO2,W7th Fire HQ,NENO Jackson,Precision,COD,0.16,12,6.06
+NO2,W7th Fire HQ,NENO Mackubin,Precision,COD,0.09,40,6.19
+NO2,W7th Fire HQ,UPDC Ashland,Precision,COD,0.07,92,4.68
+NO2,W7th Fire HQ,UPDC Carroll,Precision,COD,0.09,92,3.80
+NO2,W7th Fire HQ,UPDC Feronia,Precision,COD,0.09,92,5.28
+NO2,W7th Fire HQ,UPDC Selby,Precision,COD,0.16,92,3.87
+NO2,W7th Fire HQ,W7th 7th,Precision,COD,0.08,92,2.66
+NO2,W7th Fire HQ,W7th Arbor,Precision,COD,0.11,92,0.33
+NO2,W7th Fire HQ,W7th Saint City Dental,Precision,COD,0.1,92,1.72
+NO2,W7th Saint City Dental,Clarity Collocation 1,Precision,COD,0.04,88,10.38
+NO2,W7th Saint City Dental,Clarity Collocation 3,Precision,COD,0.29,92,10.38
+NO2,W7th Saint City Dental,Clarity Collocation 4,Precision,COD,0.12,92,10.38
+NO2,W7th Saint City Dental,GESCC Hoyt,Precision,COD,0.15,92,12.75
+NO2,W7th Saint City Dental,GESCC Larpenteur,Precision,COD,0.06,45,12.62
+NO2,W7th Saint City Dental,GESCC Office,Precision,COD,0.28,92,10.91
+NO2,W7th Saint City Dental,GESCC Orange,Precision,COD,0.08,92,11.73
+NO2,W7th Saint City Dental,GESCC White Bear,Precision,COD,0.14,92,10.58
+NO2,W7th Saint City Dental,Minneapolis - Near Road (MPCA),Bias,Slope,0.14,92,10.38
+NO2,W7th Saint City Dental,Minneapolis - Near Road (MPCA),Bias,Intercept,12.27,92,10.38
+NO2,W7th Saint City Dental,Minneapolis - Near Road (MPCA),Bias,R-squared,0.24,92,10.38
+NO2,W7th Saint City Dental,NENO Burgess,Precision,COD,0.15,92,5.98
+NO2,W7th Saint City Dental,NENO Jackson,Precision,COD,0.07,12,7.66
+NO2,W7th Saint City Dental,NENO Mackubin,Precision,COD,0.07,40,7.53
+NO2,W7th Saint City Dental,UPDC Ashland,Precision,COD,0.13,92,4.28
+NO2,W7th Saint City Dental,UPDC Carroll,Precision,COD,0.03,92,4.04
+NO2,W7th Saint City Dental,UPDC Feronia,Precision,COD,0.14,92,5.19
+NO2,W7th Saint City Dental,UPDC Selby,Precision,COD,0.09,92,3.85
+NO2,W7th Saint City Dental,W7th 7th,Precision,COD,0.06,92,4.38
+NO2,W7th Saint City Dental,W7th Arbor,Precision,COD,0.03,92,1.72
+NO2,W7th Saint City Dental,W7th Fire HQ,Precision,COD,0.1,92,1.72
+PM10,EPNI 16th Ave,PPCC Cook,Precision,COD,0.12,13,15.64
+PM10,EPNI 16th Ave,PPCC Hyacinth,Precision,COD,0.06,6,15.96
+PM10,EPNI 16th Ave,QuantAQ Collocation,Precision,COD,0.08,14,1.08
+PM10,EPNI 16th Ave,W7th Arbor,Precision,COD,0.13,14,10.15
+PM10,EPNI 16th Ave,W7th Fire HQ,Precision,COD,0.1,14,10.45
+PM10,PPCC Cook,EPNI 16th Ave,Precision,COD,0.12,13,15.64
+PM10,PPCC Cook,PPCC Hyacinth,Precision,COD,0.04,6,0.82
+PM10,PPCC Cook,QuantAQ Collocation,Precision,COD,0.09,91,15.72
+PM10,PPCC Cook,W7th Arbor,Precision,COD,0.12,80,7.59
+PM10,PPCC Cook,W7th Fire HQ,Precision,COD,0.1,89,7.55
+PM10,PPCC Hyacinth,EPNI 16th Ave,Precision,COD,0.06,6,15.96
+PM10,PPCC Hyacinth,PPCC Cook,Precision,COD,0.04,6,0.82
+PM10,PPCC Hyacinth,QuantAQ Collocation,Precision,COD,0.07,6,15.99
+PM10,PPCC Hyacinth,W7th Arbor,Precision,COD,0.08,6,8.27
+PM10,PPCC Hyacinth,W7th Fire HQ,Precision,COD,0.11,6,8.25
+PM10,QuantAQ Collocation,EPNI 16th Ave,Precision,COD,0.08,14,1.08
+PM10,QuantAQ Collocation,PPCC Cook,Precision,COD,0.09,91,15.72
+PM10,QuantAQ Collocation,PPCC Hyacinth,Precision,COD,0.07,6,15.99
+PM10,QuantAQ Collocation,W7th Arbor,Precision,COD,0.12,81,10.67
+PM10,QuantAQ Collocation,W7th Fire HQ,Precision,COD,0.08,90,10.98
+PM10,W7th Arbor,EPNI 16th Ave,Precision,COD,0.13,14,10.15
+PM10,W7th Arbor,PPCC Cook,Precision,COD,0.12,80,7.59
+PM10,W7th Arbor,PPCC Hyacinth,Precision,COD,0.08,6,8.27
+PM10,W7th Arbor,QuantAQ Collocation,Precision,COD,0.12,81,10.67
+PM10,W7th Arbor,W7th Fire HQ,Precision,COD,0.12,79,0.33
+PM10,W7th Fire HQ,EPNI 16th Ave,Precision,COD,0.1,14,10.45
+PM10,W7th Fire HQ,PPCC Cook,Precision,COD,0.1,89,7.55
+PM10,W7th Fire HQ,PPCC Hyacinth,Precision,COD,0.11,6,8.25
+PM10,W7th Fire HQ,QuantAQ Collocation,Precision,COD,0.08,90,10.98
+PM10,W7th Fire HQ,W7th Arbor,Precision,COD,0.12,79,0.33
+PM2.5,Clarity Collocation 1,Clarity Collocation 3,Precision,COD,0.03,88,0.01
+PM2.5,Clarity Collocation 1,Clarity Collocation 4,Precision,COD,0.01,88,0.01
+PM2.5,Clarity Collocation 1,EPNI 16th Ave,Precision,COD,0.17,14,1.08
+PM2.5,Clarity Collocation 1,GESCC Hoyt,Precision,COD,0.07,56,18.98
+PM2.5,Clarity Collocation 1,GESCC Larpenteur,Precision,COD,0.2,41,18.54
+PM2.5,Clarity Collocation 1,GESCC Office,Precision,COD,0.08,88,17.18
+PM2.5,Clarity Collocation 1,GESCC Orange,Precision,COD,0.09,84,18.37
+PM2.5,Clarity Collocation 1,GESCC White Bear,Precision,COD,0.06,88,18.10
+PM2.5,Clarity Collocation 1,Minneapolis - Near Road (MPCA),Bias,Slope,1.13,88,0.01
+PM2.5,Clarity Collocation 1,Minneapolis - Near Road (MPCA),Bias,Intercept,0.55,88,0.01
+PM2.5,Clarity Collocation 1,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,88,0.01
+PM2.5,Clarity Collocation 1,NENO Burgess,Precision,COD,0.05,88,10.54
+PM2.5,Clarity Collocation 1,NENO Jackson,Precision,COD,0.09,12,12.54
+PM2.5,Clarity Collocation 1,NENO Mackubin,Precision,COD,0.05,40,10.71
+PM2.5,Clarity Collocation 1,PPCC Cook,Precision,COD,0.14,88,15.72
+PM2.5,Clarity Collocation 1,PPCC Hyacinth,Precision,COD,0.16,7,15.98
+PM2.5,Clarity Collocation 1,QuantAQ Collocation,Precision,COD,0.08,88,0.01
+PM2.5,Clarity Collocation 1,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.07,86,17.28
+PM2.5,Clarity Collocation 1,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.7,86,17.28
+PM2.5,Clarity Collocation 1,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,86,17.28
+PM2.5,Clarity Collocation 1,UPDC Ashland,Precision,COD,0.04,88,6.30
+PM2.5,Clarity Collocation 1,UPDC Carroll,Precision,COD,0.04,88,7.51
+PM2.5,Clarity Collocation 1,UPDC Feronia,Precision,COD,0.04,88,5.93
+PM2.5,Clarity Collocation 1,UPDC Selby,Precision,COD,0.04,88,7.23
+PM2.5,Clarity Collocation 1,W7th 7th,Precision,COD,0.05,88,12.20
+PM2.5,Clarity Collocation 1,W7th Arbor,Precision,COD,0.13,88,10.67
+PM2.5,Clarity Collocation 1,W7th Fire HQ,Precision,COD,0.05,88,10.98
+PM2.5,Clarity Collocation 1,W7th Saint City Dental,Precision,COD,0.07,88,10.38
+PM2.5,Clarity Collocation 3,Clarity Collocation 1,Precision,COD,0.03,88,0.01
+PM2.5,Clarity Collocation 3,Clarity Collocation 4,Precision,COD,0.03,92,0.00
+PM2.5,Clarity Collocation 3,EPNI 16th Ave,Precision,COD,0.19,14,1.08
+PM2.5,Clarity Collocation 3,GESCC Hoyt,Precision,COD,0.08,56,18.99
+PM2.5,Clarity Collocation 3,GESCC Larpenteur,Precision,COD,0.21,45,18.55
+PM2.5,Clarity Collocation 3,GESCC Office,Precision,COD,0.09,92,17.19
+PM2.5,Clarity Collocation 3,GESCC Orange,Precision,COD,0.09,88,18.37
+PM2.5,Clarity Collocation 3,GESCC White Bear,Precision,COD,0.07,92,18.11
+PM2.5,Clarity Collocation 3,Minneapolis - Near Road (MPCA),Bias,Slope,1.18,92,0.00
+PM2.5,Clarity Collocation 3,Minneapolis - Near Road (MPCA),Bias,Intercept,-0.12,92,0.00
+PM2.5,Clarity Collocation 3,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,0.00
+PM2.5,Clarity Collocation 3,NENO Burgess,Precision,COD,0.06,92,10.54
+PM2.5,Clarity Collocation 3,NENO Jackson,Precision,COD,0.08,12,12.55
+PM2.5,Clarity Collocation 3,NENO Mackubin,Precision,COD,0.06,40,10.72
+PM2.5,Clarity Collocation 3,PPCC Cook,Precision,COD,0.15,92,15.72
+PM2.5,Clarity Collocation 3,PPCC Hyacinth,Precision,COD,0.14,7,15.99
+PM2.5,Clarity Collocation 3,QuantAQ Collocation,Precision,COD,0.08,92,0.00
+PM2.5,Clarity Collocation 3,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.11,90,17.28
+PM2.5,Clarity Collocation 3,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.08,90,17.28
+PM2.5,Clarity Collocation 3,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.98,90,17.28
+PM2.5,Clarity Collocation 3,UPDC Ashland,Precision,COD,0.05,92,6.30
+PM2.5,Clarity Collocation 3,UPDC Carroll,Precision,COD,0.05,92,7.52
+PM2.5,Clarity Collocation 3,UPDC Feronia,Precision,COD,0.04,92,5.93
+PM2.5,Clarity Collocation 3,UPDC Selby,Precision,COD,0.06,92,7.23
+PM2.5,Clarity Collocation 3,W7th 7th,Precision,COD,0.05,92,12.20
+PM2.5,Clarity Collocation 3,W7th Arbor,Precision,COD,0.13,92,10.67
+PM2.5,Clarity Collocation 3,W7th Fire HQ,Precision,COD,0.05,92,10.98
+PM2.5,Clarity Collocation 3,W7th Saint City Dental,Precision,COD,0.07,92,10.38
+PM2.5,Clarity Collocation 4,Clarity Collocation 1,Precision,COD,0.01,88,0.01
+PM2.5,Clarity Collocation 4,Clarity Collocation 3,Precision,COD,0.03,92,0.00
+PM2.5,Clarity Collocation 4,EPNI 16th Ave,Precision,COD,0.16,14,1.08
+PM2.5,Clarity Collocation 4,GESCC Hoyt,Precision,COD,0.06,56,18.99
+PM2.5,Clarity Collocation 4,GESCC Larpenteur,Precision,COD,0.2,45,18.55
+PM2.5,Clarity Collocation 4,GESCC Office,Precision,COD,0.07,92,17.19
+PM2.5,Clarity Collocation 4,GESCC Orange,Precision,COD,0.08,88,18.37
+PM2.5,Clarity Collocation 4,GESCC White Bear,Precision,COD,0.06,92,18.11
+PM2.5,Clarity Collocation 4,Minneapolis - Near Road (MPCA),Bias,Slope,1.18,92,0.00
+PM2.5,Clarity Collocation 4,Minneapolis - Near Road (MPCA),Bias,Intercept,0.09,92,0.00
+PM2.5,Clarity Collocation 4,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,0.00
+PM2.5,Clarity Collocation 4,NENO Burgess,Precision,COD,0.06,92,10.54
+PM2.5,Clarity Collocation 4,NENO Jackson,Precision,COD,0.08,12,12.55
+PM2.5,Clarity Collocation 4,NENO Mackubin,Precision,COD,0.05,40,10.72
+PM2.5,Clarity Collocation 4,PPCC Cook,Precision,COD,0.14,92,15.72
+PM2.5,Clarity Collocation 4,PPCC Hyacinth,Precision,COD,0.15,7,15.99
+PM2.5,Clarity Collocation 4,QuantAQ Collocation,Precision,COD,0.08,92,0.00
+PM2.5,Clarity Collocation 4,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.11,90,17.28
+PM2.5,Clarity Collocation 4,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.28,90,17.28
+PM2.5,Clarity Collocation 4,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.98,90,17.28
+PM2.5,Clarity Collocation 4,UPDC Ashland,Precision,COD,0.04,92,6.30
+PM2.5,Clarity Collocation 4,UPDC Carroll,Precision,COD,0.04,92,7.52
+PM2.5,Clarity Collocation 4,UPDC Feronia,Precision,COD,0.04,92,5.93
+PM2.5,Clarity Collocation 4,UPDC Selby,Precision,COD,0.04,92,7.23
+PM2.5,Clarity Collocation 4,W7th 7th,Precision,COD,0.04,92,12.20
+PM2.5,Clarity Collocation 4,W7th Arbor,Precision,COD,0.12,92,10.67
+PM2.5,Clarity Collocation 4,W7th Fire HQ,Precision,COD,0.05,92,10.98
+PM2.5,Clarity Collocation 4,W7th Saint City Dental,Precision,COD,0.06,92,10.38
+PM2.5,EPNI 16th Ave,Clarity Collocation 1,Precision,COD,0.17,14,1.08
+PM2.5,EPNI 16th Ave,Clarity Collocation 3,Precision,COD,0.19,14,1.08
+PM2.5,EPNI 16th Ave,Clarity Collocation 4,Precision,COD,0.16,14,1.08
+PM2.5,EPNI 16th Ave,GESCC Hoyt,Precision,COD,0.13,14,18.98
+PM2.5,EPNI 16th Ave,GESCC Larpenteur,Precision,COD,0.11,14,18.57
+PM2.5,EPNI 16th Ave,GESCC Office,Precision,COD,0.11,14,17.15
+PM2.5,EPNI 16th Ave,GESCC Orange,Precision,COD,0.08,14,18.31
+PM2.5,EPNI 16th Ave,GESCC White Bear,Precision,COD,0.14,14,17.94
+PM2.5,EPNI 16th Ave,Minneapolis - Near Road (MPCA),Bias,Slope,1.42,14,1.08
+PM2.5,EPNI 16th Ave,Minneapolis - Near Road (MPCA),Bias,Intercept,-1.94,14,1.08
+PM2.5,EPNI 16th Ave,Minneapolis - Near Road (MPCA),Bias,R-squared,0.92,14,1.08
+PM2.5,EPNI 16th Ave,NENO Burgess,Precision,COD,0.18,14,10.45
+PM2.5,EPNI 16th Ave,NENO Jackson,Precision,COD,0.16,12,12.53
+PM2.5,EPNI 16th Ave,NENO Mackubin,Precision,COD,0.12,14,10.79
+PM2.5,EPNI 16th Ave,PPCC Cook,Precision,COD,0.11,14,15.64
+PM2.5,EPNI 16th Ave,PPCC Hyacinth,Precision,COD,0.06,7,15.96
+PM2.5,EPNI 16th Ave,QuantAQ Collocation,Precision,COD,0.15,14,1.08
+PM2.5,EPNI 16th Ave,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.61,14,17.10
+PM2.5,EPNI 16th Ave,St. Paul-Harding H.S. (MPCA),Bias,Intercept,-1.06,14,17.10
+PM2.5,EPNI 16th Ave,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.97,14,17.10
+PM2.5,EPNI 16th Ave,UPDC Ashland,Precision,COD,0.12,14,5.81
+PM2.5,EPNI 16th Ave,UPDC Carroll,Precision,COD,0.13,14,7.17
+PM2.5,EPNI 16th Ave,UPDC Feronia,Precision,COD,0.13,14,5.63
+PM2.5,EPNI 16th Ave,UPDC Selby,Precision,COD,0.13,14,6.82
+PM2.5,EPNI 16th Ave,W7th 7th,Precision,COD,0.13,14,11.87
+PM2.5,EPNI 16th Ave,W7th Arbor,Precision,COD,0.09,14,10.15
+PM2.5,EPNI 16th Ave,W7th Fire HQ,Precision,COD,0.14,14,10.45
+PM2.5,EPNI 16th Ave,W7th Saint City Dental,Precision,COD,0.09,14,9.71
+PM2.5,GESCC Hoyt,Clarity Collocation 1,Precision,COD,0.07,56,18.98
+PM2.5,GESCC Hoyt,Clarity Collocation 3,Precision,COD,0.08,56,18.99
+PM2.5,GESCC Hoyt,Clarity Collocation 4,Precision,COD,0.06,56,18.99
+PM2.5,GESCC Hoyt,EPNI 16th Ave,Precision,COD,0.13,14,18.98
+PM2.5,GESCC Hoyt,GESCC Larpenteur,Precision,COD,0.18,16,0.64
+PM2.5,GESCC Hoyt,GESCC Office,Precision,COD,0.07,56,1.89
+PM2.5,GESCC Hoyt,GESCC Orange,Precision,COD,0.07,52,1.13
+PM2.5,GESCC Hoyt,GESCC White Bear,Precision,COD,0.05,56,2.90
+PM2.5,GESCC Hoyt,Minneapolis - Near Road (MPCA),Bias,Slope,1.13,56,18.99
+PM2.5,GESCC Hoyt,Minneapolis - Near Road (MPCA),Bias,Intercept,-0.03,56,18.99
+PM2.5,GESCC Hoyt,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,56,18.99
+PM2.5,GESCC Hoyt,NENO Burgess,Precision,COD,0.08,56,8.57
+PM2.5,GESCC Hoyt,NENO Jackson,Precision,COD,0.09,12,6.45
+PM2.5,GESCC Hoyt,NENO Mackubin,Precision,COD,0.05,40,8.29
+PM2.5,GESCC Hoyt,PPCC Cook,Precision,COD,0.13,56,3.55
+PM2.5,GESCC Hoyt,PPCC Hyacinth,Precision,COD,0.13,7,3.05
+PM2.5,GESCC Hoyt,QuantAQ Collocation,Precision,COD,0.11,56,18.99
+PM2.5,GESCC Hoyt,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.07,56,3.57
+PM2.5,GESCC Hoyt,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.0,56,3.57
+PM2.5,GESCC Hoyt,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.98,56,3.57
+PM2.5,GESCC Hoyt,UPDC Ashland,Precision,COD,0.07,56,13.88
+PM2.5,GESCC Hoyt,UPDC Carroll,Precision,COD,0.05,56,12.24
+PM2.5,GESCC Hoyt,UPDC Feronia,Precision,COD,0.06,56,13.55
+PM2.5,GESCC Hoyt,UPDC Selby,Precision,COD,0.06,56,12.77
+PM2.5,GESCC Hoyt,W7th 7th,Precision,COD,0.07,56,8.40
+PM2.5,GESCC Hoyt,W7th Arbor,Precision,COD,0.13,56,11.09
+PM2.5,GESCC Hoyt,W7th Fire HQ,Precision,COD,0.07,56,11.03
+PM2.5,GESCC Hoyt,W7th Saint City Dental,Precision,COD,0.06,56,12.75
+PM2.5,GESCC Larpenteur,Clarity Collocation 1,Precision,COD,0.2,41,18.54
+PM2.5,GESCC Larpenteur,Clarity Collocation 3,Precision,COD,0.21,45,18.55
+PM2.5,GESCC Larpenteur,Clarity Collocation 4,Precision,COD,0.2,45,18.55
+PM2.5,GESCC Larpenteur,EPNI 16th Ave,Precision,COD,0.11,14,18.57
+PM2.5,GESCC Larpenteur,GESCC Hoyt,Precision,COD,0.18,16,0.64
+PM2.5,GESCC Larpenteur,GESCC Office,Precision,COD,0.17,45,1.71
+PM2.5,GESCC Larpenteur,GESCC Orange,Precision,COD,0.13,45,1.41
+PM2.5,GESCC Larpenteur,GESCC White Bear,Precision,COD,0.2,45,3.22
+PM2.5,GESCC Larpenteur,Minneapolis - Near Road (MPCA),Bias,Slope,0.62,45,18.55
+PM2.5,GESCC Larpenteur,Minneapolis - Near Road (MPCA),Bias,Intercept,1.42,45,18.55
+PM2.5,GESCC Larpenteur,Minneapolis - Near Road (MPCA),Bias,R-squared,0.8,45,18.55
+PM2.5,GESCC Larpenteur,NENO Burgess,Precision,COD,0.22,45,8.21
+PM2.5,GESCC Larpenteur,NENO Jackson,Precision,COD,0.19,12,6.06
+PM2.5,GESCC Larpenteur,NENO Mackubin,Precision,COD,0.17,14,7.84
+PM2.5,GESCC Larpenteur,PPCC Cook,Precision,COD,0.11,45,3.36
+PM2.5,GESCC Larpenteur,PPCC Hyacinth,Precision,COD,0.09,7,2.74
+PM2.5,GESCC Larpenteur,QuantAQ Collocation,Precision,COD,0.22,45,18.55
+PM2.5,GESCC Larpenteur,St. Paul-Harding H.S. (MPCA),Bias,Slope,0.65,43,3.77
+PM2.5,GESCC Larpenteur,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.74,43,3.77
+PM2.5,GESCC Larpenteur,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.78,43,3.77
+PM2.5,GESCC Larpenteur,UPDC Ashland,Precision,COD,0.18,45,13.57
+PM2.5,GESCC Larpenteur,UPDC Carroll,Precision,COD,0.19,45,11.92
+PM2.5,GESCC Larpenteur,UPDC Feronia,Precision,COD,0.18,45,13.19
+PM2.5,GESCC Larpenteur,UPDC Selby,Precision,COD,0.2,45,12.46
+PM2.5,GESCC Larpenteur,W7th 7th,Precision,COD,0.18,45,8.25
+PM2.5,GESCC Larpenteur,W7th Arbor,Precision,COD,0.13,45,10.94
+PM2.5,GESCC Larpenteur,W7th Fire HQ,Precision,COD,0.19,45,10.90
+PM2.5,GESCC Larpenteur,W7th Saint City Dental,Precision,COD,0.14,45,12.62
+PM2.5,GESCC Office,Clarity Collocation 1,Precision,COD,0.08,88,17.18
+PM2.5,GESCC Office,Clarity Collocation 3,Precision,COD,0.09,92,17.19
+PM2.5,GESCC Office,Clarity Collocation 4,Precision,COD,0.07,92,17.19
+PM2.5,GESCC Office,EPNI 16th Ave,Precision,COD,0.11,14,17.15
+PM2.5,GESCC Office,GESCC Hoyt,Precision,COD,0.07,56,1.89
+PM2.5,GESCC Office,GESCC Larpenteur,Precision,COD,0.17,45,1.71
+PM2.5,GESCC Office,GESCC Orange,Precision,COD,0.09,88,1.22
+PM2.5,GESCC Office,GESCC White Bear,Precision,COD,0.05,92,2.24
+PM2.5,GESCC Office,Minneapolis - Near Road (MPCA),Bias,Slope,1.16,92,17.19
+PM2.5,GESCC Office,Minneapolis - Near Road (MPCA),Bias,Intercept,0.41,92,17.19
+PM2.5,GESCC Office,Minneapolis - Near Road (MPCA),Bias,R-squared,0.97,92,17.19
+PM2.5,GESCC Office,NENO Burgess,Precision,COD,0.07,92,6.72
+PM2.5,GESCC Office,NENO Jackson,Precision,COD,0.09,12,4.64
+PM2.5,GESCC Office,NENO Mackubin,Precision,COD,0.09,40,6.56
+PM2.5,GESCC Office,PPCC Cook,Precision,COD,0.12,92,1.66
+PM2.5,GESCC Office,PPCC Hyacinth,Precision,COD,0.09,7,1.20
+PM2.5,GESCC Office,QuantAQ Collocation,Precision,COD,0.1,92,17.19
+PM2.5,GESCC Office,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.09,90,2.43
+PM2.5,GESCC Office,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.51,90,2.43
+PM2.5,GESCC Office,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.97,90,2.43
+PM2.5,GESCC Office,UPDC Ashland,Precision,COD,0.07,92,11.99
+PM2.5,GESCC Office,UPDC Carroll,Precision,COD,0.06,92,10.36
+PM2.5,GESCC Office,UPDC Feronia,Precision,COD,0.07,92,11.68
+PM2.5,GESCC Office,UPDC Selby,Precision,COD,0.06,92,10.88
+PM2.5,GESCC Office,W7th 7th,Precision,COD,0.07,92,6.55
+PM2.5,GESCC Office,W7th Arbor,Precision,COD,0.12,92,9.24
+PM2.5,GESCC Office,W7th Fire HQ,Precision,COD,0.08,92,9.20
+PM2.5,GESCC Office,W7th Saint City Dental,Precision,COD,0.08,92,10.91
+PM2.5,GESCC Orange,Clarity Collocation 1,Precision,COD,0.09,84,18.37
+PM2.5,GESCC Orange,Clarity Collocation 3,Precision,COD,0.09,88,18.37
+PM2.5,GESCC Orange,Clarity Collocation 4,Precision,COD,0.08,88,18.37
+PM2.5,GESCC Orange,EPNI 16th Ave,Precision,COD,0.08,14,18.31
+PM2.5,GESCC Orange,GESCC Hoyt,Precision,COD,0.07,52,1.13
+PM2.5,GESCC Orange,GESCC Larpenteur,Precision,COD,0.13,45,1.41
+PM2.5,GESCC Orange,GESCC Office,Precision,COD,0.09,88,1.22
+PM2.5,GESCC Orange,GESCC White Bear,Precision,COD,0.08,88,1.81
+PM2.5,GESCC Orange,Minneapolis - Near Road (MPCA),Bias,Slope,1.16,88,18.37
+PM2.5,GESCC Orange,Minneapolis - Near Road (MPCA),Bias,Intercept,-1.04,88,18.37
+PM2.5,GESCC Orange,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,88,18.37
+PM2.5,GESCC Orange,NENO Burgess,Precision,COD,0.1,88,7.86
+PM2.5,GESCC Orange,NENO Jackson,Precision,COD,0.11,12,5.83
+PM2.5,GESCC Orange,NENO Mackubin,Precision,COD,0.07,36,7.77
+PM2.5,GESCC Orange,PPCC Cook,Precision,COD,0.1,88,2.69
+PM2.5,GESCC Orange,PPCC Hyacinth,Precision,COD,0.07,7,2.40
+PM2.5,GESCC Orange,QuantAQ Collocation,Precision,COD,0.13,88,18.37
+PM2.5,GESCC Orange,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.09,86,2.44
+PM2.5,GESCC Orange,St. Paul-Harding H.S. (MPCA),Bias,Intercept,0.1,86,2.44
+PM2.5,GESCC Orange,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,86,2.44
+PM2.5,GESCC Orange,UPDC Ashland,Precision,COD,0.07,88,13.07
+PM2.5,GESCC Orange,UPDC Carroll,Precision,COD,0.07,88,11.44
+PM2.5,GESCC Orange,UPDC Feronia,Precision,COD,0.06,88,12.80
+PM2.5,GESCC Orange,UPDC Selby,Precision,COD,0.08,88,11.95
+PM2.5,GESCC Orange,W7th 7th,Precision,COD,0.07,88,7.42
+PM2.5,GESCC Orange,W7th Arbor,Precision,COD,0.09,88,10.09
+PM2.5,GESCC Orange,W7th Fire HQ,Precision,COD,0.07,88,10.02
+PM2.5,GESCC Orange,W7th Saint City Dental,Precision,COD,0.04,88,11.73
+PM2.5,GESCC White Bear,Clarity Collocation 1,Precision,COD,0.06,88,18.10
+PM2.5,GESCC White Bear,Clarity Collocation 3,Precision,COD,0.07,92,18.11
+PM2.5,GESCC White Bear,Clarity Collocation 4,Precision,COD,0.06,92,18.11
+PM2.5,GESCC White Bear,EPNI 16th Ave,Precision,COD,0.14,14,17.94
+PM2.5,GESCC White Bear,GESCC Hoyt,Precision,COD,0.05,56,2.90
+PM2.5,GESCC White Bear,GESCC Larpenteur,Precision,COD,0.2,45,3.22
+PM2.5,GESCC White Bear,GESCC Office,Precision,COD,0.05,92,2.24
+PM2.5,GESCC White Bear,GESCC Orange,Precision,COD,0.08,88,1.81
+PM2.5,GESCC White Bear,Minneapolis - Near Road (MPCA),Bias,Slope,1.02,92,18.10
+PM2.5,GESCC White Bear,Minneapolis - Near Road (MPCA),Bias,Intercept,1.56,92,18.10
+PM2.5,GESCC White Bear,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,18.10
+PM2.5,GESCC White Bear,NENO Burgess,Precision,COD,0.05,92,7.59
+PM2.5,GESCC White Bear,NENO Jackson,Precision,COD,0.06,12,5.85
+PM2.5,GESCC White Bear,NENO Mackubin,Precision,COD,0.05,40,7.87
+PM2.5,GESCC White Bear,PPCC Cook,Precision,COD,0.13,92,2.65
+PM2.5,GESCC White Bear,PPCC Hyacinth,Precision,COD,0.11,7,2.91
+PM2.5,GESCC White Bear,QuantAQ Collocation,Precision,COD,0.1,92,18.11
+PM2.5,GESCC White Bear,St. Paul-Harding H.S. (MPCA),Bias,Slope,0.96,90,0.93
+PM2.5,GESCC White Bear,St. Paul-Harding H.S. (MPCA),Bias,Intercept,2.53,90,0.93
+PM2.5,GESCC White Bear,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,0.93
+PM2.5,GESCC White Bear,UPDC Ashland,Precision,COD,0.06,92,12.45
+PM2.5,GESCC White Bear,UPDC Carroll,Precision,COD,0.05,92,10.87
+PM2.5,GESCC White Bear,UPDC Feronia,Precision,COD,0.06,92,12.34
+PM2.5,GESCC White Bear,UPDC Selby,Precision,COD,0.04,92,11.33
+PM2.5,GESCC White Bear,W7th 7th,Precision,COD,0.06,92,6.47
+PM2.5,GESCC White Bear,W7th Arbor,Precision,COD,0.13,92,9.04
+PM2.5,GESCC White Bear,W7th Fire HQ,Precision,COD,0.06,92,8.92
+PM2.5,GESCC White Bear,W7th Saint City Dental,Precision,COD,0.08,92,10.58
+PM2.5,NENO Burgess,Clarity Collocation 1,Precision,COD,0.05,88,10.54
+PM2.5,NENO Burgess,Clarity Collocation 3,Precision,COD,0.06,92,10.54
+PM2.5,NENO Burgess,Clarity Collocation 4,Precision,COD,0.06,92,10.54
+PM2.5,NENO Burgess,EPNI 16th Ave,Precision,COD,0.18,14,10.45
+PM2.5,NENO Burgess,GESCC Hoyt,Precision,COD,0.08,56,8.57
+PM2.5,NENO Burgess,GESCC Larpenteur,Precision,COD,0.22,45,8.21
+PM2.5,NENO Burgess,GESCC Office,Precision,COD,0.07,92,6.72
+PM2.5,NENO Burgess,GESCC Orange,Precision,COD,0.1,88,7.86
+PM2.5,NENO Burgess,GESCC White Bear,Precision,COD,0.05,92,7.59
+PM2.5,NENO Burgess,Minneapolis - Near Road (MPCA),Bias,Slope,1.03,92,10.54
+PM2.5,NENO Burgess,Minneapolis - Near Road (MPCA),Bias,Intercept,1.78,92,10.54
+PM2.5,NENO Burgess,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,10.54
+PM2.5,NENO Burgess,NENO Jackson,Precision,COD,0.05,12,2.19
+PM2.5,NENO Burgess,NENO Mackubin,Precision,COD,0.06,40,1.60
+PM2.5,NENO Burgess,PPCC Cook,Precision,COD,0.15,92,5.19
+PM2.5,NENO Burgess,PPCC Hyacinth,Precision,COD,0.11,7,5.53
+PM2.5,NENO Burgess,QuantAQ Collocation,Precision,COD,0.09,92,10.54
+PM2.5,NENO Burgess,St. Paul-Harding H.S. (MPCA),Bias,Slope,0.97,90,6.81
+PM2.5,NENO Burgess,St. Paul-Harding H.S. (MPCA),Bias,Intercept,2.77,90,6.81
+PM2.5,NENO Burgess,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,6.81
+PM2.5,NENO Burgess,UPDC Ashland,Precision,COD,0.06,92,5.42
+PM2.5,NENO Burgess,UPDC Carroll,Precision,COD,0.06,92,3.79
+PM2.5,NENO Burgess,UPDC Feronia,Precision,COD,0.06,92,4.98
+PM2.5,NENO Burgess,UPDC Selby,Precision,COD,0.05,92,4.35
+PM2.5,NENO Burgess,W7th 7th,Precision,COD,0.06,92,3.03
+PM2.5,NENO Burgess,W7th Arbor,Precision,COD,0.14,92,4.40
+PM2.5,NENO Burgess,W7th Fire HQ,Precision,COD,0.07,92,4.60
+PM2.5,NENO Burgess,W7th Saint City Dental,Precision,COD,0.09,92,5.98
+PM2.5,NENO Jackson,Clarity Collocation 1,Precision,COD,0.09,12,12.54
+PM2.5,NENO Jackson,Clarity Collocation 3,Precision,COD,0.08,12,12.55
+PM2.5,NENO Jackson,Clarity Collocation 4,Precision,COD,0.08,12,12.55
+PM2.5,NENO Jackson,EPNI 16th Ave,Precision,COD,0.16,12,12.53
+PM2.5,NENO Jackson,GESCC Hoyt,Precision,COD,0.09,12,6.45
+PM2.5,NENO Jackson,GESCC Larpenteur,Precision,COD,0.19,12,6.06
+PM2.5,NENO Jackson,GESCC Office,Precision,COD,0.09,12,4.64
+PM2.5,NENO Jackson,GESCC Orange,Precision,COD,0.11,12,5.83
+PM2.5,NENO Jackson,GESCC White Bear,Precision,COD,0.06,12,5.85
+PM2.5,NENO Jackson,Minneapolis - Near Road (MPCA),Bias,Slope,1.26,12,12.55
+PM2.5,NENO Jackson,Minneapolis - Near Road (MPCA),Bias,Intercept,0.13,12,12.55
+PM2.5,NENO Jackson,Minneapolis - Near Road (MPCA),Bias,R-squared,0.95,12,12.55
+PM2.5,NENO Jackson,NENO Burgess,Precision,COD,0.05,12,2.19
+PM2.5,NENO Jackson,NENO Mackubin,Precision,COD,0.06,12,2.02
+PM2.5,NENO Jackson,PPCC Cook,Precision,COD,0.24,12,3.26
+PM2.5,NENO Jackson,PPCC Hyacinth,Precision,COD,0.09,7,3.44
+PM2.5,NENO Jackson,QuantAQ Collocation,Precision,COD,0.09,12,12.55
+PM2.5,NENO Jackson,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.41,12,5.20
+PM2.5,NENO Jackson,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.01,12,5.20
+PM2.5,NENO Jackson,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.98,12,5.20
+PM2.5,NENO Jackson,UPDC Ashland,Precision,COD,0.06,12,7.61
+PM2.5,NENO Jackson,UPDC Carroll,Precision,COD,0.09,12,5.97
+PM2.5,NENO Jackson,UPDC Feronia,Precision,COD,0.05,12,7.15
+PM2.5,NENO Jackson,UPDC Selby,Precision,COD,0.08,12,6.53
+PM2.5,NENO Jackson,W7th 7th,Precision,COD,0.09,12,3.70
+PM2.5,NENO Jackson,W7th Arbor,Precision,COD,0.22,12,5.96
+PM2.5,NENO Jackson,W7th Fire HQ,Precision,COD,0.09,12,6.06
+PM2.5,NENO Jackson,W7th Saint City Dental,Precision,COD,0.09,12,7.66
+PM2.5,NENO Mackubin,Clarity Collocation 1,Precision,COD,0.05,40,10.71
+PM2.5,NENO Mackubin,Clarity Collocation 3,Precision,COD,0.06,40,10.72
+PM2.5,NENO Mackubin,Clarity Collocation 4,Precision,COD,0.05,40,10.72
+PM2.5,NENO Mackubin,EPNI 16th Ave,Precision,COD,0.12,14,10.79
+PM2.5,NENO Mackubin,GESCC Hoyt,Precision,COD,0.05,40,8.29
+PM2.5,NENO Mackubin,GESCC Larpenteur,Precision,COD,0.17,14,7.84
+PM2.5,NENO Mackubin,GESCC Office,Precision,COD,0.09,40,6.56
+PM2.5,NENO Mackubin,GESCC Orange,Precision,COD,0.07,36,7.77
+PM2.5,NENO Mackubin,GESCC White Bear,Precision,COD,0.05,40,7.87
+PM2.5,NENO Mackubin,Minneapolis - Near Road (MPCA),Bias,Slope,1.13,40,10.72
+PM2.5,NENO Mackubin,Minneapolis - Near Road (MPCA),Bias,Intercept,0.27,40,10.72
+PM2.5,NENO Mackubin,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,40,10.72
+PM2.5,NENO Mackubin,NENO Burgess,Precision,COD,0.06,40,1.60
+PM2.5,NENO Mackubin,NENO Jackson,Precision,COD,0.06,12,2.02
+PM2.5,NENO Mackubin,PPCC Cook,Precision,COD,0.14,40,5.27
+PM2.5,NENO Mackubin,PPCC Hyacinth,Precision,COD,0.1,7,5.37
+PM2.5,NENO Mackubin,QuantAQ Collocation,Precision,COD,0.08,40,10.72
+PM2.5,NENO Mackubin,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.06,40,7.21
+PM2.5,NENO Mackubin,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.16,40,7.21
+PM2.5,NENO Mackubin,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,40,7.21
+PM2.5,NENO Mackubin,UPDC Ashland,Precision,COD,0.03,40,6.38
+PM2.5,NENO Mackubin,UPDC Carroll,Precision,COD,0.05,40,4.84
+PM2.5,NENO Mackubin,UPDC Feronia,Precision,COD,0.03,40,5.69
+PM2.5,NENO Mackubin,UPDC Selby,Precision,COD,0.04,40,5.41
+PM2.5,NENO Mackubin,W7th 7th,Precision,COD,0.04,40,4.50
+PM2.5,NENO Mackubin,W7th Arbor,Precision,COD,0.12,40,5.99
+PM2.5,NENO Mackubin,W7th Fire HQ,Precision,COD,0.06,40,6.19
+PM2.5,NENO Mackubin,W7th Saint City Dental,Precision,COD,0.05,40,7.53
+PM2.5,PPCC Cook,Clarity Collocation 1,Precision,COD,0.14,88,15.72
+PM2.5,PPCC Cook,Clarity Collocation 3,Precision,COD,0.15,92,15.72
+PM2.5,PPCC Cook,Clarity Collocation 4,Precision,COD,0.14,92,15.72
+PM2.5,PPCC Cook,EPNI 16th Ave,Precision,COD,0.11,14,15.64
+PM2.5,PPCC Cook,GESCC Hoyt,Precision,COD,0.13,56,3.55
+PM2.5,PPCC Cook,GESCC Larpenteur,Precision,COD,0.11,45,3.36
+PM2.5,PPCC Cook,GESCC Office,Precision,COD,0.12,92,1.66
+PM2.5,PPCC Cook,GESCC Orange,Precision,COD,0.1,88,2.69
+PM2.5,PPCC Cook,GESCC White Bear,Precision,COD,0.13,92,2.65
+PM2.5,PPCC Cook,Minneapolis - Near Road (MPCA),Bias,Slope,0.87,92,15.72
+PM2.5,PPCC Cook,Minneapolis - Near Road (MPCA),Bias,Intercept,1.46,92,15.72
+PM2.5,PPCC Cook,Minneapolis - Near Road (MPCA),Bias,R-squared,0.98,92,15.72
+PM2.5,PPCC Cook,NENO Burgess,Precision,COD,0.15,92,5.19
+PM2.5,PPCC Cook,NENO Jackson,Precision,COD,0.24,12,3.26
+PM2.5,PPCC Cook,NENO Mackubin,Precision,COD,0.14,40,5.27
+PM2.5,PPCC Cook,PPCC Hyacinth,Precision,COD,0.05,7,0.82
+PM2.5,PPCC Cook,QuantAQ Collocation,Precision,COD,0.15,92,15.72
+PM2.5,PPCC Cook,St. Paul-Harding H.S. (MPCA),Bias,Slope,0.83,90,2.18
+PM2.5,PPCC Cook,St. Paul-Harding H.S. (MPCA),Bias,Intercept,2.25,90,2.18
+PM2.5,PPCC Cook,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.98,90,2.18
+PM2.5,PPCC Cook,UPDC Ashland,Precision,COD,0.12,92,10.38
+PM2.5,PPCC Cook,UPDC Carroll,Precision,COD,0.13,92,8.75
+PM2.5,PPCC Cook,UPDC Feronia,Precision,COD,0.12,92,10.11
+PM2.5,PPCC Cook,UPDC Selby,Precision,COD,0.13,92,9.26
+PM2.5,PPCC Cook,W7th 7th,Precision,COD,0.12,92,4.90
+PM2.5,PPCC Cook,W7th Arbor,Precision,COD,0.07,92,7.59
+PM2.5,PPCC Cook,W7th Fire HQ,Precision,COD,0.13,92,7.55
+PM2.5,PPCC Cook,W7th Saint City Dental,Precision,COD,0.1,92,9.27
+PM2.5,PPCC Hyacinth,Clarity Collocation 1,Precision,COD,0.16,7,15.98
+PM2.5,PPCC Hyacinth,Clarity Collocation 3,Precision,COD,0.14,7,15.99
+PM2.5,PPCC Hyacinth,Clarity Collocation 4,Precision,COD,0.15,7,15.99
+PM2.5,PPCC Hyacinth,EPNI 16th Ave,Precision,COD,0.06,7,15.96
+PM2.5,PPCC Hyacinth,GESCC Hoyt,Precision,COD,0.13,7,3.05
+PM2.5,PPCC Hyacinth,GESCC Larpenteur,Precision,COD,0.09,7,2.74
+PM2.5,PPCC Hyacinth,GESCC Office,Precision,COD,0.09,7,1.20
+PM2.5,PPCC Hyacinth,GESCC Orange,Precision,COD,0.07,7,2.40
+PM2.5,PPCC Hyacinth,GESCC White Bear,Precision,COD,0.11,7,2.91
+PM2.5,PPCC Hyacinth,Minneapolis - Near Road (MPCA),Bias,Slope,1.04,7,15.99
+PM2.5,PPCC Hyacinth,Minneapolis - Near Road (MPCA),Bias,Intercept,0.63,7,15.99
+PM2.5,PPCC Hyacinth,Minneapolis - Near Road (MPCA),Bias,R-squared,0.92,7,15.99
+PM2.5,PPCC Hyacinth,NENO Burgess,Precision,COD,0.11,7,5.53
+PM2.5,PPCC Hyacinth,NENO Jackson,Precision,COD,0.09,7,3.44
+PM2.5,PPCC Hyacinth,NENO Mackubin,Precision,COD,0.1,7,5.37
+PM2.5,PPCC Hyacinth,PPCC Cook,Precision,COD,0.05,7,0.82
+PM2.5,PPCC Hyacinth,QuantAQ Collocation,Precision,COD,0.13,7,15.99
+PM2.5,PPCC Hyacinth,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.15,7,2.69
+PM2.5,PPCC Hyacinth,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.35,7,2.69
+PM2.5,PPCC Hyacinth,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.88,7,2.69
+PM2.5,PPCC Hyacinth,UPDC Ashland,Precision,COD,0.1,7,10.84
+PM2.5,PPCC Hyacinth,UPDC Carroll,Precision,COD,0.14,7,9.20
+PM2.5,PPCC Hyacinth,UPDC Feronia,Precision,COD,0.09,7,10.50
+PM2.5,PPCC Hyacinth,UPDC Selby,Precision,COD,0.12,7,9.73
+PM2.5,PPCC Hyacinth,W7th 7th,Precision,COD,0.13,7,5.59
+PM2.5,PPCC Hyacinth,W7th Arbor,Precision,COD,0.07,7,8.27
+PM2.5,PPCC Hyacinth,W7th Fire HQ,Precision,COD,0.14,7,8.25
+PM2.5,PPCC Hyacinth,W7th Saint City Dental,Precision,COD,0.1,7,9.97
+PM2.5,QuantAQ Collocation,Clarity Collocation 1,Precision,COD,0.08,88,0.01
+PM2.5,QuantAQ Collocation,Clarity Collocation 3,Precision,COD,0.08,92,0.00
+PM2.5,QuantAQ Collocation,Clarity Collocation 4,Precision,COD,0.08,92,0.00
+PM2.5,QuantAQ Collocation,EPNI 16th Ave,Precision,COD,0.15,14,1.08
+PM2.5,QuantAQ Collocation,GESCC Hoyt,Precision,COD,0.11,56,18.99
+PM2.5,QuantAQ Collocation,GESCC Larpenteur,Precision,COD,0.22,45,18.55
+PM2.5,QuantAQ Collocation,GESCC Office,Precision,COD,0.1,92,17.19
+PM2.5,QuantAQ Collocation,GESCC Orange,Precision,COD,0.13,88,18.37
+PM2.5,QuantAQ Collocation,GESCC White Bear,Precision,COD,0.1,92,18.11
+PM2.5,QuantAQ Collocation,Minneapolis - Near Road (MPCA),Bias,Slope,1.14,92,0.00
+PM2.5,QuantAQ Collocation,Minneapolis - Near Road (MPCA),Bias,Intercept,1.44,92,0.00
+PM2.5,QuantAQ Collocation,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,0.00
+PM2.5,QuantAQ Collocation,NENO Burgess,Precision,COD,0.09,92,10.54
+PM2.5,QuantAQ Collocation,NENO Jackson,Precision,COD,0.09,12,12.55
+PM2.5,QuantAQ Collocation,NENO Mackubin,Precision,COD,0.08,40,10.72
+PM2.5,QuantAQ Collocation,PPCC Cook,Precision,COD,0.15,92,15.72
+PM2.5,QuantAQ Collocation,PPCC Hyacinth,Precision,COD,0.13,7,15.99
+PM2.5,QuantAQ Collocation,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.07,90,17.28
+PM2.5,QuantAQ Collocation,St. Paul-Harding H.S. (MPCA),Bias,Intercept,2.64,90,17.28
+PM2.5,QuantAQ Collocation,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.98,90,17.28
+PM2.5,QuantAQ Collocation,UPDC Ashland,Precision,COD,0.08,92,6.30
+PM2.5,QuantAQ Collocation,UPDC Carroll,Precision,COD,0.09,92,7.52
+PM2.5,QuantAQ Collocation,UPDC Feronia,Precision,COD,0.09,92,5.93
+PM2.5,QuantAQ Collocation,UPDC Selby,Precision,COD,0.09,92,7.23
+PM2.5,QuantAQ Collocation,W7th 7th,Precision,COD,0.09,92,12.20
+PM2.5,QuantAQ Collocation,W7th Arbor,Precision,COD,0.13,92,10.67
+PM2.5,QuantAQ Collocation,W7th Fire HQ,Precision,COD,0.1,92,10.98
+PM2.5,QuantAQ Collocation,W7th Saint City Dental,Precision,COD,0.11,92,10.38
+PM2.5,UPDC Ashland,Clarity Collocation 1,Precision,COD,0.04,88,6.30
+PM2.5,UPDC Ashland,Clarity Collocation 3,Precision,COD,0.05,92,6.30
+PM2.5,UPDC Ashland,Clarity Collocation 4,Precision,COD,0.04,92,6.30
+PM2.5,UPDC Ashland,EPNI 16th Ave,Precision,COD,0.12,14,5.81
+PM2.5,UPDC Ashland,GESCC Hoyt,Precision,COD,0.07,56,13.88
+PM2.5,UPDC Ashland,GESCC Larpenteur,Precision,COD,0.18,45,13.57
+PM2.5,UPDC Ashland,GESCC Office,Precision,COD,0.07,92,11.99
+PM2.5,UPDC Ashland,GESCC Orange,Precision,COD,0.07,88,13.07
+PM2.5,UPDC Ashland,GESCC White Bear,Precision,COD,0.06,92,12.45
+PM2.5,UPDC Ashland,Minneapolis - Near Road (MPCA),Bias,Slope,1.14,92,6.30
+PM2.5,UPDC Ashland,Minneapolis - Near Road (MPCA),Bias,Intercept,0.27,92,6.30
+PM2.5,UPDC Ashland,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,6.30
+PM2.5,UPDC Ashland,NENO Burgess,Precision,COD,0.06,92,5.42
+PM2.5,UPDC Ashland,NENO Jackson,Precision,COD,0.06,12,7.61
+PM2.5,UPDC Ashland,NENO Mackubin,Precision,COD,0.03,40,6.38
+PM2.5,UPDC Ashland,PPCC Cook,Precision,COD,0.12,92,10.38
+PM2.5,UPDC Ashland,PPCC Hyacinth,Precision,COD,0.1,7,10.84
+PM2.5,UPDC Ashland,QuantAQ Collocation,Precision,COD,0.08,92,6.30
+PM2.5,UPDC Ashland,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.08,90,11.56
+PM2.5,UPDC Ashland,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.38,90,11.56
+PM2.5,UPDC Ashland,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,11.56
+PM2.5,UPDC Ashland,UPDC Carroll,Precision,COD,0.04,92,1.64
+PM2.5,UPDC Ashland,UPDC Feronia,Precision,COD,0.03,92,1.15
+PM2.5,UPDC Ashland,UPDC Selby,Precision,COD,0.04,92,1.12
+PM2.5,UPDC Ashland,W7th 7th,Precision,COD,0.04,92,6.14
+PM2.5,UPDC Ashland,W7th Arbor,Precision,COD,0.1,92,4.37
+PM2.5,UPDC Ashland,W7th Fire HQ,Precision,COD,0.05,92,4.68
+PM2.5,UPDC Ashland,W7th Saint City Dental,Precision,COD,0.05,92,4.28
+PM2.5,UPDC Carroll,Clarity Collocation 1,Precision,COD,0.04,88,7.51
+PM2.5,UPDC Carroll,Clarity Collocation 3,Precision,COD,0.05,92,7.52
+PM2.5,UPDC Carroll,Clarity Collocation 4,Precision,COD,0.04,92,7.52
+PM2.5,UPDC Carroll,EPNI 16th Ave,Precision,COD,0.13,14,7.17
+PM2.5,UPDC Carroll,GESCC Hoyt,Precision,COD,0.05,56,12.24
+PM2.5,UPDC Carroll,GESCC Larpenteur,Precision,COD,0.19,45,11.92
+PM2.5,UPDC Carroll,GESCC Office,Precision,COD,0.06,92,10.36
+PM2.5,UPDC Carroll,GESCC Orange,Precision,COD,0.07,88,11.44
+PM2.5,UPDC Carroll,GESCC White Bear,Precision,COD,0.05,92,10.87
+PM2.5,UPDC Carroll,Minneapolis - Near Road (MPCA),Bias,Slope,1.08,92,7.51
+PM2.5,UPDC Carroll,Minneapolis - Near Road (MPCA),Bias,Intercept,0.79,92,7.51
+PM2.5,UPDC Carroll,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,7.51
+PM2.5,UPDC Carroll,NENO Burgess,Precision,COD,0.06,92,3.79
+PM2.5,UPDC Carroll,NENO Jackson,Precision,COD,0.09,12,5.97
+PM2.5,UPDC Carroll,NENO Mackubin,Precision,COD,0.05,40,4.84
+PM2.5,UPDC Carroll,PPCC Cook,Precision,COD,0.13,92,8.75
+PM2.5,UPDC Carroll,PPCC Hyacinth,Precision,COD,0.14,7,9.20
+PM2.5,UPDC Carroll,QuantAQ Collocation,Precision,COD,0.09,92,7.52
+PM2.5,UPDC Carroll,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.02,90,10.00
+PM2.5,UPDC Carroll,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.84,90,10.00
+PM2.5,UPDC Carroll,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,10.00
+PM2.5,UPDC Carroll,UPDC Ashland,Precision,COD,0.04,92,1.64
+PM2.5,UPDC Carroll,UPDC Feronia,Precision,COD,0.04,92,1.59
+PM2.5,UPDC Carroll,UPDC Selby,Precision,COD,0.03,92,0.58
+PM2.5,UPDC Carroll,W7th 7th,Precision,COD,0.04,92,4.70
+PM2.5,UPDC Carroll,W7th Arbor,Precision,COD,0.11,92,3.47
+PM2.5,UPDC Carroll,W7th Fire HQ,Precision,COD,0.05,92,3.80
+PM2.5,UPDC Carroll,W7th Saint City Dental,Precision,COD,0.05,92,4.04
+PM2.5,UPDC Feronia,Clarity Collocation 1,Precision,COD,0.04,88,5.93
+PM2.5,UPDC Feronia,Clarity Collocation 3,Precision,COD,0.04,92,5.93
+PM2.5,UPDC Feronia,Clarity Collocation 4,Precision,COD,0.04,92,5.93
+PM2.5,UPDC Feronia,EPNI 16th Ave,Precision,COD,0.13,14,5.63
+PM2.5,UPDC Feronia,GESCC Hoyt,Precision,COD,0.06,56,13.55
+PM2.5,UPDC Feronia,GESCC Larpenteur,Precision,COD,0.18,45,13.19
+PM2.5,UPDC Feronia,GESCC Office,Precision,COD,0.07,92,11.68
+PM2.5,UPDC Feronia,GESCC Orange,Precision,COD,0.06,88,12.80
+PM2.5,UPDC Feronia,GESCC White Bear,Precision,COD,0.06,92,12.34
+PM2.5,UPDC Feronia,Minneapolis - Near Road (MPCA),Bias,Slope,1.02,92,5.93
+PM2.5,UPDC Feronia,Minneapolis - Near Road (MPCA),Bias,Intercept,1.06,92,5.93
+PM2.5,UPDC Feronia,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,5.93
+PM2.5,UPDC Feronia,NENO Burgess,Precision,COD,0.06,92,4.98
+PM2.5,UPDC Feronia,NENO Jackson,Precision,COD,0.05,12,7.15
+PM2.5,UPDC Feronia,NENO Mackubin,Precision,COD,0.03,40,5.69
+PM2.5,UPDC Feronia,PPCC Cook,Precision,COD,0.12,92,10.11
+PM2.5,UPDC Feronia,PPCC Hyacinth,Precision,COD,0.09,7,10.50
+PM2.5,UPDC Feronia,QuantAQ Collocation,Precision,COD,0.09,92,5.93
+PM2.5,UPDC Feronia,St. Paul-Harding H.S. (MPCA),Bias,Slope,0.96,90,11.48
+PM2.5,UPDC Feronia,St. Paul-Harding H.S. (MPCA),Bias,Intercept,2.06,90,11.48
+PM2.5,UPDC Feronia,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,11.48
+PM2.5,UPDC Feronia,UPDC Ashland,Precision,COD,0.03,92,1.15
+PM2.5,UPDC Feronia,UPDC Carroll,Precision,COD,0.04,92,1.59
+PM2.5,UPDC Feronia,UPDC Selby,Precision,COD,0.04,92,1.41
+PM2.5,UPDC Feronia,W7th 7th,Precision,COD,0.03,92,6.27
+PM2.5,UPDC Feronia,W7th Arbor,Precision,COD,0.1,92,4.95
+PM2.5,UPDC Feronia,W7th Fire HQ,Precision,COD,0.04,92,5.28
+PM2.5,UPDC Feronia,W7th Saint City Dental,Precision,COD,0.04,92,5.19
+PM2.5,UPDC Selby,Clarity Collocation 1,Precision,COD,0.04,88,7.23
+PM2.5,UPDC Selby,Clarity Collocation 3,Precision,COD,0.06,92,7.23
+PM2.5,UPDC Selby,Clarity Collocation 4,Precision,COD,0.04,92,7.23
+PM2.5,UPDC Selby,EPNI 16th Ave,Precision,COD,0.13,14,6.82
+PM2.5,UPDC Selby,GESCC Hoyt,Precision,COD,0.06,56,12.77
+PM2.5,UPDC Selby,GESCC Larpenteur,Precision,COD,0.2,45,12.46
+PM2.5,UPDC Selby,GESCC Office,Precision,COD,0.06,92,10.88
+PM2.5,UPDC Selby,GESCC Orange,Precision,COD,0.08,88,11.95
+PM2.5,UPDC Selby,GESCC White Bear,Precision,COD,0.04,92,11.33
+PM2.5,UPDC Selby,Minneapolis - Near Road (MPCA),Bias,Slope,1.13,92,7.23
+PM2.5,UPDC Selby,Minneapolis - Near Road (MPCA),Bias,Intercept,0.49,92,7.23
+PM2.5,UPDC Selby,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,7.23
+PM2.5,UPDC Selby,NENO Burgess,Precision,COD,0.05,92,4.35
+PM2.5,UPDC Selby,NENO Jackson,Precision,COD,0.08,12,6.53
+PM2.5,UPDC Selby,NENO Mackubin,Precision,COD,0.04,40,5.41
+PM2.5,UPDC Selby,PPCC Cook,Precision,COD,0.13,92,9.26
+PM2.5,UPDC Selby,PPCC Hyacinth,Precision,COD,0.12,7,9.73
+PM2.5,UPDC Selby,QuantAQ Collocation,Precision,COD,0.09,92,7.23
+PM2.5,UPDC Selby,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.07,90,10.45
+PM2.5,UPDC Selby,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.57,90,10.45
+PM2.5,UPDC Selby,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,10.45
+PM2.5,UPDC Selby,UPDC Ashland,Precision,COD,0.04,92,1.12
+PM2.5,UPDC Selby,UPDC Carroll,Precision,COD,0.03,92,0.58
+PM2.5,UPDC Selby,UPDC Feronia,Precision,COD,0.04,92,1.41
+PM2.5,UPDC Selby,W7th 7th,Precision,COD,0.04,92,5.06
+PM2.5,UPDC Selby,W7th Arbor,Precision,COD,0.12,92,3.54
+PM2.5,UPDC Selby,W7th Fire HQ,Precision,COD,0.04,92,3.87
+PM2.5,UPDC Selby,W7th Saint City Dental,Precision,COD,0.06,92,3.85
+PM2.5,W7th 7th,Clarity Collocation 1,Precision,COD,0.05,88,12.20
+PM2.5,W7th 7th,Clarity Collocation 3,Precision,COD,0.05,92,12.20
+PM2.5,W7th 7th,Clarity Collocation 4,Precision,COD,0.04,92,12.20
+PM2.5,W7th 7th,EPNI 16th Ave,Precision,COD,0.13,14,11.87
+PM2.5,W7th 7th,GESCC Hoyt,Precision,COD,0.07,56,8.40
+PM2.5,W7th 7th,GESCC Larpenteur,Precision,COD,0.18,45,8.25
+PM2.5,W7th 7th,GESCC Office,Precision,COD,0.07,92,6.55
+PM2.5,W7th 7th,GESCC Orange,Precision,COD,0.07,88,7.42
+PM2.5,W7th 7th,GESCC White Bear,Precision,COD,0.06,92,6.47
+PM2.5,W7th 7th,Minneapolis - Near Road (MPCA),Bias,Slope,1.1,92,12.20
+PM2.5,W7th 7th,Minneapolis - Near Road (MPCA),Bias,Intercept,0.49,92,12.20
+PM2.5,W7th 7th,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,12.20
+PM2.5,W7th 7th,NENO Burgess,Precision,COD,0.06,92,3.03
+PM2.5,W7th 7th,NENO Jackson,Precision,COD,0.09,12,3.70
+PM2.5,W7th 7th,NENO Mackubin,Precision,COD,0.04,40,4.50
+PM2.5,W7th 7th,PPCC Cook,Precision,COD,0.12,92,4.90
+PM2.5,W7th 7th,PPCC Hyacinth,Precision,COD,0.13,7,5.59
+PM2.5,W7th 7th,QuantAQ Collocation,Precision,COD,0.09,92,12.20
+PM2.5,W7th 7th,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.04,90,5.55
+PM2.5,W7th 7th,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.54,90,5.55
+PM2.5,W7th 7th,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,5.55
+PM2.5,W7th 7th,UPDC Ashland,Precision,COD,0.04,92,6.14
+PM2.5,W7th 7th,UPDC Carroll,Precision,COD,0.04,92,4.70
+PM2.5,W7th 7th,UPDC Feronia,Precision,COD,0.03,92,6.27
+PM2.5,W7th 7th,UPDC Selby,Precision,COD,0.04,92,5.06
+PM2.5,W7th 7th,W7th Arbor,Precision,COD,0.11,92,2.69
+PM2.5,W7th 7th,W7th Fire HQ,Precision,COD,0.04,92,2.66
+PM2.5,W7th 7th,W7th Saint City Dental,Precision,COD,0.05,92,4.38
+PM2.5,W7th Arbor,Clarity Collocation 1,Precision,COD,0.13,88,10.67
+PM2.5,W7th Arbor,Clarity Collocation 3,Precision,COD,0.13,92,10.67
+PM2.5,W7th Arbor,Clarity Collocation 4,Precision,COD,0.12,92,10.67
+PM2.5,W7th Arbor,EPNI 16th Ave,Precision,COD,0.09,14,10.15
+PM2.5,W7th Arbor,GESCC Hoyt,Precision,COD,0.13,56,11.09
+PM2.5,W7th Arbor,GESCC Larpenteur,Precision,COD,0.13,45,10.94
+PM2.5,W7th Arbor,GESCC Office,Precision,COD,0.12,92,9.24
+PM2.5,W7th Arbor,GESCC Orange,Precision,COD,0.09,88,10.09
+PM2.5,W7th Arbor,GESCC White Bear,Precision,COD,0.13,92,9.04
+PM2.5,W7th Arbor,Minneapolis - Near Road (MPCA),Bias,Slope,1.13,92,10.67
+PM2.5,W7th Arbor,Minneapolis - Near Road (MPCA),Bias,Intercept,-0.71,92,10.67
+PM2.5,W7th Arbor,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,10.67
+PM2.5,W7th Arbor,NENO Burgess,Precision,COD,0.14,92,4.40
+PM2.5,W7th Arbor,NENO Jackson,Precision,COD,0.22,12,5.96
+PM2.5,W7th Arbor,NENO Mackubin,Precision,COD,0.12,40,5.99
+PM2.5,W7th Arbor,PPCC Cook,Precision,COD,0.07,92,7.59
+PM2.5,W7th Arbor,PPCC Hyacinth,Precision,COD,0.07,7,8.27
+PM2.5,W7th Arbor,QuantAQ Collocation,Precision,COD,0.13,92,10.67
+PM2.5,W7th Arbor,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.06,90,8.11
+PM2.5,W7th Arbor,St. Paul-Harding H.S. (MPCA),Bias,Intercept,0.37,90,8.11
+PM2.5,W7th Arbor,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,8.11
+PM2.5,W7th Arbor,UPDC Ashland,Precision,COD,0.1,92,4.37
+PM2.5,W7th Arbor,UPDC Carroll,Precision,COD,0.11,92,3.47
+PM2.5,W7th Arbor,UPDC Feronia,Precision,COD,0.1,92,4.95
+PM2.5,W7th Arbor,UPDC Selby,Precision,COD,0.12,92,3.54
+PM2.5,W7th Arbor,W7th 7th,Precision,COD,0.11,92,2.69
+PM2.5,W7th Arbor,W7th Fire HQ,Precision,COD,0.12,92,0.33
+PM2.5,W7th Arbor,W7th Saint City Dental,Precision,COD,0.09,92,1.72
+PM2.5,W7th Fire HQ,Clarity Collocation 1,Precision,COD,0.05,88,10.98
+PM2.5,W7th Fire HQ,Clarity Collocation 3,Precision,COD,0.05,92,10.98
+PM2.5,W7th Fire HQ,Clarity Collocation 4,Precision,COD,0.05,92,10.98
+PM2.5,W7th Fire HQ,EPNI 16th Ave,Precision,COD,0.14,14,10.45
+PM2.5,W7th Fire HQ,GESCC Hoyt,Precision,COD,0.07,56,11.03
+PM2.5,W7th Fire HQ,GESCC Larpenteur,Precision,COD,0.19,45,10.90
+PM2.5,W7th Fire HQ,GESCC Office,Precision,COD,0.08,92,9.20
+PM2.5,W7th Fire HQ,GESCC Orange,Precision,COD,0.07,88,10.02
+PM2.5,W7th Fire HQ,GESCC White Bear,Precision,COD,0.06,92,8.92
+PM2.5,W7th Fire HQ,Minneapolis - Near Road (MPCA),Bias,Slope,1.06,92,10.98
+PM2.5,W7th Fire HQ,Minneapolis - Near Road (MPCA),Bias,Intercept,1.0,92,10.98
+PM2.5,W7th Fire HQ,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,10.98
+PM2.5,W7th Fire HQ,NENO Burgess,Precision,COD,0.07,92,4.60
+PM2.5,W7th Fire HQ,NENO Jackson,Precision,COD,0.09,12,6.06
+PM2.5,W7th Fire HQ,NENO Mackubin,Precision,COD,0.06,40,6.19
+PM2.5,W7th Fire HQ,PPCC Cook,Precision,COD,0.13,92,7.55
+PM2.5,W7th Fire HQ,PPCC Hyacinth,Precision,COD,0.14,7,8.25
+PM2.5,W7th Fire HQ,QuantAQ Collocation,Precision,COD,0.1,92,10.98
+PM2.5,W7th Fire HQ,St. Paul-Harding H.S. (MPCA),Bias,Slope,1.0,90,7.99
+PM2.5,W7th Fire HQ,St. Paul-Harding H.S. (MPCA),Bias,Intercept,2.02,90,7.99
+PM2.5,W7th Fire HQ,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,7.99
+PM2.5,W7th Fire HQ,UPDC Ashland,Precision,COD,0.05,92,4.68
+PM2.5,W7th Fire HQ,UPDC Carroll,Precision,COD,0.05,92,3.80
+PM2.5,W7th Fire HQ,UPDC Feronia,Precision,COD,0.04,92,5.28
+PM2.5,W7th Fire HQ,UPDC Selby,Precision,COD,0.04,92,3.87
+PM2.5,W7th Fire HQ,W7th 7th,Precision,COD,0.04,92,2.66
+PM2.5,W7th Fire HQ,W7th Arbor,Precision,COD,0.12,92,0.33
+PM2.5,W7th Fire HQ,W7th Saint City Dental,Precision,COD,0.06,92,1.72
+PM2.5,W7th Saint City Dental,Clarity Collocation 1,Precision,COD,0.07,88,10.38
+PM2.5,W7th Saint City Dental,Clarity Collocation 3,Precision,COD,0.07,92,10.38
+PM2.5,W7th Saint City Dental,Clarity Collocation 4,Precision,COD,0.06,92,10.38
+PM2.5,W7th Saint City Dental,EPNI 16th Ave,Precision,COD,0.09,14,9.71
+PM2.5,W7th Saint City Dental,GESCC Hoyt,Precision,COD,0.06,56,12.75
+PM2.5,W7th Saint City Dental,GESCC Larpenteur,Precision,COD,0.14,45,12.62
+PM2.5,W7th Saint City Dental,GESCC Office,Precision,COD,0.08,92,10.91
+PM2.5,W7th Saint City Dental,GESCC Orange,Precision,COD,0.04,88,11.73
+PM2.5,W7th Saint City Dental,GESCC White Bear,Precision,COD,0.08,92,10.58
+PM2.5,W7th Saint City Dental,Minneapolis - Near Road (MPCA),Bias,Slope,0.98,92,10.38
+PM2.5,W7th Saint City Dental,Minneapolis - Near Road (MPCA),Bias,Intercept,0.79,92,10.38
+PM2.5,W7th Saint City Dental,Minneapolis - Near Road (MPCA),Bias,R-squared,0.99,92,10.38
+PM2.5,W7th Saint City Dental,NENO Burgess,Precision,COD,0.09,92,5.98
+PM2.5,W7th Saint City Dental,NENO Jackson,Precision,COD,0.09,12,7.66
+PM2.5,W7th Saint City Dental,NENO Mackubin,Precision,COD,0.05,40,7.53
+PM2.5,W7th Saint City Dental,PPCC Cook,Precision,COD,0.1,92,9.27
+PM2.5,W7th Saint City Dental,PPCC Hyacinth,Precision,COD,0.1,7,9.97
+PM2.5,W7th Saint City Dental,QuantAQ Collocation,Precision,COD,0.11,92,10.38
+PM2.5,W7th Saint City Dental,St. Paul-Harding H.S. (MPCA),Bias,Slope,0.93,90,9.65
+PM2.5,W7th Saint City Dental,St. Paul-Harding H.S. (MPCA),Bias,Intercept,1.74,90,9.65
+PM2.5,W7th Saint City Dental,St. Paul-Harding H.S. (MPCA),Bias,R-squared,0.99,90,9.65
+PM2.5,W7th Saint City Dental,UPDC Ashland,Precision,COD,0.05,92,4.28
+PM2.5,W7th Saint City Dental,UPDC Carroll,Precision,COD,0.05,92,4.04
+PM2.5,W7th Saint City Dental,UPDC Feronia,Precision,COD,0.04,92,5.19
+PM2.5,W7th Saint City Dental,UPDC Selby,Precision,COD,0.06,92,3.85
+PM2.5,W7th Saint City Dental,W7th 7th,Precision,COD,0.05,92,4.38
+PM2.5,W7th Saint City Dental,W7th Arbor,Precision,COD,0.09,92,1.72
+PM2.5,W7th Saint City Dental,W7th Fire HQ,Precision,COD,0.06,92,1.72

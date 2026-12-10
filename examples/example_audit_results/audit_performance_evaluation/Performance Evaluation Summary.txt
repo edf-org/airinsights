@@ -1,0 +1,18 @@
+Evaluation comparison distance set at 1.5km.
+Note: Evaluations are based on available data, and actual evaluation comparison distances may be greater (these are listed below, where relevant).
+
+Bias evaluation, answering 'Can the data be used to compare against regulatory health-based thresholds?'
+  NO2 - No, data are not accurate (most important criteria, R-squared, was not met.)
+  PM2.5 - Yes, data are accurate (all criteria met (Intercept, R-squared, Slope)).
+  PM10 - Could not perform bias evaluation (no site comparisons or data available).
+
+Precision evaluation, answering 'Can data be compared across sites (e.g., spatial analysis)?'
+  NO2 - Yes, data are precise/comparable (COD<=0.3).
+  PM10 - Yes, data are precise/comparable (COD<=0.3).
+  PM2.5 - Yes, data are precise/comparable (COD<=0.3).
+
+Note: Site-specific bias and precision results (regardless of site comparison distance) can be reviewed in 'All Site Comparison Results.csv'
+
+No sites with individual issues found while reviewing correlation and precision criteria (R-squared and COD) for pollutants that meet network-level criteria.
+
+No sites with issues were detected during the review of hourly distribution data for a 15th percentile ≤ 0.

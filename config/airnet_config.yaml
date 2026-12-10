@@ -1,0 +1,18 @@
+local_tz: Etc/GMT+5
+timestamp_col: Datetime(CST)
+timestamp_format: '%Y-%m-%d %H:%M:%S'
+timestamp_tz: Etc/GMT+5
+site_col: Site
+lat_col: Latitude
+lon_col: Longitude
+pollutant_map:
+  PM2_5:
+    name: PM2.5
+    unit: ug/m3
+  NO2:
+    name: NO2
+    unit: ppb
+  PM10:
+    name: PM10
+    unit: ug/m3
+value_col: Value

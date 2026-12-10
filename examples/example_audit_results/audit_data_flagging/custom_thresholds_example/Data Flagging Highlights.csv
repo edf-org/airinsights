@@ -1,0 +1,6 @@
+site_name,pollutant,QC_Flag,Flag_Percent,Flagging_Reasons
+Abolição ,pm25,S,11.4,ST
+Santa Cruz 2,pm25,S,11.1,ST
+Rocha,pm25,S,4.3,ST
+Irajá,pm25,S,2.9,ST
+Caju,pm25,S,2.0,ST

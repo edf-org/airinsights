@@ -1,0 +1,5 @@
+pollutant,Flagging_Check,QC_Flag,Threshold(s),Unit
+pm25,Range,I,"{'min': -5, 'max': 1000}",ug/m3
+pm25,ROC,S,150,ug/m3
+pm25,Sticking,S,"{'stck_hr_count': 12, 'min_val': 1}",ug/m3
+pm25,Common Error Codes,S,"[-9999, 865, 895, 995, 985, 999, 999.9, 985, 9999, 99999, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000]",ug/m3
