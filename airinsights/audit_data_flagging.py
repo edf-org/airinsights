@@ -114,8 +114,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
         All default thresholds are converted to the units provided in the config pollutant map.
         See audit_helpers for default thresholds.
     
-    If ``remove_suspect`` is ``False`` and Suspect data is found, 
-        also outputs interactive plotly time series of Suspect (and Invalid) data for review (.html's saved to new "Suspect Data for Review" folder in output_file_path).
+    To review Suspect (and Invalid) data in interactive plotly time series, use plot_flagging() on flagged_df.
     """
 
     #-- Copy input data
@@ -240,21 +239,12 @@ def audit_data_flagging(input_data : pd.DataFrame,
     
     # Remove (nan) suspect data if remove_suspect = True.
     if remove_suspect:
-        print('Suspect data removed based on user input.',end='\n\n')
+        print('Suspect data removed based on user input. Review it with plot_flagged().',end='\n\n')
         df.loc[df['QC_Flag']=='S',config_dict['value_col']] = np.nan
     
-    # Otherwise, if any Suspect data in dataframes and remove_suspect=False, create suspect data plots for user to review
+    # Otherwise, if any Suspect data in dataframes and remove_suspect=False, let user know it was kept for review
     elif 'S' in df['QC_Flag'].unique():
-        
-        # Subset dataframe to just suspect data to loop through for plotting
-        sus_df = df[df['QC_Flag']=='S']
-        # Print interactive plots for all sites/pollutants with Suspect data (will include Invalid data where also present)
-        suspect_folder = Path(output_file_path,'Suspect Data for Review/') # create folder for storing plots
-        os.makedirs(suspect_folder,exist_ok=True) # ok to use existing folder
-        print('Plotting suspect data for review...')
-        plot_count = _generate_suspect_plots(sus_df, df, inverse_pollutant_map, config_dict, suspect_folder)
-        print(f'{plot_count} plots of suspect data have been saved to subfolder Suspect Data for Review in {output_file_path}.',end='\n\n')
-        print('Suspect data kept as is in dataset. Re-run with remove_suspect=True to remove it. Reminder: You can set your own thresholds for data flagging checks if default settings are unideal.',end='\n\n')
+        print('Suspect data kept as is in dataset. Review it with plot_flagged() and re-run with remove_suspect=True to remove it. Reminder: You can set your own thresholds for data flagging checks if default settings are unideal.',end='\n\n')
        
     print('Data have undergone data flagging review.',end='\n\n')
     
@@ -285,8 +275,94 @@ def audit_data_flagging(input_data : pd.DataFrame,
     df = df.drop(['Range_Min','Range_Max','ROC','ROC_Check','ROC_roll','Sticking_Count',
                   'Sticking_Count_Min','Sticking_Val_Min','Standard_Pollutant'],axis=1)
     df = df.rename(columns = {'Raw':'Raw_Value'})
-    
+
     return df, qc_tbl, threshold_tbl
+
+def plot_flagged(flagged_df : pd.DataFrame,
+                 config_dict : dict,
+                 output_file_path : str = None):
+    """Plots interactive time series of flagged data (Suspect and Invalid) for each site,
+    pollutant pair in the flagged_df returned from audit_data_flagging().
+    
+    Parameters
+    ----------
+    flagged_df : pd.DataFrame
+        The flagged_df returned by audit_data_flagging() (needs QC_Flag, Flagging_Reason, and Raw_Value columns).
+    
+    config_dict : dict
+        A dictionary containing input_data parameters that was read using one of the helpers.read_aqdata_[x] routines.
+    
+    output_file_path : str, optional
+        Folder where .html plots should be saved, in a new "Flagged Data for Review" subfolder. If None (default), plots are not saved.
+    
+    Returns
+    -------
+    dict
+        Plotly figures keyed by (site, pollutant), one per site,pollutant pair with Suspect or Invalid data.
+    """
+
+    if output_file_path is not None and not Path(output_file_path).exists():
+        raise ValueError('Provided output_file_path does not exist.')
+
+    # Map data pollutant names to units (for plot labels)
+    unit_map = {p['name']: p['unit'] for p in config_dict['pollutant_map'].values()}
+    ts = config_dict['timestamp_col']
+
+    figs = {}
+    #-- Loop through each site and pollutant and plot valid, suspect, and invalid data
+    for (site, pol), data in flagged_df.groupby([config_dict['site_col'], config_dict['pollutant_col']]):
+        
+        # Skip site,pollutant pairs with no flagged (Suspect or Invalid) data
+        if not data['QC_Flag'].isin(['S','I']).any():
+            continue
+        
+        # Define unit of pollutant to add to plot labels
+        unit = unit_map[pol]
+
+        # Subset suspect and invalid data for plotting
+        suspect = data[data['QC_Flag']=='S']
+        invalid = data[data['QC_Flag']=='I']
+        
+        fig = go.Figure()
+        # All data (shown as Valid)
+        fig.add_trace(go.Scatter(x=list(data[ts]), y=list(data['Raw_Value']), 
+                                 name='Valid',mode='lines+markers',marker_color='dimgrey',
+                                 hovertemplate=("%{x}<br>" f"{pol}: " + "%{y}<extra></extra>"))) # <extra></extra> in hovertext removes the extra default text
+        # Overlay Suspect data
+        fig.add_trace(go.Scatter(x=list(suspect[ts]), y=list(suspect['Raw_Value']), 
+                                 name='Suspect',mode='markers',marker_color='orange',customdata=suspect['Flagging_Reason'],# Need to specify customdata here to use Flagging Reason in hover text
+                                 hovertemplate=("%{x}<br>" f"{pol}: " + "%{y}<br>" "Flagging Reason Code: %{customdata}<extra></extra>")))
+        # Overlay Invalid data
+        fig.add_trace(go.Scatter(x=list(invalid[ts]), y=list(invalid['Raw_Value']), 
+                                 name='Invalid',mode='markers',marker_color='red',customdata=invalid['Flagging_Reason'],
+                                 hovertemplate=("%{x}<br>" f"{pol}: " + "%{y}<br>" "Flagging Reason Code: %{customdata}<extra></extra>")))
+        # Add title and axes labels
+        title = f'Flagged {pol} at {site}'
+        n = ((data[ts].max() - data[ts].min()).days*24)/10 # number of hours to space x-axis tick marks by
+        fig.update_layout(title=title,
+                           xaxis_title=ts,
+                           yaxis_title=f'Hourly {pol} ({unit})',
+                           legend=dict(title='Legend', orientation='v', y=1.1, x=1))
+        fig.update_xaxes(
+            tick0 = data.index[0],
+            dtick=round(n*60*60*1000),
+            tickformat="%Y-%m-%d %H",
+            tickangle = 45)
+
+        # Save out plots if output_file_path is specified
+        if output_file_path is not None:
+            suspect_folder = Path(output_file_path,'Flagged Data for Review/') 
+            os.makedirs(suspect_folder,exist_ok=True) 
+            filename= title + '.html'
+            fig.write_html(suspect_folder / filename)
+
+        # Compile figs dictionary to return
+        figs[(site, pol)] = fig
+
+    if output_file_path is not None:
+        print(f'{len(figs)} plots of flagged data have been saved to subfolder Flagged Data for Review in {output_file_path}.')
+    
+    return figs
 
 #-- Internal functions used by audit_data_flagging()
 
@@ -378,50 +454,6 @@ def _flag_unrealistic_pollutant_behavior(df,p1,p2,unr_flagging_reason,config_dic
     df['Flagging_Reason'] = np.where(unr_idx & (df['QC_Flag'] != 'I'), df['Flagging_Reason'] + unr_flagging_reason, df['Flagging_Reason'])
     
     return df
-    
-def _generate_suspect_plots(sus_df,df,inverse_pollutant_map,config_dict,suspect_folder):
-    
-    plot_count = 0
-    #-- Loop through each suspect site and pollutant and plot valid, suspect, and invalid data
-    for (sus_site, sus_p), p_sus_df in sus_df.groupby([config_dict['site_col'], config_dict['pollutant_col']]):
-        
-        # Define unit of pollutant to add to plot labels
-        sus_u = config_dict['pollutant_map'][inverse_pollutant_map[sus_p]]['unit']
-        # All data for sus_site
-        p_df = df[(df[config_dict['site_col']]==sus_site) & (df[config_dict['pollutant_col']]==sus_p)]
-        # Invalid data for sus_site
-        p_inv_df = p_df[p_df['QC_Flag']=='I']
-        
-        fig = go.Figure()
-        # All data (shown as Valid)
-        fig.add_trace(go.Scatter(x=list(p_df[config_dict['timestamp_col']]), y=list(p_df['Raw']), 
-                                 name='Valid',mode='lines+markers',marker_color='dimgrey',
-                                 hovertemplate=("%{x}<br>" f"{sus_p}: " + "%{y}<extra></extra>"))) # <extra></extra> in hovertext removes the extra default text
-        # Overlay Suspect data
-        fig.add_trace(go.Scatter(x=list(p_sus_df[config_dict['timestamp_col']]), y=list(p_sus_df['Raw']), 
-                                 name='Suspect',mode='markers',marker_color='orange',customdata=p_sus_df['Flagging_Reason'],# Need to specify customdata here to use Flagging Reason in hover text
-                                 hovertemplate=("%{x}<br>" f"{sus_p}: " + "%{y}<br>" "Flagging Reason Code: %{customdata}<extra></extra>")))
-        # Overlay Invalid data
-        fig.add_trace(go.Scatter(x=list(p_inv_df[config_dict['timestamp_col']]), y=list(p_inv_df['Raw']), 
-                                 name='Invalid',mode='markers',marker_color='red',customdata=p_inv_df['Flagging_Reason'],
-                                 hovertemplate=("%{x}<br>" f"{sus_p}: " + "%{y}<br>" "Flagging Reason Code: %{customdata}<extra></extra>")))
-        # Add title and axes labels
-        title = f'Suspect {sus_p} at {sus_site}'
-        n = ((p_df[config_dict['timestamp_col']].max() - p_df[config_dict['timestamp_col']].min()).days*24)/10 # number of hours to space x-axis tick marks by
-        fig.update_layout(title=title,
-                           xaxis_title=config_dict['timestamp_col'],
-                           yaxis_title=f'Hourly {sus_p} ({sus_u})',
-                           legend=dict(title='Legend', orientation='v', y=1.1, x=1))
-        fig.update_xaxes(
-            tick0 = p_df.index[0],
-            dtick=round(n*60*60*1000),
-            tickformat="%Y-%m-%d %H",
-            tickangle = 45)
-        filename= title + '.html'
-        fig.write_html(suspect_folder / filename)
-        plot_count += 1
-        
-    return plot_count
     
 def _generate_data_flagging_highlights(df,full_count,config_dict):
     
