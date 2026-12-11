@@ -67,11 +67,13 @@ def audit_data_flagging(input_data : pd.DataFrame,
     Returns
     -------
     flagged_df : pd.DataFrame
-        A pandas DataFrame containing quality-controlled data with timestamp_col, site_col, pollutant_col, value_col, and the following appended columns:
+        A pandas DataFrame containing quality-controlled data with timestamp_col, site_col, lat_col, lon_col, pollutant_col, value_col, and the following appended columns:
                 
             **QC_Flag**: quality control flags - Invalid(I) and Suspect(S) 
             
             **Flagging_Reason**: the check(s) or reason(s) that resulted in a QC_Flag
+
+            **Raw_Value**: value_col before any invalid or suspect data was removed
             
             Note: other non-config columns in the input_data will not be present in this output dataframe.
 
@@ -128,7 +130,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
     
     # Resample data by 1hr to add in nans for any missing records (needed for accurate ROC calculations)
     df = (df.set_index(config_dict['timestamp_col'])
-            .groupby([config_dict['site_col'],config_dict['pollutant_col']])
+            .groupby([config_dict['site_col'],config_dict['pollutant_col'],config_dict['lat_col'],config_dict['lon_col']])
             .resample('h')[config_dict['value_col']].mean().reset_index())
     # Add empty flagging-related columns - these will be added to over the course of data flagging
     df['QC_Flag'] = '' 
@@ -280,9 +282,10 @@ def audit_data_flagging(input_data : pd.DataFrame,
         print(f"Thresholds for data flagging have been saved to {output_file_path}.")
     
     # Drop temporary columns from df
-    df = df.drop(['Range_Min','Range_Max','Raw','ROC','ROC_Check','ROC_roll','Sticking_Count',
+    df = df.drop(['Range_Min','Range_Max','ROC','ROC_Check','ROC_roll','Sticking_Count',
                   'Sticking_Count_Min','Sticking_Val_Min','Standard_Pollutant'],axis=1)
-      
+    df = df.rename(columns = {'Raw':'Raw_Value'})
+    
     return df, qc_tbl, threshold_tbl
 
 #-- Internal functions used by audit_data_flagging()
