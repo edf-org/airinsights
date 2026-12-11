@@ -62,7 +62,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
         Suspect data is by default kept in the DataFrame for user review. If True, suspect data is removed (set to nan) from DataFrame.
     
     output_file_path : str, optional
-        The file path where output .txt files and figures should be saved. If None provided, current working directory will be used.
+        The folder where output .csv files should be saved. If None (default), the files are not saved.
     
     Returns
     -------
@@ -121,9 +121,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
     
     #-- Validate inputs (excluding thresholds)
     df = _validate_hourly(df,config_dict)
-    if output_file_path is None:
-        output_file_path = os.getcwd()
-    elif not Path(output_file_path).exists():
+    if output_file_path is not None and not Path(output_file_path).exists():
         raise ValueError('Provided output_file_path does not exist.')
 
     #-- Prepare dataframe
@@ -261,10 +259,12 @@ def audit_data_flagging(input_data : pd.DataFrame,
     #-- Summarize any major data flagging issues (if I or S over 1% for site,pollutant pair)
     
     qc_tbl = _generate_data_flagging_highlights(df,full_count,config_dict)
-    # Save out qc_tbl if not empty and print statement letting user know
+    # Save out qc_tbl if not empty and output_file_path is specified
     if not qc_tbl.empty:
-        qc_tbl.to_csv(Path(output_file_path,'Data Flagging Highlights.csv'),index=False)
-        print(f'Major data flagging issues (flags >= 1%) have been highlighted in Data Flagging Highlights.csv and saved to {output_file_path}. '
+        if output_file_path is not None:
+            qc_tbl.to_csv(Path(output_file_path,'Data Flagging Highlights.csv'),index=False)
+            print(f'Data Flagging Highlights.csv saved to {output_file_path}.')
+        print('Major data flagging issues (flags >= 1%) have been highlighted in Data Flagging Highlights table. '
               'Recommend reviewing these site(s), pollutant(s) to diagnose cause of recurring data flags.',end='\n\n')
 
     #-- Prepare output
@@ -275,8 +275,9 @@ def audit_data_flagging(input_data : pd.DataFrame,
     threshold_tbl.insert(0,config_dict['pollutant_col'],threshold_tbl['Standard_Pollutant']
             .map(lambda pn: config_dict['pollutant_map'][pn]['name']))
     threshold_tbl = threshold_tbl.sort_values(by=config_dict['pollutant_col']).drop('Standard_Pollutant',axis=1)
-    threshold_tbl.to_csv(Path(output_file_path,'Data Flagging Thresholds.csv'),index=False)
-    print(f"Thresholds for data flagging have been saved to {output_file_path}.")
+    if output_file_path is not None:
+        threshold_tbl.to_csv(Path(output_file_path,'Data Flagging Thresholds.csv'),index=False)
+        print(f"Thresholds for data flagging have been saved to {output_file_path}.")
     
     # Drop temporary columns from df
     df = df.drop(['Range_Min','Range_Max','Raw','ROC','ROC_Check','ROC_roll','Sticking_Count',
