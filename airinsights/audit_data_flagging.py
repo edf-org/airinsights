@@ -422,13 +422,17 @@ def _build_threshold_tbl(p_in_df,range_thresholds,roc_thresholds,sticking_hrs_th
             
     return threshold_tbl
 
-
 def _flag_ozone_behavior(df,config_dict):
-    
+
+    # Convert ozone thresholds to pollutant_map units
+    o3_unit = config_dict['pollutant_map']['O3']['unit']
+    high_value = _unit_conversions(70,'ppb',o3_unit,'O3')
+    roc_value = _unit_conversions(40,'ppb',o3_unit,'O3')
+
     # Set suspect check condition for O3
     unr_o3_condition = ((df['Standard_Pollutant']=='O3') 
                         & ((df[config_dict['timestamp_col']].dt.hour >= 23) | (df[config_dict['timestamp_col']].dt.hour <= 6)) 
-                        & ((df[config_dict['value_col']]>70) | (df['ROC']>40)))
+                        & ((df[config_dict['value_col']]>high_value) | (df['ROC']>roc_value)))
     
     # Review data and add qc flag and flagging reason
     df.loc[unr_o3_condition & (df['QC_Flag'] != 'I'),'QC_Flag'] = 'S'
