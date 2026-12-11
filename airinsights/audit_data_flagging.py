@@ -17,7 +17,6 @@ import numpy as np
 import re
 import os
 import plotly.graph_objects as go
-import sys
 import warnings
 from pathlib import Path
 from airinsights.helpers import _validate_hourly
@@ -48,7 +47,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
         A dictionary containing input_data parameters that was read using one of the helpers.read_aqdata_[x] routines.
     
     range_thresholds : dict, optional
-        min,max ranges per pollutant to use for range check. Default or user-defined. {str:{'min':int or float,'min':int or float}}
+        min,max ranges per pollutant to use for range check. Default or user-defined. {str:{'min':int or float,'max':int or float}}
        
     roc_thresholds : dict, optional
         Absolute rate of change thresholds per pollutant to use for rate of change check. Default or user-defined. {str:int or float}
@@ -60,14 +59,14 @@ def audit_data_flagging(input_data : pd.DataFrame,
         Invalid data is automatically removed from DataFrame. If False, invalid data is kept in DataFrame.
     
     remove_suspect : bool, default False
-        Suspect data is initally kept in the DataFrame, prompting user review and decision (to keep or remove). If True, suspect data is automatically removed (set to nan) from DataFrame.
+        Suspect data is by default kept in the DataFrame for user review. If True, suspect data is removed (set to nan) from DataFrame.
     
     output_file_path : str, optional
         The file path where output .txt files and figures should be saved. If None provided, current working directory will be used.
     
     Returns
     -------
-    pd.DataFrame 
+    flagged_df : pd.DataFrame
         A pandas DataFrame containing quality-controlled data with timestamp_col, site_col, pollutant_col, value_col, and the following appended columns:
                 
             **QC_Flag**: quality control flags - Invalid(I) and Suspect(S) 
@@ -76,8 +75,23 @@ def audit_data_flagging(input_data : pd.DataFrame,
             
             Note: other non-config columns in the input_data will not be present in this output dataframe.
 
-    Data Flagging Thresholds (.csv saved to output_file_path)
-        A pandas DataFrame describing the flagging checks performed per pollutant and their respective thresholds and associated QC_Flag. Contains the following columns:
+    flagging_highlights : pd.DataFrame
+        A pandas DataFrame highlighting site,pollutant pairs with 1% or more of their data flagged (empty if none). 
+        Also saves as Data Flagging Highlights.csv to output_file_path if specified. Contains the following columns:
+                
+            **site_col**: site of site,pollutant pair that was flagged (column name provided by user in config)
+            
+            **pollutant_col**: pollutant of site,pollutant pair that was flagged (column name provided by user in config)
+            
+            **QC_Flag**: quality control flag that makes up 1% or more of data  - Invalid(I) and Suspect(S) 
+            
+            **Flag_Percent**: percentage of all input data that was flagged with this QC_Flag
+            
+            **Flagging_Reasons**: list of unique Flagging Reasons that resulted in the associated QC_Flag
+            
+    flagging_thresholds : pd.DataFrame
+        A pandas DataFrame describing the flagging checks performed per pollutant and their respective thresholds and associated QC_Flag. 
+        Also saves as Data Flagging Thresholds.csv to output_file_path if specified. Contains the following columns:
             
             **pollutant_col**: pollutant in input_data (column name provided by user in config)
            
@@ -100,21 +114,6 @@ def audit_data_flagging(input_data : pd.DataFrame,
     
     If ``remove_suspect`` is ``False`` and Suspect data is found, 
         also outputs interactive plotly time series of Suspect (and Invalid) data for review (.html's saved to new "Suspect Data for Review" folder in output_file_path).
-    
-    If Suspect or Invalid data makes up 1% or more of all input data for any site,pollutant pair, 
-        also outputs Data Flagging Highlights (.csv saved to output_file_path), highlighting site,pollutant pairs with 1% or more of their data flagged.
-        
-        **site_col**: site of site,pollutant pair that was flagged (column name provided by user in config)
-        
-        **pollutant_col**: pollutant of site,pollutant pair that was flagged (column name provided by user in config)
-        
-        **QC_Flag**: quality control flag that makes up 1% or more of data  - Invalid(I) and Suspect(S) 
-        
-        **Flag_Percent**: percentage of all input data that was flagged with this QC_Flag
-        
-        **Flagging_Reasons**: list of unique Flagging Reasons that resulted in the associated QC_Flag
-
-
     """
 
     #-- Copy input data
@@ -243,10 +242,9 @@ def audit_data_flagging(input_data : pd.DataFrame,
     if remove_suspect:
         print('Suspect data removed based on user input.',end='\n\n')
         df.loc[df['QC_Flag']=='S',config_dict['value_col']] = np.nan
-        suspect_action = 'y'
     
-    # Otherwise, if any Suspect data in dataframes and remove_suspect=False, create suspect data plots for user to review and ask for concurrence on removing/keeping
-    elif 'S' in df['QC_Flag'].unique() and not remove_suspect:
+    # Otherwise, if any Suspect data in dataframes and remove_suspect=False, create suspect data plots for user to review
+    elif 'S' in df['QC_Flag'].unique():
         
         # Subset dataframe to just suspect data to loop through for plotting
         sus_df = df[df['QC_Flag']=='S']
@@ -256,25 +254,8 @@ def audit_data_flagging(input_data : pd.DataFrame,
         print('Plotting suspect data for review...')
         plot_count = _generate_suspect_plots(sus_df, df, inverse_pollutant_map, config_dict, suspect_folder)
         print(f'{plot_count} plots of suspect data have been saved to subfolder Suspect Data for Review in {output_file_path}.',end='\n\n')
-        
-        #-- Ask user whether suspect data should be kept as is or removed from dataset
-        # Future work: allow user to concur per Flagging Reason for suspect data
-        print("Please review data flagged as 'S' (Suspect) in these plots before proceeding...")
-        # Convert answer to lower case and remove any spaces for standardized formatting
-        suspect_action = input("Should suspect data be removed? (Y, N, X for yes, no, exit)").lower().replace(' ','') 
-        # Keep asking user if answer is not an expected response
-        while not suspect_action in ['y','n','x']:
-            print('Answer is not recognized. Please answer with the letter Y or N and press enter. Or enter X to exit program.')
-            suspect_action = input("Should suspect data be removed? (Y/N/X)")
-        if suspect_action == 'y': 
-            df.loc[df['QC_Flag']=='S',config_dict['value_col']] = np.nan
-            print('All Suspect data removed from dataset. Suspect QC_Flags retained.',end='\n\n')
-        elif suspect_action == 'n': 
-            print('Suspect data kept as is in dataset. Suspect QC_Flags retained. Reminder: You can set your own thresholds for data flagging checks if default settings are unideal.',end='\n\n')
-        elif suspect_action == 'x':
-            print('Exiting program. Quality-controlled df will not be saved out. Reminder: You can set your own thresholds for data flagging checks if default settings are unideal.')
-            sys.exit()
-
+        print('Suspect data kept as is in dataset. Re-run with remove_suspect=True to remove it. Reminder: You can set your own thresholds for data flagging checks if default settings are unideal.',end='\n\n')
+       
     print('Data have undergone data flagging review.',end='\n\n')
     
     #-- Summarize any major data flagging issues (if I or S over 1% for site,pollutant pair)
@@ -293,15 +274,15 @@ def audit_data_flagging(input_data : pd.DataFrame,
     threshold_tbl['Unit'] = threshold_tbl['Standard_Pollutant'].map(lambda pn: config_dict['pollutant_map'][pn]['unit'])
     threshold_tbl.insert(0,config_dict['pollutant_col'],threshold_tbl['Standard_Pollutant']
             .map(lambda pn: config_dict['pollutant_map'][pn]['name']))
-    threshold_tbl = (threshold_tbl.sort_values(by=config_dict['pollutant_col']).drop('Standard_Pollutant',axis=1)
-                     .to_csv(Path(output_file_path,'Data Flagging Thresholds.csv'),index=False))
+    threshold_tbl = threshold_tbl.sort_values(by=config_dict['pollutant_col']).drop('Standard_Pollutant',axis=1)
+    threshold_tbl.to_csv(Path(output_file_path,'Data Flagging Thresholds.csv'),index=False)
     print(f"Thresholds for data flagging have been saved to {output_file_path}.")
     
     # Drop temporary columns from df
     df = df.drop(['Range_Min','Range_Max','Raw','ROC','ROC_Check','ROC_roll','Sticking_Count',
                   'Sticking_Count_Min','Sticking_Val_Min','Standard_Pollutant'],axis=1)
       
-    return df
+    return df, qc_tbl, threshold_tbl
 
 #-- Internal functions used by audit_data_flagging()
 
