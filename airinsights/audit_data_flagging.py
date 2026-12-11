@@ -114,7 +114,7 @@ def audit_data_flagging(input_data : pd.DataFrame,
         All default thresholds are converted to the units provided in the config pollutant map.
         See audit_helpers for default thresholds.
     
-    To review Suspect (and Invalid) data in interactive plotly time series, use plot_flagging() on flagged_df.
+    To review Suspect (and Invalid) data in interactive plotly time series, use plot_flagged() on flagged_df.
     """
 
     #-- Copy input data
