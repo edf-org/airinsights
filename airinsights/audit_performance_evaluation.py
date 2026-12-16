@@ -218,28 +218,34 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         # Save out full and site median dataframes
         site_median_df.to_csv(Path(output_file_path,'Site Median Evaluation Results.csv'),index=False)
         full_result_df['Distance (km)'] = full_result_df['Distance (km)'].map(lambda x: f"{x:.{2}f}")
-        full_result_df = full_result_df.drop('Eval Bool',axis=1)
-        full_result_df.to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
+        full_result_df = full_result_df.rename(columns={'Eval Bool':'Included in Summary'}) # keep column for output (needed in plotting)
+        full_result_df.drop('Included in Summary',axis=1).to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
         
-    # Return empty network_df and eval_msg if could not perform bias and precision evaluation
+    # Return empty dfs and eval_msg if could not perform bias and precision evaluation
     else:
         network_median_df = (pd.DataFrame(columns = ['Pollutant', 'Evaluation', 'Metric', 'Median Result', 'Site Pair Count',
            'Comparison Days', 'Median Comparison Distance (km)',
            'Min Comparison Distance (km)', 'Max Comparison Distance (km)',
            'Meets Criteria']))
+        site_median_df = pd.DataFrame(columns = ['Pollutant','Site','Evaluation','Metric','Median Result','Site Pair Count',
+                                                 'Comparison Days','Median Comparison Distance (km)'])
+        full_result_df = pd.DataFrame(columns = ['Pollutant','Site','Comparison Site','Evaluation','Metric','Result',
+                                                 'Comparison Days','Distance (km)','Included in Summary'])
         eval_msg = []
     
     #--Step 7) - Review hourly data distribution for any individual site issues and create guiding msg 
     dist_msg = _distribution_msg(hr_df,config_dict)
     
-    #--Step 8) Save out full guidance text (distribution msg and any performance eval msgs) 
+    #--Step 8) Print and save out full guidance text (distribution msg and any performance eval msgs) 
+    for msg in eval_msg + dist_msg:
+        print(msg, end='\n\n')
     _write_audit_output_msg_file([eval_msg,dist_msg], output_file_path)
 
     print(f'The "Performance Evaluation Summary.txt" and any plots and files have been saved to {output_file_path}.',end='\n\n')
     # Status statement
     print('Data have undergone performance evaluation.')
     
-    return network_median_df
+    return network_median_df, site_median_df, full_result_df
 
 
 # Future work: consider showing median network R-squared and COD per month to detect any seasonal variability
