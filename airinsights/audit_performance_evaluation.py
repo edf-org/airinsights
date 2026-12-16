@@ -385,7 +385,7 @@ def plot_performance(network_performance : pd.DataFrame,
         # Compile figs dictionary for return
         figs[p] = fig
         plt.close(fig)
-        
+
     if output_file_path is not None:
         print(f'{len(figs)} performance evaluation plots have been saved to {output_file_path}.')
 
@@ -921,7 +921,7 @@ def _write_audit_output_msg_file(msg_lists,output_file_path):
     combined_msg = '\n\n'.join(combined_msg)
     
     summary_text_file = Path(output_file_path,'Performance Evaluation Summary.txt')
-    with open(summary_text_file, 'w') as f:
+    with open(summary_text_file, 'w', encoding='utf-8') as f:
         print(combined_msg,file=f) # write msg file
         
     return summary_text_file
