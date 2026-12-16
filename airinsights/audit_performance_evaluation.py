@@ -24,7 +24,6 @@ from pathlib import Path
 from airinsights.helpers import _validate_hourly
 from matplotlib.lines import Line2D
 import matplotlib.patches as patches
-import os
 from airinsights.audit_helpers import _daily_comp, performance_metric_criteria
 
 
@@ -141,10 +140,6 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
     # Copy input data
     hr_df = input_data.copy()
     
-    # Set output_file_path as current working directory if not specified
-    if output_file_path is None:
-        output_file_path = os.getcwd()
-    
     # Unique sites
     sites = hr_df[config_dict['site_col']].unique()
     
@@ -206,7 +201,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         "Note: Evaluations are based on available data, and actual evaluation comparison distances may be greater (these are listed below, where relevant)."]
         # Add msg letting user know where to find all comparison results
         note_msg = ["Note: Site-specific bias and precision results (regardless of site comparison distance) can be "
-                        "reviewed in 'All Site Comparison Results.csv'"]
+                        "reviewed in the All Site Comparison Results table"]
         # Create full_msg list and join msgs with line breaks for readability
         eval_msg = ['\n\n'.join(eval_comp_dist_msg + bias_msg + prec_msg + note_msg + problem_sites_msg)]
         
@@ -215,11 +210,9 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
                            .agg(['min', 'max']).to_dict('index'))
         _generate_plots(unique_result_df,config_dict,performance_metric_criteria,eval_to_metric_dict,
                         network_median_df,date_range_dict,output_file_path)
-        # Save out full and site median dataframes
-        site_median_df.to_csv(Path(output_file_path,'Site Median Evaluation Results.csv'),index=False)
+        # format columns in output
         full_result_df['Distance (km)'] = full_result_df['Distance (km)'].map(lambda x: f"{x:.{2}f}")
         full_result_df = full_result_df.rename(columns={'Eval Bool':'Included in Summary'}) # keep column for output (needed in plotting)
-        full_result_df.drop('Included in Summary',axis=1).to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
         
     # Return empty dfs and eval_msg if could not perform bias and precision evaluation
     else:
@@ -236,12 +229,19 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
     #--Step 7) - Review hourly data distribution for any individual site issues and create guiding msg 
     dist_msg = _distribution_msg(hr_df,config_dict)
     
-    #--Step 8) Print and save out full guidance text (distribution msg and any performance eval msgs) 
+    #--Step 8) Print full guidance text (distribution msg and any performance eval msgs) 
     for msg in eval_msg + dist_msg:
         print(msg, end='\n\n')
-    _write_audit_output_msg_file([eval_msg,dist_msg], output_file_path)
 
-    print(f'The "Performance Evaluation Summary.txt" and any plots and files have been saved to {output_file_path}.',end='\n\n')
+    #--Step 9) Save out results tables and guidance text if output_file_path is provided
+    if output_file_path is not None:
+        if not site_median_df.empty:
+            site_median_df.to_csv(Path(output_file_path,'Site Median Evaluation Results.csv'),index=False)
+        if not full_result_df.empty:
+            full_result_df.drop('Included in Summary',axis=1).to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
+        _write_audit_output_msg_file([eval_msg,dist_msg], output_file_path)
+        print(f'The "Performance Evaluation Summary.txt" and any plots and files have been saved to {output_file_path}.',end='\n\n')
+
     # Status statement
     print('Data have undergone performance evaluation.')
     
@@ -261,8 +261,8 @@ def _validate_inputs(df,config_dict,eval_comp_dist_km,sites,regulatory_sites,out
     # Validate format and value of eval_comp_dist_km
     _validate_distance(eval_comp_dist_km)
     
-    # Check that output_file_path exists
-    if not Path(output_file_path).exists():
+    # Check that output_file_path exists (if specified)
+    if output_file_path is not None and not Path(output_file_path).exists():
         raise ValueError('Provided output_file_path does not exist.')
     
     # Validate whether bias or precision evaluations can be performed (will also update regulatory_sites list based on available data and rules)
@@ -860,7 +860,7 @@ def _site_median_issues(df,metric_criteria,performance_summary):
             issue_site = row['Site']
             issue_metrics = ', '.join(row['Metric'])
             issue_msg += [f"  {issue_pollutant} at {issue_site} ({issue_metrics})"]
-        issue_msg += ['Review further detail in Site Median Evaluation Results.csv']
+        issue_msg += ['Review further detail in Site Median Evaluation Results table']
     else:
         issue_msg = ['No sites with individual issues found while reviewing correlation and precision criteria (R-squared and COD) '
               'for pollutants that meet network-level criteria.']
