@@ -205,11 +205,11 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         # Create full_msg list and join msgs with line breaks for readability
         eval_msg = ['\n\n'.join(eval_comp_dist_msg + bias_msg + prec_msg + note_msg + problem_sites_msg)]
         
-        #--Step 6) - Save out plots that visualize performance evaluation results and dataframes
-        date_range_dict = (day_df.groupby(config_dict['pollutant_col'])[config_dict['timestamp_col']]
-                           .agg(['min', 'max']).to_dict('index'))
-        _generate_plots(unique_result_df,config_dict,performance_metric_criteria,eval_to_metric_dict,
-                        network_median_df,date_range_dict,output_file_path)
+        #--Step 6) - Add date range to network_median_df (used in plotting)
+        date_range = (day_df.groupby(config_dict['pollutant_col'])[config_dict['timestamp_col']]
+                           .agg(['min', 'max']).rename(columns={'min':'Start Date','max':'End Date'}))
+        network_median_df = network_median_df.merge(date_range,left_on='Pollutant',right_index=True)
+
         # format columns in output
         full_result_df['Distance (km)'] = full_result_df['Distance (km)'].map(lambda x: f"{x:.{2}f}")
         full_result_df = full_result_df.rename(columns={'Eval Bool':'Included in Summary'}) # keep column for output (needed in plotting)
@@ -219,7 +219,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         network_median_df = (pd.DataFrame(columns = ['Pollutant', 'Evaluation', 'Metric', 'Median Result', 'Site Pair Count',
            'Comparison Days', 'Median Comparison Distance (km)',
            'Min Comparison Distance (km)', 'Max Comparison Distance (km)',
-           'Meets Criteria']))
+           'Meets Criteria', 'Start Date', 'End Date']))
         site_median_df = pd.DataFrame(columns = ['Pollutant','Site','Evaluation','Metric','Median Result','Site Pair Count',
                                                  'Comparison Days','Median Comparison Distance (km)'])
         full_result_df = pd.DataFrame(columns = ['Pollutant','Site','Comparison Site','Evaluation','Metric','Result',
@@ -240,13 +240,128 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         if not full_result_df.empty:
             full_result_df.drop('Included in Summary',axis=1).to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
         _write_audit_output_msg_file([eval_msg,dist_msg], output_file_path)
-        print(f'The "Performance Evaluation Summary.txt" and any plots and files have been saved to {output_file_path}.',end='\n\n')
+        print(f'The "Performance Evaluation Summary.txt" and any results tables have been saved to {output_file_path}.',end='\n\n')
 
     # Status statement
-    print('Data have undergone performance evaluation.')
+    print('Data have undergone performance evaluation. Plot results with plot_performance().')
     
     return network_median_df, site_median_df, full_result_df
 
+def plot_performance(network_performance : pd.DataFrame,
+                     pairwise_performance : pd.DataFrame,
+                     config_dict : dict,
+                     output_file_path : str = None):
+    
+    if output_file_path is not None and not Path(output_file_path).exists():
+        raise ValueError('Provided output_file_path does not exist.')
+    
+    # Define upfront what metrics have a set 0-1 possible range for y-axis range (i.e., should not consider data's range)
+    static_y_range_metrics = ['R-squared','COD']
+
+    # Subset pairwise_performance to just unique site comparisons for remainder of dfs (i.e., not keeping both site a vs. site b AND site b vs. site a)
+    df = pairwise_performance.copy()
+    df['Site Pair'] = df[['Site','Comparison Site']].values.tolist()
+    df['Site Pair'] = df['Site Pair'].apply(lambda x: ''.join(sorted(x)))
+    df = df.drop_duplicates(subset = ['Pollutant','Metric','Site Pair'])
+    
+    figs = {}
+    for p in df['Pollutant'].unique():
+        
+        # Subset to pollutant
+        pdf = df[df['Pollutant'] == p]
+        ndf = network_performance[network_performance['Pollutant']==p]
+    
+        # Get list of evaluation categories and metrics calculated per pollutant
+        evaluation_categories = pdf['Evaluation'].unique()
+        metrics = pdf['Metric'].unique()
+        date_min = ndf['Start Date'].min().strftime('%Y-%m-%d')
+        date_max = ndf['End Date'].max().strftime('%Y-%m-%d')
+    
+        #-- Set up figure dimensions and font (dependent on number of subplots)
+        plt.rcParams.update({"font.family" : "serif",'font.serif':['Arial']})
+        plot_count = len(metrics) # Number of metrics = number of subplots
+        plot_w = 3 # Fixed subplot width (inches)
+        left_in, right_in = 1.0, 2.0 # Fixed margins for legend (inches)
+        fig_w = (plot_count * plot_w) + left_in + right_in # Figure width based on plot size and margins (inches)
+        fig_h = 7
+        fig = plt.figure(figsize=(fig_w,fig_h),layout='constrained')
+        
+        # Loop through metrics and add strip plot to figure
+        for i in range(0,len(metrics)):
+            
+            # Set up subplots based on number of metrics
+            ax = plt.subplot(1,plot_count,i+1)
+            
+            # Subset data to metric
+            m = metrics[i]
+            df_plot = pdf[pdf['Metric'] == m]
+            n_plot = ndf[ndf['Metric'] == m]
+            
+            # Map eval bool column to categories that will be plotted
+            df_plot['Included in Summary'] = np.where(df_plot['Included in Summary'],'Eval','Other')
+            
+            # Define x-axis and y-axis range
+            min_x, max_x = -1,1
+            m_min, m_max = performance_metric_criteria[m]
+            if m in static_y_range_metrics:
+                min_y,max_y = 0,1
+            # Slope and intercept have an undefined range, so min,max based on mix of data and metric range
+            else:
+                min_y = min(m_min,min(df_plot['Result'])) - 0.5
+                max_y = max(m_max,max(df_plot['Result'])) + 0.5
+            
+            # Plot data and configure subplots
+            sns.stripplot(df_plot,hue='Included in Summary',y='Result',size=10,palette = {'Eval':'cornflowerblue','Other':'grey'},edgecolor='white',linewidth=1,legend=False,dodge=True)
+            plt.ylabel(m,fontsize=16,weight='bold')
+            plt.yticks(fontsize=15)
+            plt.ylim([min_y,max_y])
+            ax.set_xlim([min_x,max_x])
+            plt.legend([]) # leave legends per plot
+            plt.xticks([]) # leave x ticks blank
+            # Add green shading to indicate metric criteria range
+            rect = Rectangle((-1,m_min), 2, (m_max-m_min), color='forestgreen',alpha=0.1)
+            ax.add_patch(rect)
+            # Include network median results on plot as a horizontal line and comparison distance median and range
+            for _,row in n_plot.iterrows():
+                ax.hlines(row['Median Result'],color='cornflowerblue',linestyle='dashed',linewidth=2,xmin=min_x,xmax=max_x)
+
+        # Create a custom legend describing each plot element
+        custom_legend = [patches.Rectangle((0,0),1,1,facecolor='forestgreen',linewidth=0.5,alpha=0.4,label = 'Ideal Result Range' ),
+                         Line2D([0], [0],color='cornflowerblue', lw=3,linestyle='dashed',label = 'Network Median'),
+                         Line2D([0], [0], marker='o', color='cornflowerblue',linestyle='', markersize=10, label = 'Site Comparisons\n(in network eval)')]
+        # Include legend marker for other site comparisons if present in data
+        if df_plot['Included in Summary'].nunique()>1:
+            custom_legend.append(Line2D([0], [0], marker='o', color='grey',linestyle='', markersize=10, label = 'Site Comparisons\n(outside network eval)'))
+        fig.legend(handles=custom_legend,fontsize=12,loc='outside right upper')
+        sns.move_legend(ax,"upper left",bbox_to_anchor=(1,1))
+        # Add additional information in plot subtext
+        sub_text = [f'Date range: {date_min} - {date_max}']
+        if 'Bias' in evaluation_categories:
+            med_dist = ndf[ndf['Evaluation']=='Bias']['Median Comparison Distance (km)'].unique()[0]
+            sub_text += [f"Bias: R-squared, slope, and intercept results from comparison to regulatory sites ({med_dist}km median eval distance)."]
+        if 'Precision' in evaluation_categories:
+            med_dist = ndf[ndf['Evaluation']=='Precision']['Median Comparison Distance (km)'].unique()[0]
+            sub_text += [f'Precision: COD results from comparison to other sites ({med_dist}km median eval distance).']
+        fig.supxlabel('\n'.join(sub_text),x = 0.01,ha='left',fontsize=10) 
+        # Set up figure title and layout depending on the number of plots
+        if plot_count>1:
+            title = f'Performance Evaluation Results for {p}'
+            fig.suptitle(title,fontsize=16)
+        else:
+            title = f'Performance Evaluation Results\nfor {p}' #break into two lines to save plot room
+            plt.title(title,fontsize=16) # suptitle doesn't work well with just one plot
+
+        # Save out figure if output_file_path is provided
+        if output_file_path is not None:
+            plt.savefig(Path(output_file_path,f'Daily Performance Evaluation Results for {p}.png'),dpi=300)
+
+        # Compile figs dictionary for return
+        figs[p] = fig
+
+    if output_file_path is not None:
+        print(f'{len(figs)} performance evaluation plots have been saved to {output_file_path}.')
+
+    return figs
 
 # Future work: consider showing median network R-squared and COD per month to detect any seasonal variability
 
@@ -739,104 +854,6 @@ def _create_precision_guidance(df,eval_comp_dist_km,all_p,metric_criteria):
         prec_msg += ['  Precision evaluation could not be performed (no site comparisons or data available).']
     
     return ['\n'.join(prec_msg)], pd.DataFrame(prec_summary_df)
-
-
-def _generate_plots(df,config_dict,metric_criteria,eval_to_metric_dict,network_df,date_range_dict,output_file_path):
-    '''
-    df should be unique_result_df
-    
-    '''
-    
-    # Define upfront what metrics have a set 0-1 possible range for y-axis range (i.e., should not consider data's range)
-    static_y_range_metrics = ['R-squared','COD']
-    
-    for p in df['Pollutant'].unique():
-        
-        # Subset to pollutant
-        pdf = df[df['Pollutant'] == p]
-        ndf = network_df[network_df['Pollutant']==p]
-    
-        # Get list of evaluation categories and metrics calculated per pollutant
-        evaluation_categories = pdf['Evaluation'].unique()
-        metrics = pdf['Metric'].unique()
-        date_min = date_range_dict[p]['min'].strftime('%Y-%m-%d')
-        date_max = date_range_dict[p]['max'].strftime('%Y-%m-%d')
-    
-        #-- Set up figure dimensions and font (dependent on number of subplots)
-        plt.rcParams.update({"font.family" : "serif",'font.serif':['Arial']})
-        plot_count = len(metrics) # Number of metrics = number of subplots
-        plot_w = 3 # Fixed subplot width (inches)
-        left_in, right_in = 1.0, 2.0 # Fixed margins for legend (inches)
-        fig_w = (plot_count * plot_w) + left_in + right_in # Figure width based on plot size and margins (inches)
-        fig_h = 7
-        fig = plt.figure(figsize=(fig_w,fig_h),layout='constrained')
-        
-        # Loop through metrics and add strip plot to figure
-        for i in range(0,len(metrics)):
-            
-            # Set up subplots based on number of metrics
-            ax = plt.subplot(1,plot_count,i+1)
-            
-            # Subset data to metric
-            m = metrics[i]
-            df_plot = pdf[pdf['Metric'] == m]
-            n_plot = ndf[ndf['Metric'] == m]
-            
-            # Map eval bool column to categories that will be plotted
-            df_plot['Eval Bool'] = np.where(df_plot['Eval Bool'],'Eval','Other')
-            
-            # Define x-axis and y-axis range
-            min_x, max_x = -1,1
-            m_min, m_max = metric_criteria[m]
-            if m in static_y_range_metrics:
-                min_y,max_y = 0,1
-            # Slope and intercept have an undefined range, so min,max based on mix of data and metric range
-            else:
-                min_y = min(m_min,min(df_plot['Result'])) - 0.5
-                max_y = max(m_max,max(df_plot['Result'])) + 0.5
-            
-            # Plot data and configure subplots
-            sns.stripplot(df_plot,hue='Eval Bool',y='Result',size=10,palette = {'Eval':'cornflowerblue','Other':'grey'},edgecolor='white',linewidth=1,legend=False,dodge=True)
-            plt.ylabel(m,fontsize=16,weight='bold')
-            plt.yticks(fontsize=15)
-            plt.ylim([min_y,max_y])
-            ax.set_xlim([min_x,max_x])
-            plt.legend([]) # leave legends per plot
-            plt.xticks([]) # leave x ticks blank
-            # Add green shading to indicate metric criteria range
-            rect = Rectangle((-1,m_min), 2, (m_max-m_min), color='forestgreen',alpha=0.1)
-            ax.add_patch(rect)
-            # Include network median results on plot as a horizontal line and comparison distance median and range
-            for _,row in n_plot.iterrows():
-                ax.hlines(row['Median Result'],color='cornflowerblue',linestyle='dashed',linewidth=2,xmin=min_x,xmax=max_x)
-
-        # Create a custom legend describing each plot element
-        custom_legend = [patches.Rectangle((0,0),1,1,facecolor='forestgreen',linewidth=0.5,alpha=0.4,label = 'Ideal Result Range' ),
-                         Line2D([0], [0],color='cornflowerblue', lw=3,linestyle='dashed',label = 'Network Median'),
-                         Line2D([0], [0], marker='o', color='cornflowerblue',linestyle='', markersize=10, label = 'Site Comparisons\n(in network eval)')]
-        # Include legend marker for other site comparisons if present in data
-        if df_plot['Eval Bool'].nunique()>1:
-            custom_legend.append(Line2D([0], [0], marker='o', color='grey',linestyle='', markersize=10, label = 'Site Comparisons\n(outside network eval)'))
-        fig.legend(handles=custom_legend,fontsize=12,loc='outside right upper')
-        sns.move_legend(ax,"upper left",bbox_to_anchor=(1,1))
-        # Add additional information in plot subtext
-        sub_text = [f'Date range: {date_min} - {date_max}']
-        med_dist = n_plot['Median Comparison Distance (km)'].unique()[0]
-        if 'Bias' in evaluation_categories:
-            sub_text += [f"Bias: R-squared, slope, and intercept results from comparison to regulatory sites ({med_dist}km median eval distance)."]
-        if 'Precision' in evaluation_categories:
-            sub_text += [f'Precision: COD results from comparison to other sites ({med_dist}km median eval distance).']
-        fig.supxlabel('\n'.join(sub_text),x = 0.01,ha='left',fontsize=10) 
-        # Set up figure title and layout depending on the number of plots
-        if plot_count>1:
-            title = f'Performance Evaluation Results for {p}'
-            fig.suptitle(title,fontsize=16)
-        else:
-            title = f'Performance Evaluation Results\nfor {p}' #break into two lines to save plot room
-            plt.title(title,fontsize=16) # suptitle doesn't work well with just one plot
-        # Save out figure to output file path
-        plt.savefig(Path(output_file_path,f'Daily Performance Evaluation Results for {p}.png'),dpi=300)
-        plt.close(fig)    
 
 def _site_median_issues(df,metric_criteria,performance_summary):
     '''
