@@ -42,26 +42,26 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
     input_data : pd.DataFrame
         A pandas DataFrame containing hourly AQ data that was read using one of the helpers.read_aqdata_[x] routines.
     
-    config : dict
+    config_dict : dict
          A dictionary containing input_data parameters that was read using one of the helpers.read_aqdata_[x] routines.
     
-    eval_comp_dist_km : dict, optional
+    eval_comp_dist_km : int | float, optional
         max evaluation distance for nearest neighbor comparisons(km). Default or user-defined. int or float
         Note: All possible site comparisons will be performed, but final network-level bias and precision guidance ('evaluation') will be based on data from comparisons within the provided or default comparison distance.
         If no site comparisons within the evaluation comparison distance are available, all comparison data will be used to inform bias and precision guidance with a warning to evaluate results with caution.
     
     regulatory_sites : list, optional
-        List of regulatory sites to compare against other sites for bias calculations. If None, bias cannot be estimated.
+        List of regulatory sites to compare against other sites for bias calculations. If empty (default), bias cannot be estimated.
         Regulatory data should be present alongside sensor data in input_data.
     
     output_file_path : str, optional
-        The file path where output .txt files and figures should be saved. If None provided, current working directory will be used.
+        The file path where output .csv and .txt files should be saved. If None (default), nothing is saved.
     
 
     Returns
     -------
 
-    network_median_df : pd.DataFrame
+    network_performance : pd.DataFrame
         A pandas dataframe containing median network performance evaluation results per pollutant:
             
             **Pollutant**: Pollutant evaluated
@@ -84,16 +84,15 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
             
             **Meets Criteria**: Whether the network median result meets performance metric criteria. For contextualized bias and precision evaluation results, see Performance Evaluation Summary.txt
 
-    Performance Evaluation Summary (.txt saved to output_file_path)
-        Text summarizing bias and precision results with data use guidance
-        Will also highlight any issue sites that were flagged during data distribution review or median site performance review
-    
-    Performance Evaluation Results visualized in seaborn strip plots per pollutant (.jpg's saved to output_file_path)
-        Strip plot per metric with all site comparison results shown (evaluation comparisons are visually distinguished from the rest, where relevant)
-    
-    Site Median Evaluation Results table(.csv saved to output_file_path)
-        Median evaluation results per site and pollutant (limited to evaluation comparison distance):
-    
+            **Start Date**: first date of data evaluated for the pollutant
+
+            **End Date**: last date of data evaluated for the pollutant
+
+    site_performance : pd.DataFrame
+        A pandas dataframe containing median evaluation results per site and pollutant. 
+        Also saves as Site Median Evaluation Results.csv to output_file_path if provided. 
+        Contains the following columns:
+       
             **Pollutant**: Pollutant evaluated
            
             **Site**: site in input_data
@@ -110,8 +109,10 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
             
             **Median Comparison Distance (km)**: median evaluation site comparison distance across data that informed the site median result
 
-    All Site Comparison Results table(.csv saved to output_file_path)
-        A pandas DataFrame of bias and precision results per site comparison (all comparison distances):
+    pairwise_performance : pd.DataFrame
+        A pandas DataFrame of bias and precision results per site comparison (all comparison distances). 
+        Also saves to All Site Comparison Results.csv to output_file_path if provided. 
+        Contains the following columns:
             
             **Pollutant**: Pollutant evaluated
            
@@ -125,26 +126,34 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
          
             **Result**: Result of metric calculation for site comparison
             
-            **# of Days**: # of comparison days that went into the metric calculation for the site pair comparison
+            **Comparison Days**: # of comparison days that went into the metric calculation for the site pair comparison
             
             **Distance (km)**: Distance between the site pair
+
+            **Included in Summary**: Whether the site pair comparison included in the site and network median results and guidance summary.
     
     Notes
     -----
     
-        Both Site Median Evaluation and Versbor Site Evaluation Results tables are helpful for investigating 
-        any sites with issues highlighted in Performance Evaluation Summary.
+    Both Site Median Evaluation and All Site Comparison Results tables are helpful for investigating 
+    any sites with issues highlighted in Performance Evaluation Summary.
+
+    Performance Evaluation Summary is printed (also saved as Performance Evaluation Summary.txt to output_file_path if specified).
+    It includes text summarizing bias and precision results with data use guidance.
+    It will also highlight any issue sites that were flagged during data distribution review or median site performance review.
+    
+    To plot performance evaluation results use plot_performance(network_performance,pairwise_performance) on function outputs.
 
     """
     
-    # Copy input data
-    hr_df = input_data.copy()
+    # Copy input data and exclude non-hourly data (if any)
+    hr_df = _validate_hourly(input_data, config_dict)
     
     # Unique sites
     sites = hr_df[config_dict['site_col']].unique()
     
     # Validate function inputs and check if can do either of the performance evaluations (and output updated eval site lists)
-    do_bias_eval, do_prec_eval, regulatory_sites, prec_sites = _validate_inputs(hr_df, config_dict, eval_comp_dist_km, 
+    do_bias_eval, do_prec_eval, regulatory_sites, prec_sites = _validate_inputs(config_dict, eval_comp_dist_km, 
                                                                                 sites, regulatory_sites, output_file_path)
     # Proceed if any of the performance evaluations are possible
     if do_bias_eval | do_prec_eval:
@@ -180,7 +189,7 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
         # Subset full_results_df to just unique site comparisons for remainder of dfs (i.e., not keeping both site a vs. site b AND site b vs. site a)
         unique_result_df = full_result_df.copy()
         unique_result_df['Site Pair'] = unique_result_df[['Site','Comparison Site']].values.tolist()
-        unique_result_df['Site Pair'] = unique_result_df['Site Pair'].apply(lambda x: ''.join(sorted(x)))
+        unique_result_df['Site Pair'] = unique_result_df['Site Pair'].apply(lambda x: tuple(sorted(x))) # unique key per pair
         unique_result_df = unique_result_df.drop_duplicates(subset = ['Pollutant','Metric','Site Pair'])
         # Creates network-median df from unique_result_df
         network_median_df = _create_network_summary(unique_result_df,config_dict,eval_to_metric_dict,performance_metric_criteria)
@@ -249,9 +258,27 @@ def audit_performance_evaluation(input_data : pd.DataFrame,
 
 def plot_performance(network_performance : pd.DataFrame,
                      pairwise_performance : pd.DataFrame,
-                     config_dict : dict,
                      output_file_path : str = None):
+    """Plots performance evaluation results per pollutant as strip plots (one subplot per metric), using the
+    network_performance and pairwise_performance returned from audit_performance_evaluation().
     
+    Parameters
+    ----------
+    network_performance : pd.DataFrame
+        The network_performance returned by audit_performance_evaluation().
+    
+    pairwise_performance : pd.DataFrame
+        The pairwise_performance returned by audit_performance_evaluation().
+    
+    output_file_path : str, optional
+        Folder where plots should be saved. If None (default), plots are not saved.
+    
+    Returns
+    -------
+    dict
+        Matplotlib figures keyed by pollutant.
+    """
+
     if output_file_path is not None and not Path(output_file_path).exists():
         raise ValueError('Provided output_file_path does not exist.')
     
@@ -261,7 +288,7 @@ def plot_performance(network_performance : pd.DataFrame,
     # Subset pairwise_performance to just unique site comparisons for remainder of dfs (i.e., not keeping both site a vs. site b AND site b vs. site a)
     df = pairwise_performance.copy()
     df['Site Pair'] = df[['Site','Comparison Site']].values.tolist()
-    df['Site Pair'] = df['Site Pair'].apply(lambda x: ''.join(sorted(x)))
+    df['Site Pair'] = df['Site Pair'].apply(lambda x: tuple(sorted(x))) # unique key per pair
     df = df.drop_duplicates(subset = ['Pollutant','Metric','Site Pair'])
     
     figs = {}
@@ -357,7 +384,8 @@ def plot_performance(network_performance : pd.DataFrame,
 
         # Compile figs dictionary for return
         figs[p] = fig
-
+        plt.close(fig)
+        
     if output_file_path is not None:
         print(f'{len(figs)} performance evaluation plots have been saved to {output_file_path}.')
 
@@ -368,10 +396,7 @@ def plot_performance(network_performance : pd.DataFrame,
 
 #-- Internal functions used by audit_performance_evaluation()
 
-def _validate_inputs(df,config_dict,eval_comp_dist_km,sites,regulatory_sites,output_file_path):
-    
-    # Validate that data frequency is hourly
-    _validate_hourly(df,config_dict)
+def _validate_inputs(config_dict,eval_comp_dist_km,sites,regulatory_sites,output_file_path):
     
     # Validate format and value of eval_comp_dist_km
     _validate_distance(eval_comp_dist_km)
