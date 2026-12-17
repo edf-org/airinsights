@@ -26,6 +26,7 @@ import matplotlib.patches as patches
 import warnings
 from airinsights.helpers import _validate_hourly
 from airinsights.audit_helpers import _daily_comp, _month_comp, _annual_comp
+import textwrap
 
 def audit_data_completeness_evaluation(input_data : pd.DataFrame,
                     config_dict : dict,
@@ -121,7 +122,6 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
     
         # Subset month_df to pollutant
         month_dfp = month_df[month_df[config_dict['pollutant_col']] == p].reset_index(drop=True)
-        #TODO - Discuss whether monthly completeness heatmaps include all possible months of annual periods, even if not in dataset? This is included for annual completeness checks, but not visualized. Currently only data from dataset is shown in monthly completeness
         
         # Subset annual_df to pollutant
         annual_dfp = annual_df[annual_df[config_dict['pollutant_col']] == p].reset_index(drop=True)
@@ -131,7 +131,7 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
         annual_pv = _generate_site_heatmap(p,annual_dfp,config_dict,comp_threshold,avg_period = 'Annual',output_file_path = output_file_path)
         
         # Generate data analysis guidance based on annual completeness
-        guidance_msg_list += _create_data_comp_guidance_msg(p,annual_pv,comp_threshold,network_size)
+        guidance_msg_list += _create_annual_data_completeness_msg(p,annual_pv,comp_threshold,network_size)
        
     # If more than one site in input data, also create network-wide completeness heatmaps
     if max(network_size.values()) > 1:
@@ -164,13 +164,17 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
 
     # Save out combined output message list
     intro_attention_msg_list = ['IMPORTANT: Before proceeding with analysis, also review data use guidance from the audit_performance_evaluation() tool for bias and precision information.']
+    annual_summary_msg_intro = ['Data completeness by pollutant and year:']
+
     # If completeness threshold is less than default (75%), let user know that results should be reviewed with caution
     if comp_threshold<75:
         intro_attention_msg_list += ['Warning: Chosen completeness threshold is less than default (75%) - review results with caution.']
         intro_attention_msg_list = ['\n\n'.join(intro_attention_msg_list)]
-    _output_msg([intro_attention_msg_list,
-                 guidance_msg_list,
-                 day_comp_issues_msg_list], output_file_path)
+
+    _output_msg([*intro_attention_msg_list,
+                 *annual_summary_msg_intro,
+                 *guidance_msg_list,
+                 *day_comp_issues_msg_list], output_file_path)
 
     # Let user know where output plots and txt file was saved
     print(f'All completeness plots and the "Data Completeness Evaluation Summary.txt" have been saved to {output_file_path}.',end='\n\n')
@@ -183,7 +187,6 @@ def audit_data_completeness_evaluation(input_data : pd.DataFrame,
     annual_df = annual_df[[config_dict['site_col'],config_dict['pollutant_col'],'Annual_Period','Complete_Annual_Average']]
     # Add site lat,lon information back in
     annual_df = annual_df.merge(coords,on=config_dict['site_col'],how='left')
-
     
     return annual_df
 
@@ -326,7 +329,7 @@ def _grouped_plotting(df,group_size,comp_type,avg_period,heatmap_colors,legend,o
         title = f'{avg_period} {title_p} {comp_type} Completeness'.replace('  ',' ') #remove any double spaces from blank title_p
 
         #-- Create heatmap
-        fig,ax = plt.subplots(figsize=(_get_figsize(df_grp)))
+        fig,_ax = plt.subplots(figsize=(_get_figsize(df_grp)))
         plt.rcParams.update({"font.family" : "serif",'font.serif':['Arial']})
         fontsize = _get_fontsize(df_grp)
         sns.heatmap(df_grp,cmap=[heatmap_colors[c] for c in heatmap_values],cbar=False,linewidths=0.25,linecolor='black',yticklabels=1,
@@ -377,52 +380,32 @@ def _assign_network_category(d):
     return(cat)
  
 #-- Provide data use guidance based on annual data completeness per annual_period
-def _create_data_comp_guidance_msg(p,df,comp_threshold,network_size_dict):
+def _create_annual_data_completeness_msg(p,df,comp_threshold,network_size_dict):
     '''
     df should be pivoted annual_df output from _generate_site_heatmap() for accurate data completeness guidance
     '''
     # Start guidance message list
-    msg_list = [f'{p} analysis guidance per year based on annual data completeness...']
+    msg_list = [f'{p} annual data completeness summary:']
     
     # Loop through annual period completeness and provide data use guidance for seasonal analysis
-    cols = df.columns
-    for c in cols:
+    years = df.columns
+    for year in years:
         
         # Provide both the # and list of complete sites per period in text
-        comp_p_sites = df[df[c]==1].index.tolist()
+        comp_p_sites = df[df[year]==1].index.tolist()
         total_p_sites = network_size_dict[p]
         
         if len(comp_p_sites)>=1:
-            msg_list += [f'- {c}: {len(comp_p_sites)} out of {total_p_sites} site(s) in your network have enough data this year for {p} seasonal analysis.']
-            # Determine whether there are enough complete sites in the annual period for spatial hotspot analysis
-            if len(comp_p_sites)>=5:
-                msg_list += ['There are also enough complete sites in the network for spatial hotspot analysis (>=5).']
-            else:
-                msg_list += ['Spatial hotspot analysis is not recommended (>=5 complete sites needed).']
-            msg_list += [f'Sites: {", ".join(comp_p_sites)}']
+            msg_list += [f'- {year}: {len(comp_p_sites)} out of {total_p_sites} site(s) in your network have complete {p} data for this year']
+            msg_list += [f'Complete sites: {", ".join(comp_p_sites)}']
         else:
-            msg_list += [f'- {c} - no sites meet the data completeness threshold ({comp_threshold}%). Seasonal analysis and spatial hotspot analysis for {p} are not advised '
-                         'due to major network data completeness issues. Analysis should be limited to specific periods with '
-                         'sufficient data. See output Monthly completeness plots.']
-        # If end of annual period is in the future, add note to end of guidance.
-        if pd.to_datetime(c.split('-')[-1]) > datetime.datetime.now():
-            msg_list += ['Note: the end of this period is in the future.']
-    # If there are multiple annual periods, also provide data use guidance on long-term trend analysis
-    if len(cols)>1:
-
-        # Look for sites that are complete across all annual periods in the dataset
-        multi_annual_comp = df.sum(axis=1)/len(cols)
-        m_comp_sites = list(multi_annual_comp[multi_annual_comp==1].index)
+            msg_list += [f'- {year} - no sites meet the data completeness threshold ({comp_threshold}%).']
         
-        if len(m_comp_sites)>1:
-            msg_list += [f'{len(m_comp_sites)} out of {total_p_sites} site(s) in your network have enough data across all years {cols.tolist()} for long-term trend analysis.']
-            msg_list += [f"Sites: {', '.join(m_comp_sites)})"]
-        else:
-            msg_list += [f'No site(s) meet the data completeness threshold ({comp_threshold}%) across all annual periods {", ".join(cols)}. Long-term trend analysis is not advised due to major network data completeness issues. '
-                         'Analysis should be limited to specific periods with sufficient data. See output Annual and Monthly completeness plots.']
+        # If end of annual period is in the future, add note to end of guidance.
+        if pd.to_datetime(year.split('-')[-1]) > datetime.datetime.now():
+            msg_list += ['Note: the end of this period is in the future.']
 
-
-    return ['\n'.join(msg_list)]
+    return ['\n'.join([textwrap.fill(msg, width = 100) for msg in msg_list])]
 
 #-- Create time series of daily network completeness across all pollutants
 def _generate_daily_comp_visual(df,config_dict,output_file_path,avg_period):
@@ -472,13 +455,16 @@ def _generate_daily_comp_visual(df,config_dict,output_file_path,avg_period):
     
 #-- Review daily completeness for issues of high variability and large network-wide data gaps
 def _review_daily_comp_for_issues(df,config_dict):
+    # TODO: pass daily means by pollutant and move data aggregation and summary here
+    '''
+    df is a summary of daily data completness (total number of sites, number of complete sites, and %)
+    '''
     
-    # Start message list
     min_date = df[config_dict['timestamp_col']].min().strftime('%Y-%m-%d')
     max_date = df[config_dict['timestamp_col']].max().strftime('%Y-%m-%d')
-    msg_list = [f'Reviewing daily data for network-wide data completeness issues (e.g., variable data completeness) across dataset range ({min_date} - {max_date})...']
-    print(msg_list[0],end='\n\n')
-    
+    print(textwrap.fill(f'Reviewing daily data for data completeness issues across dataset range ({min_date} - {max_date})...', width = 100),end='\n\n')
+
+    msg_list = []
     #-- Issue Check #1 - Check for pollutants with high data completeness variability (CV >= 30%)
     cv = (round(df.groupby(config_dict['pollutant_col'])['Network_Perct'].std()/
                 df.groupby(config_dict['pollutant_col'])['Network_Perct'].mean(),2))
@@ -491,20 +477,18 @@ def _review_daily_comp_for_issues(df,config_dict):
         msg_list += ['Recommend reviewing this data for issues in device powering, data communication, or data processing to determine cause of data completeness variability.']
         msg_list += ['Variability may also be due to natural changes in network size (e.g., adding more sites).']
    
-    #-- Issue Check #2a - Check for days where no sites in the network were complete per pollutant (Network_Perct = 0%)
+    #-- Issue Check #2a - For each pollutant, check for days where no sites in the network were complete  
     zero_check = df[df['Network_Perct']==0]
     # Add pollutants that had network-wide incomplete data and cumulative # of days when this occurred to msg_list with data review guidance
     if not zero_check.empty:
-        msg_list += ['There were network-wide data completeness issues (i.e., all sites at 0% for pollutant) for the following pollutants and cumulative # of days:']
+        msg_list += ['There were network-wide data completeness issues (i.e., all sites incomplete) for the following pollutants:']
         zero_count = zero_check.groupby(config_dict['pollutant_col']).agg(Day_Count = ('Network_Perct','count')).reset_index()
         for __,row in zero_count.iterrows():
             pz = row[config_dict['pollutant_col']]
             n_z_days = row['Day_Count']
             msg_list += [f'- {pz} ({n_z_days} day(s))']
-
-        msg_list += ['Recommend reviewing this data for issues in device powering, data communication, or data processing to determine cause of data completeness variability (e.g., weather impacts).']
     
-        #-- Issue Check #2b - If there are multiple pollutants in dataset, check for any times when all pollutants had network-wide issues
+        #-- Issue Check #2b - If there are multiple pollutants in dataset, check for days when all pollutants and all sites were incomplete
         n_pol = df[config_dict['pollutant_col']].nunique()
         if n_pol > 1:
             
@@ -516,26 +500,25 @@ def _review_daily_comp_for_issues(df,config_dict):
                 msg_list += ['There were also network-wide data completeness issues across all pollutants on the following days:']
                 msg_list += [f"{', '.join(zero_all_count[config_dict['timestamp_col']].dt.strftime('%Y-%m-%d').tolist())}"]
 
+        msg_list += ['Recommend reviewing this data for issues in device powering, data communication, or data processing to determine cause of network-wide data incompleteness.']
+
     # If no issues found in these checks, add this to msg_list
-    if cv_check.empty and zero_check.empty:
-        msg_list += ['No issues found.']
-    
-    
-    return ['\n'.join(msg_list)]
+    if msg_list:
+        msg_list.insert(0, f'Network-wide data completeness issues across dataset range ({min_date} - {max_date}):') 
+    else:
+        msg_list += ['No network-wide data completeness issues found.']
+
+    return ['\n'.join([textwrap.fill(msg, width = 100) for msg in msg_list])]
     
 #-- Combine a list of messages (data use guidance) for output to text file    
-def _output_msg(msg_lists,output): 
+def _output_msg(msg_list,output): 
 
     '''
-    msgs_list should be a list of msg_lists in the order that they should appear in an output txt file
-    (e.g., from _create_data_comp_guidance_msg and _review_daily_comp_for_issues)
+    msgs_list should be a list of messages in the order that they should appear in an output txt file
     
     '''
     
-    combined_msg = []
-    for msg in msg_lists:
-        combined_msg += msg
-    combined_msg = '\n\n'.join(combined_msg)
+    combined_msg = '\n\n'.join(msg_list)
     
     # Save combined output messages to a text file
     summary_text_file = Path(output, 'Data Completeness Evaluation Summary.txt')
