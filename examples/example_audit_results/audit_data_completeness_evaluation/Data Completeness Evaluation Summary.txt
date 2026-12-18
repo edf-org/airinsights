@@ -1,0 +1,43 @@
+IMPORTANT: Before proceeding with analysis, also review data use guidance from the audit_performance_evaluation() tool for bias and precision information.
+
+pm25 analysis guidance per year based on annual data completeness...
+- 01/2024-12/2024: 10 out of 10 site(s) in your network have enough data this year for pm25 seasonal analysis.
+There are also enough complete sites in the network for spatial hotspot analysis (>=5).
+Sites: Dearborn, Detroit-DP4th, Detroit-E7 Mile, Detroit-Military Par, Detroit-NMH48217, Detroit-Southwest, Detroit-Trinity, Eliza Howell - Near, Windsor Downtown 2, Windsor West 2
+
+so2 analysis guidance per year based on annual data completeness...
+- 01/2024-12/2024: 5 out of 7 site(s) in your network have enough data this year for so2 seasonal analysis.
+There are also enough complete sites in the network for spatial hotspot analysis (>=5).
+Sites: Detroit-DP4th, Detroit-Military Par, Detroit-NMH48217, Detroit-Southwest, Detroit-Trinity
+
+o3 analysis guidance per year based on annual data completeness...
+- 01/2024-12/2024: 2 out of 3 site(s) in your network have enough data this year for o3 seasonal analysis.
+Spatial hotspot analysis is not recommended (>=5 complete sites needed).
+Sites: Windsor Downtown 2, Windsor West 2
+
+no2 analysis guidance per year based on annual data completeness...
+- 01/2024-12/2024: 8 out of 8 site(s) in your network have enough data this year for no2 seasonal analysis.
+There are also enough complete sites in the network for spatial hotspot analysis (>=5).
+Sites: Detroit-DP4th, Detroit-E7 Mile, Detroit-Military Par, Detroit-Southwest, Detroit-Trinity, Eliza Howell - Near, Windsor Downtown 2, Windsor West 2
+
+pm10 analysis guidance per year based on annual data completeness...
+- 01/2024-12/2024: 1 out of 1 site(s) in your network have enough data this year for pm10 seasonal analysis.
+Spatial hotspot analysis is not recommended (>=5 complete sites needed).
+Sites: Dearborn
+
+co analysis guidance per year based on annual data completeness...
+- 01/2024-12/2024: 4 out of 4 site(s) in your network have enough data this year for co seasonal analysis.
+Spatial hotspot analysis is not recommended (>=5 complete sites needed).
+Sites: Detroit-DP4th, Detroit-Trinity, Eliza Howell - Near, Windsor Downtown 2
+
+Reviewing daily data for network-wide data completeness issues (e.g., variable data completeness) across dataset range (2024-01-01 - 2024-12-31)...
+There were network-wide data completeness issues (i.e., all sites at 0% for pollutant) for the following pollutants and cumulative # of days:
+- co (2 day(s))
+- no2 (2 day(s))
+- o3 (2 day(s))
+- pm10 (20 day(s))
+- pm25 (2 day(s))
+- so2 (2 day(s))
+Recommend reviewing this data for issues in device powering, data communication, or data processing to determine cause of data completeness variability (e.g., weather impacts).
+There were also network-wide data completeness issues across all pollutants on the following days:
+2024-02-01, 2024-03-20

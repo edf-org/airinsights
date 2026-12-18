@@ -1,0 +1,25 @@
+Sample Data Information
+
+	•AIRNET_MPCA
+	⁃	Description: Air sensor data from AIRNET and regulatory data from Minnesota Pollution Control (MPCA)
+	⁃	Time period: July 1 - September 30, 2026
+	⁃	Pollutants: PM2.5, PM10, NO2 (air sensor), PM2.5 and NO2 (regulatory)
+	⁃	Additional Information: All MPCA regulatory data is preliminary and subject to change.
+	⁃	Source: JustAir (AIRNET), AirNow (MPCA regulatory data)
+	⁃	Acknowledgements: AIRNET is funded by the Minnesota Pollution Control Agency, which selected the Great Plains Institute (GPI), a Minneapolis-based nonprofit, to develop the community-based air quality monitoring project in partnership with TD Enviro and six communities (East Phillips Neighborhood Institute, Greater East Side Community Council, North End Neighborhood Organization, Payne-Phalen Community Council, Union Park District Council, West 7th/Fort Road Federation). For more information: https://airnet.betterenergy.org/ 
+
+	•Detroit_Ref_OpenAQ
+	⁃	Description: Reference data from Detroit, MI
+	⁃	Time period: Jan 1 - Dec 31 2024
+	⁃	Pollutants: PM2.5, PM10, NO2, O3, SO2, CO
+	⁃	Source: OpenAQ, https://explore.openaq.org/#1.2/20/40
+	⁃	Acknowledgements: Detroit, OpenAQ
+
+	•Rio_OpenAQ
+	⁃	Description: Air sensor and reference data from Rio, Brazil
+	⁃	Time period: September 2025 to August 2026
+	⁃	Pollutants: PM2.5, PM10, NO2, O3, SO2
+	⁃	Source: OpenAQ, https://explore.openaq.org/#1.2/20/40
+	⁃	Acknowledgements: SMAC, OpenAQ
+
+	

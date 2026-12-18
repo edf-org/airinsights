@@ -1,0 +1,4 @@
+site_name,pollutant,QC_Flag,Flag_Percent,Flagging_Reasons
+Santa Cruz 2,pm25,S,11.4,ST
+Irajá,pm25,S,2.7,ST
+Caju,pm25,S,2.0,ST

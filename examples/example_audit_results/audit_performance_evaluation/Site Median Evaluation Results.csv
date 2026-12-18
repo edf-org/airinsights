@@ -1,0 +1,64 @@
+Pollutant,Site,Evaluation,Metric,Median Result,Site Pair Count,Comparison Days,Median Comparison Distance (km)
+NO2,Clarity Collocation 1,Precision,COD,0.2,2,176,0.01
+NO2,Clarity Collocation 1,Bias,Intercept,10.63,1,88,0.01
+NO2,Clarity Collocation 1,Bias,R-squared,0.59,1,88,0.01
+NO2,Clarity Collocation 1,Bias,Slope,0.32,1,88,0.01
+NO2,Clarity Collocation 3,Precision,COD,0.24,2,180,0.00
+NO2,Clarity Collocation 3,Bias,Intercept,5.05,1,92,0.00
+NO2,Clarity Collocation 3,Bias,R-squared,0.38,1,92,0.00
+NO2,Clarity Collocation 3,Bias,Slope,0.33,1,92,0.00
+NO2,Clarity Collocation 4,Precision,COD,0.15,2,180,0.00
+NO2,Clarity Collocation 4,Bias,Intercept,7.92,1,92,0.00
+NO2,Clarity Collocation 4,Bias,R-squared,0.54,1,92,0.00
+NO2,Clarity Collocation 4,Bias,Slope,0.36,1,92,0.00
+NO2,GESCC Hoyt,Precision,COD,0.17,2,137,0.89
+NO2,GESCC Larpenteur,Precision,COD,0.12,2,90,1.03
+NO2,GESCC Office,Precision,COD,0.32,1,92,1.22
+NO2,GESCC Orange,Precision,COD,0.2,3,229,1.22
+NO2,UPDC Ashland,Precision,COD,0.12,2,184,1.14
+NO2,UPDC Carroll,Precision,COD,0.08,1,92,0.58
+NO2,UPDC Feronia,Precision,COD,0.12,2,184,1.28
+NO2,UPDC Selby,Precision,COD,0.19,3,276,1.12
+NO2,W7th Arbor,Precision,COD,0.11,1,92,0.33
+NO2,W7th Fire HQ,Precision,COD,0.11,1,92,0.33
+PM10,EPNI 16th Ave,Precision,COD,0.08,1,14,1.08
+PM10,PPCC Cook,Precision,COD,0.04,1,6,0.82
+PM10,PPCC Hyacinth,Precision,COD,0.04,1,6,0.82
+PM10,QuantAQ Collocation,Precision,COD,0.08,1,14,1.08
+PM10,W7th Arbor,Precision,COD,0.12,1,79,0.33
+PM10,W7th Fire HQ,Precision,COD,0.12,1,79,0.33
+PM2.5,Clarity Collocation 1,Precision,COD,0.06,4,278,0.01
+PM2.5,Clarity Collocation 1,Bias,Intercept,0.55,1,88,0.01
+PM2.5,Clarity Collocation 1,Bias,R-squared,0.99,1,88,0.01
+PM2.5,Clarity Collocation 1,Bias,Slope,1.13,1,88,0.01
+PM2.5,Clarity Collocation 3,Precision,COD,0.06,4,286,0.00
+PM2.5,Clarity Collocation 3,Bias,Intercept,-0.12,1,92,0.00
+PM2.5,Clarity Collocation 3,Bias,R-squared,0.99,1,92,0.00
+PM2.5,Clarity Collocation 3,Bias,Slope,1.18,1,92,0.00
+PM2.5,Clarity Collocation 4,Precision,COD,0.06,4,286,0.00
+PM2.5,Clarity Collocation 4,Bias,Intercept,0.09,1,92,0.00
+PM2.5,Clarity Collocation 4,Bias,R-squared,0.99,1,92,0.00
+PM2.5,Clarity Collocation 4,Bias,Slope,1.18,1,92,0.00
+PM2.5,EPNI 16th Ave,Precision,COD,0.16,4,56,1.08
+PM2.5,EPNI 16th Ave,Bias,Intercept,-1.94,1,14,1.08
+PM2.5,EPNI 16th Ave,Bias,R-squared,0.92,1,14,1.08
+PM2.5,EPNI 16th Ave,Bias,Slope,1.42,1,14,1.08
+PM2.5,GESCC Hoyt,Precision,COD,0.12,2,68,0.89
+PM2.5,GESCC Larpenteur,Precision,COD,0.16,2,61,1.03
+PM2.5,GESCC Office,Precision,COD,0.09,2,95,1.21
+PM2.5,GESCC Orange,Precision,COD,0.09,3,185,1.22
+PM2.5,GESCC White Bear,Bias,Intercept,2.53,1,90,0.93
+PM2.5,GESCC White Bear,Bias,R-squared,0.99,1,90,0.93
+PM2.5,GESCC White Bear,Bias,Slope,0.96,1,90,0.93
+PM2.5,PPCC Cook,Precision,COD,0.05,1,7,0.82
+PM2.5,PPCC Hyacinth,Precision,COD,0.07,2,14,1.01
+PM2.5,QuantAQ Collocation,Precision,COD,0.08,4,286,0.00
+PM2.5,QuantAQ Collocation,Bias,Intercept,1.44,1,92,0.00
+PM2.5,QuantAQ Collocation,Bias,R-squared,0.99,1,92,0.00
+PM2.5,QuantAQ Collocation,Bias,Slope,1.14,1,92,0.00
+PM2.5,UPDC Ashland,Precision,COD,0.04,2,184,1.14
+PM2.5,UPDC Carroll,Precision,COD,0.03,1,92,0.58
+PM2.5,UPDC Feronia,Precision,COD,0.04,2,184,1.28
+PM2.5,UPDC Selby,Precision,COD,0.04,3,276,1.12
+PM2.5,W7th Arbor,Precision,COD,0.12,1,92,0.33
+PM2.5,W7th Fire HQ,Precision,COD,0.12,1,92,0.33
