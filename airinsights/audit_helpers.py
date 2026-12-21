@@ -123,7 +123,7 @@ def _unit_conversions(
 
     """
 
-    non_standard_unit = set([unit, convert_unit]) - STANDARD_UNITS
+    non_standard_unit = {unit, convert_unit} - STANDARD_UNITS
     if non_standard_unit:
         raise ValueError(
             f"{', '.join(sorted(map(str, non_standard_unit)))} not in STANDARD_UNITS list. "
@@ -151,7 +151,7 @@ def _unit_conversions(
     }
 
     # -- Perform unit conversions
-    if unit in conversion_dict and convert_unit in conversion_dict[unit].keys():
+    if unit in conversion_dict and convert_unit in conversion_dict[unit]:
         result = x * conversion_dict[unit][convert_unit]
         if pd.isna(result):
             raise ValueError(
@@ -189,7 +189,7 @@ def _convert_thresholds(config_dict):
     # -- Loop through standard pollutants in config and each default threshold dictionary, 
     # building them back up with the conversions
 
-    for sp in config_dict["pollutant_map"].keys():
+    for sp in config_dict["pollutant_map"]:
         if sp in default_range_thresholds:
             # Default and converted min and max values
             rng_min = default_range_thresholds[sp]["min"]
@@ -267,13 +267,9 @@ def _daily_comp(
 
     hr_count_thresh = round((comp_threshold / 100) * 24)
 
-    # Check that input data has hourly resolution before proceeding (validate_hourly will throw error)
-    df = input_data.copy()
-    df = _validate_hourly(df, config_dict)
-
     # Average hourly data by day and count valid # of hours - by site and pollutant
     day_df = (
-        df.set_index(config_dict["timestamp_col"])
+        input_data.set_index(config_dict["timestamp_col"])
         .groupby([config_dict["site_col"], config_dict["pollutant_col"]])
         .resample("D")[config_dict["value_col"]]
         .agg(["mean", "count"])
@@ -284,6 +280,7 @@ def _daily_comp(
     day_df[config_dict["value_col"]] = np.where(
         day_df["count"] < hr_count_thresh, np.nan, day_df[config_dict["value_col"]]
     )
+
     day_df = day_df.drop("count", axis=1).sort_values(
         by=[
             config_dict["site_col"],
@@ -297,7 +294,7 @@ def _daily_comp(
 
 # -- Daily to complete monthly averages
 def _month_comp(
-    input_data: pd.DataFrame, config_dict: dict, comp_threshold: float
+    day_df: pd.DataFrame, config_dict: dict, comp_threshold: float
 ) -> pd.DataFrame:
     """
     Average daily data to complete monthly data.
@@ -306,10 +303,9 @@ def _month_comp(
 
     """
     # Check that input data has daily resolution and throw error otherwise 
-    # (sing median, to not throw error if data contains shift between DST to Standard Time)
-    df = input_data.copy()
+    # (use median, to not throw error if data contains shift between DST to Standard Time)
     freq_check = (
-        df.groupby([config_dict["site_col"], config_dict["pollutant_col"]])[
+        day_df.groupby([config_dict["site_col"], config_dict["pollutant_col"]])[
             config_dict["timestamp_col"]
         ]
         .diff()
@@ -319,25 +315,23 @@ def _month_comp(
     if freq_check != 1:
         raise ValueError("Input data for _month_comp must have daily resolution.")
 
-    # Define the start and end of the complete month range of the dataset to get accurate total expected 
-    # days per month to compare to for completeness (year is important due to leap years)
-    date_min = df[config_dict["timestamp_col"]].min()
-    date_max = df[config_dict["timestamp_col"]].max()
-    # Create date_range with MS frequency
+    # Calculate the total number of days per month for each month in data range
+    # Retain year to consider changes in month length during leap years
+    date_min = day_df[config_dict["timestamp_col"]].min()
+    date_max = day_df[config_dict["timestamp_col"]].max()
+
     months_lst = pd.date_range(
         date_min.replace(day=1), date_max.replace(day=1), freq="MS"
     ).tolist()
-
-    # Convert the list of months into a period index to define total expected days in month
     month_ref = pd.DataFrame(months_lst, columns=[config_dict["timestamp_col"]])
-    month_ref["Days_per_Month"] = month_ref[
+    month_ref["days_per_month"] = month_ref[
         config_dict["timestamp_col"]
     ].dt.days_in_month
 
     # Average daily data by month and count valid # of days - 
     # by site,pollutant,lat,lon and any other extra identifying columns
     month_df = (
-        df.set_index(config_dict["timestamp_col"])
+        day_df.set_index(config_dict["timestamp_col"])
         .groupby([config_dict["site_col"], config_dict["pollutant_col"]])
         .resample("MS")[config_dict["value_col"]]
         .agg(["mean", "count"])
@@ -346,15 +340,16 @@ def _month_comp(
         .merge(month_ref, on=config_dict["timestamp_col"], how="right")
     )  # how=right to ensure that any months missing from the dataset get put back in as nan
 
-    # NaN any monthly averages that do not meet completeness threshold
+    # Assign NaN to any monthly averages that do not meet completeness threshold
     month_df[config_dict["value_col"]] = np.where(
-        month_df["count"] < round((comp_threshold / 100) * month_df["Days_per_Month"]),
+        month_df["count"] < round((comp_threshold / 100) * month_df["days_per_month"]),
         np.nan,
         month_df[config_dict["value_col"]],
     )
+    
     # Remove temporary columns and sort dataframe
     month_df = (
-        month_df.drop(["count", "Days_per_Month"], axis=1)
+        month_df.drop(["count", "days_per_month"], axis=1)
         .sort_values(
             by=[
                 config_dict["site_col"],
@@ -370,7 +365,7 @@ def _month_comp(
 
 # -- Monthly to complete 12-month averages
 def _annual_comp(
-    input_data: pd.DataFrame,
+    month_df: pd.DataFrame,
     config_dict: dict,
     comp_threshold: float,
     gap_test: bool = True,
@@ -386,10 +381,8 @@ def _annual_comp(
     """
 
     # Check that input data has monthly resolution and throw error otherwise
-    df = input_data.copy()
-
     freq_check = (
-        df.groupby([config_dict["site_col"], config_dict["pollutant_col"]])[
+        month_df.groupby([config_dict["site_col"], config_dict["pollutant_col"]])[
             config_dict["timestamp_col"]
         ]
         .diff()
@@ -399,27 +392,21 @@ def _annual_comp(
     if (freq_check < 28) | (freq_check > 31) | (np.isnan(freq_check)):
         raise ValueError("Input data for _annual_comp must have monthly resolution.")
 
+    # Calculate number of months needed in an annual period to meet completeness threshold
     month_count_thresh = round((comp_threshold / 100) * 12)
 
-    # -- Define dataset's monthly range and make adjustments to ensure it is uniform across 
+    # Define dataset's monthly range and make adjustments to ensure it is uniform across 
     # sites,pollutants and contains full 12-month groups
-
-    # Define the dataset's month range based on min, max timestamp. Purpose:
-    # Sets a uniform date range per site with reindex later 
-    # (i.e., doesn't maintain any nuance for sites that were installed/deinstalled on a different timeline than the min/max)
-    # Helps fill in any months missing within the range, ensuring 12-month groups are made of consecutive months
-    # ^This is especially important for rolling gap_test. 
-    # Ex. dataset can come in with 9 months of the year and no blanks for the tail end and the gap test would pass (incorrectly)
     full_month_range = pd.date_range(
-        start=df[config_dict["timestamp_col"]].min(),
-        end=df[config_dict["timestamp_col"]].max(),
-        freq="MS",
+        start=month_df[config_dict["timestamp_col"]].min(),
+        end=month_df[config_dict["timestamp_col"]].max(),
+        freq="MS"
     )
 
     # Check whether df, as is, spans full groups of 12 months (i.e., is divisible by 12 without a remainder)
     grp_check_remainder = len(full_month_range) % 12
-    # Supplement full_month_range with any missing tail months (making it fully divisible by 12 
-    # - i.e., ensures there are full 12-month groups in the range)
+
+    # Supplement full_month_range with any missing tail months
     if grp_check_remainder != 0:
         full_month_range = pd.date_range(
             full_month_range[0],
@@ -427,76 +414,70 @@ def _annual_comp(
             freq="MS",
         )
 
-    # -- Reindex df with the full_month_range to ensure that each site,pollutant has a record per month, 
-    # so that annual completeness checks are accurate
-    # Can't just reindex with full_month_range, and need to create a new full multi-index with site,pollutant pairs
-
-    # Create unique list of site and pollutant values for multi-index
+    # Build an that includes all site and pollutant combinations and months in the full range
     index_cols = [config_dict["site_col"], config_dict["pollutant_col"]]
-    # Define actual site, pollutant pairs to subset by later (not all sites may measure the same pollutants, 
-    # but reindex loses this detail)
-    sp_pairs = df[index_cols].drop_duplicates()
-    # Build a multi-index based on actual sites,pollutant pairs and full_month_range
+    site_pollutant_pairs = month_df[index_cols].drop_duplicates()
     full_index = pd.MultiIndex.from_frame(
-        sp_pairs.merge(
+        site_pollutant_pairs.merge(
             pd.DataFrame({config_dict["timestamp_col"]: full_month_range}), how="cross"
         )
     )
-    # Reindex df with new multi-index (fills in any missing months per site,pollutant with nan value)
-    df = (
-        df.set_index(index_cols + [config_dict["timestamp_col"]])[
+    
+    # Reindex month_df to ensure that each site,pollutant has a record for each month in the full range
+    month_df_reindexed = (
+        month_df.set_index(index_cols + [config_dict["timestamp_col"]])[
             config_dict["value_col"]
         ]
         .reindex(full_index)
         .reset_index()
     )
 
-    # -- Set up completeness related columns
+    # Add integer/boolean column indicating whether month is incomplete (i.e., incomplete == 1)
+    month_df_reindexed["incomplete"] = month_df_reindexed[config_dict["value_col"]].isna().astype(int)
 
-    # Incomp = integer column (1,0) in month_df where 1 = True, incomplete month
-    df["Incomp"] = df[config_dict["value_col"]].isna().astype(int)
-    # Roll_3 = Rolling sum of Incomp column on a 3-month basis 
-    # (completenss rule means no rolling sums of 3 or more incomplete months are allowed per group of 12 months)
-    df["Roll_3"] = (
-        df.groupby(index_cols)
-        .rolling(window=3, min_periods=3)["Incomp"]
+    # Add integer column with 3-month rolling sum of incomplete months
+    month_df_reindexed["incomplete_3mo_rolling_sum"] = (
+        month_df_reindexed.groupby(index_cols)
+        .rolling(window=3, min_periods=3)["incomplete"]
         .sum()
         .reset_index(drop=True)
     )
-    # Season_Check = Seasonal check to flag any 3-month rolling sums of completeness that are 3 or greater
-    df["Season_Check"] = df["Roll_3"] >= 3
 
-    # -- Compute annual (12-month) completeness
+    # Add boolean column indicating whether 3 or more consecutive months are incomplete
+    month_df_reindexed["three_months_incomplete"] = month_df_reindexed["incomplete_3mo_rolling_sum"] >= 3
 
-    # Average monthly data to 12-month groups, count # of valid months per group 
-    # and # of True seasonal checks - by site,pollutant
+    # For each site and pollutant, average monthly data to 12-month groups, 
+    # count number of valid months per group, and count number of consecutive 3-month gaps per group
     annual_df = (
-        df.set_index(config_dict["timestamp_col"])
+        month_df_reindexed.set_index(config_dict["timestamp_col"])
         .groupby([config_dict["site_col"], config_dict["pollutant_col"]])
         .resample("12MS")
         .agg(
             mean=(config_dict["value_col"], "mean"),
-            count=(config_dict["value_col"], "count"),
-            Season_Check=("Season_Check", "sum"),
+            month_count=(config_dict["value_col"], "count"),
+            gap_count=("three_months_incomplete", "sum"),
         )
         .rename(columns={"mean": config_dict["value_col"]})
         .reset_index()
     )
-    # Define completeness check as years that have less than the month count threshold
-    annual_comp_cond = annual_df["count"] >= month_count_thresh
-    # If gap_test is True, add condition that no more than 2 months in a row can be incomplete to the completeness check
+    
+    # Identify site, pollutant, year combinations that meet the completeness threshold
+    annual_comp_cond = annual_df["month_count"] >= month_count_thresh
+
+    # If testing for gaps, identify records without gaps that are 3+ months long
     if gap_test:
         annual_comp_cond = (
-            annual_comp_cond & (annual_df["Season_Check"] == 0)
-        )  # if Season_Check>1, then at least one instance of a consecutive 3-month or greater gap
+            annual_comp_cond & (annual_df["gap_count"] == 0)
+        )  
 
     # NaN any annual averages that are incomplete
     annual_df[config_dict["value_col"]] = np.where(
         annual_comp_cond, annual_df[config_dict["value_col"]], np.nan
     )
+
     # Remove temporary completeness-related columns
     annual_df = (
-        annual_df.drop(["count", "Season_Check"], axis=1)
+        annual_df.drop(["month_count", "gap_count"], axis=1)
         .sort_values(
             by=[
                 config_dict["site_col"],
