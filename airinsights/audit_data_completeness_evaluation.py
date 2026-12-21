@@ -30,11 +30,12 @@ from airinsights.audit_helpers import _annual_comp, _daily_comp, _month_comp
 from airinsights.helpers import _validate_hourly
 
 
-def audit_data_completeness_evaluation(
+def audit_completeness(
     input_data: pd.DataFrame,
     config_dict: dict,
     comp_threshold: float = 75,
     month_gap_test: bool = True,
+    output_file_path: str | None = None,
 ):
     """Performs comprehensive data completeness evaluation per pollutant on a monthly and annual basis.
 
@@ -119,6 +120,15 @@ def audit_data_completeness_evaluation(
             "Complete_Annual_Average",
         ]
     ]
+
+    summarize_completeness(
+        day_df,
+        month_df,
+        annual_df,
+        config_dict,
+        comp_threshold,
+        output_file_path,
+    )
 
     # Add site lat,lon information back in
     day_df = day_df.merge(coords, on=config_dict["site_col"], how="left")
