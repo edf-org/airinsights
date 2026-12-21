@@ -66,9 +66,6 @@ def audit_completeness(
 
     Returns
     -------
-    hr_df: pd.DataFrame
-        Input data with non-hourly data removed, if present
-
     day_df: pd.DataFrame
         DataFrame containing input site, pollutant, lat, and lon columns, and daily mean
         pollutant levels where data met the completness threshold. For incomplete 
@@ -155,7 +152,7 @@ def audit_completeness(
     month_df = month_df.merge(coords, on=config_dict["site_col"], how="left")
     annual_df = annual_df.merge(coords, on=config_dict["site_col"], how="left")
 
-    return hr_df, day_df, month_df, annual_df
+    return day_df, month_df, annual_df
 
 
 def plot_completeness(
