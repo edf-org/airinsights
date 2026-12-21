@@ -37,7 +37,7 @@ def audit_completeness(
     month_gap_test: bool = True,
     output_file_path: str | None = None,
 ):
-    """Performs comprehensive data completeness evaluation per pollutant on a monthly and annual basis.
+    """Evaluates data completeness on daily, monthly, and annual bases
 
 
     Parameters
@@ -60,16 +60,36 @@ def audit_completeness(
          can be missing per year (as a proxy for seasonal completeness).
          If False, does not include this condition.
 
+    output_file_path : str, optional
+        The file path where the completeness summary text file should be saved.
+        If None (default), no text file will not be written.
+
     Returns
     -------
+    hr_df: pd.DataFrame
+        Input data with non-hourly data removed, if present
+
+    day_df: pd.DataFrame
+        DataFrame containing input site, pollutant, lat, and lon columns, and daily mean
+        pollutant levels where data met the completness threshold. For incomplete 
+        site/pollutant/day combinations, the value column is set to nan.
+    
+    month_df: pd.DataFrame
+        DataFrame containing input site, pollutant, lat, and lon columns, and monthly mean
+        pollutant levels where data met the completness threshold. For incomplete 
+        site/pollutant/day combinations, the value column is set to nan.
+
     annual_df: pd.DataFrame
-        A pandas DataFrame of complete annual data per site,pollutant.
-        DataFrame has input site, pollutant, lat, and lon columns, and the following annual
-        completeness-related columns:
-
-            **Annual_Period**: 12-month period (format: start_month_year - end_month_year)
-
-            **Complete_Annual_Average**: average value for annual period (nan if incomplete)
+        DataFrame containing input site, pollutant, lat, and lon columns, and annual mean
+        pollutant levels where data met the completness threshold. For incomplete 
+        site/pollutant/day combinations, the value column is set to nan. Completeness is 
+        evaluated for 12-month periods beginning with the earliest month in the dataset
+        rather than being evaluated by calendar year.
+    
+    Data Completness Summary: 
+        Summary of network data completeness by pollutant and year, in addition to
+        notes about any completeness issues. Summary is printed to console. 
+        If output_file_path is provided, the summary is also saved as a text file.
 
     """
 
@@ -143,21 +163,28 @@ def plot_completeness(
     month_df: pd.DataFrame,
     annual_df: pd.DataFrame,
     config_dict: dict,
-    comp_threshold,
+    comp_threshold: float = 75,
     output_file_path: str | None = None,
 ):
     """
     Parameters
     ----------
     day_df: pd.DataFrame
+        DataFrame with complete daily means returned from audit_completeness
 
     month_df: pd.DataFrame
+        DataFrame with complete monthly means returned from audit_completeness
 
     annual_df:pd.DataFrame
+        DataFrame with complete annual means returned from audit_completeness
 
     config_dict : dict
         A dictionary containing input_data parameters that was read using one of the
         helpers.read_aqdata_[x] routines.
+
+    comp_threshold : int, optional
+        Data completeness threshold (%) passed to audit_completeness.
+        Default is 75%, comp_threshold = 75.
 
     output_file_path : str, optional
         The file path where output figures should be saved.
@@ -165,19 +192,21 @@ def plot_completeness(
 
     Returns
     -------
-    Site-specific monthly and annual data completeness heatmap for each pollutant
-        Heatmap visualizes site data completeness where rows represent sites and
-        columns represent time periods (months, years).
-        Heatmaps are output in groups of 12 (months or years) to help with readability.
+    A dictionary of plots including: 
 
-    Network-wide data completeness heatmap per pollutant - ONLY if more than one site in DataFrame
-        Heatmap visualizes network-wide data completeness where rows represent pollutants,
-        columns represent time periods (months, years), and cells contain % of network with complete data
-        Heatmaps are output in groups of 12 (months or years) to help with readability.
+        Site-specific monthly and annual data completeness heatmap for each pollutant
+            Heatmap visualizes site data completeness where rows represent sites and
+            columns represent time periods (months, years).
+            Heatmaps are output in groups of 12 (months or years) to help with readability.
 
-    Daily Network Completeness Time Series
-        Time series of network-wide daily completeness per pollutant to review finer scale
-        changes over time.
+        Network-wide data completeness heatmap per pollutant (if more than one site in input data)
+            Heatmap visualizes network-wide data completeness where rows represent pollutants,
+            columns represent time periods (months, years), and cells contain % of network with complete data
+            Heatmaps are output in groups of 12 (months or years) to help with readability.
+
+        Daily Network Completeness Time Series
+            Time series of network-wide daily completeness per pollutant to review finer scale
+            changes over time.
     """
     # Create site-specific data completeness heatmaps
 
@@ -284,13 +313,36 @@ def summarize_completeness(
     output_file_path: str | None = None,
 ):
     """
+    Parameters
+    ----------
+    day_df: pd.DataFrame
+        DataFrame with complete daily means returned from audit_completeness
+    
+    month_df: pd.DataFrame
+        DataFrame with complete monthly means returned from audit_completeness
 
+    annual_df:pd.DataFrame
+        DataFrame with complete annual means returned from audit_completeness
+
+    config_dict : dict
+        A dictionary containing input_data parameters that was read using one of the
+        helpers.read_aqdata_[x] routines.
+
+    comp_threshold : int, optional
+        Data completeness threshold (%) passed to audit_completeness.
+        Default is 75%, comp_threshold = 75.
+
+    output_file_path : str, optional
+        The file path where the completeness summary should be saved.
+        If None (default), no completeness summary text file will be written.
 
     Returns
     -------
-    Data Completness Evaluation Summary (.txt file saved to output_file_path)
-        Text file containing data use guidance based on annual network completeness and
-        summary of any daily network-wide completeness issues found.
+    Data Completness Summary: str
+        Summary of network data completeness by pollutant and year. Also includes
+        notes about any completeness issues. Function returns the string and prints
+        summary to console. If output_file_path is provided, the summary is also 
+        saved as a text file.
     """
     # Create site-specific data completeness heatmaps and get data use guidance messaging per pollutant
     network_size = (
@@ -355,7 +407,7 @@ def summarize_completeness(
             f'"data_completeness_evaluation_summary.txt" has been saved to {output_file_path}.',
             end="\n\n",
         )
-
+    print(combined_msg)
     return(combined_msg)
 
 # --Internal functions used by audit_data_completeness_evaluation
