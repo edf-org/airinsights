@@ -69,41 +69,41 @@ def audit_flagging(input_data : pd.DataFrame,
     flagged_df : pd.DataFrame
         A pandas DataFrame containing quality-controlled data with timestamp_col, site_col, lat_col, lon_col, pollutant_col, value_col, and the following appended columns:
                 
-            **QC_Flag**: quality control flags - Invalid(I) and Suspect(S) 
+            **qc_flag**: quality control flags - Invalid(I) and Suspect(S) 
             
-            **Flagging_Reason**: the check(s) or reason(s) that resulted in a QC_Flag
+            **flagging_reason**: the check(s) or reason(s) that resulted in a qc_flag
 
-            **Raw_Value**: value_col before any invalid or suspect data was removed
+            **raw_value**: value_col before any invalid or suspect data was removed
             
             Note: other non-config columns in the input_data will not be present in this output dataframe.
 
     flagging_highlights : pd.DataFrame
         A pandas DataFrame highlighting site,pollutant pairs with 1% or more of their data flagged (empty if none). 
-        Also saves as Data Flagging Highlights.csv to output_file_path if specified. Contains the following columns:
+        Also saves as data_flagging_highlights.csv to output_file_path if specified. Contains the following columns:
                 
             **site_col**: site of site,pollutant pair that was flagged (column name provided by user in config)
             
             **pollutant_col**: pollutant of site,pollutant pair that was flagged (column name provided by user in config)
             
-            **QC_Flag**: quality control flag that makes up 1% or more of data  - Invalid(I) and Suspect(S) 
+            **qc_flag**: quality control flag that makes up 1% or more of data  - Invalid(I) and Suspect(S) 
             
-            **Flag_Percent**: percentage of all input data that was flagged with this QC_Flag
+            **flag_percent**: percentage of all input data that was flagged with this qc_flag
             
-            **Flagging_Reasons**: list of unique Flagging Reasons that resulted in the associated QC_Flag
+            **flagging_reasons**: list of unique flagging_reasons that resulted in the associated qc_flag
             
     flagging_thresholds : pd.DataFrame
-        A pandas DataFrame describing the flagging checks performed per pollutant and their respective thresholds and associated QC_Flag. 
-        Also saves as Data Flagging Thresholds.csv to output_file_path if specified. Contains the following columns:
+        A pandas DataFrame describing the flagging checks performed per pollutant and their respective thresholds and associated qc_flag. 
+        Also saves as data_flagging_thresholds.csv to output_file_path if specified. Contains the following columns:
             
             **pollutant_col**: pollutant in input_data (column name provided by user in config)
            
-            **Flagging_Check**: name of flagging check (e.g., range)
+            **flagging_check**: name of flagging check (e.g., range)
             
-            **QC_Flag**: data action associated from flagging check (I or S)
+            **qc_flag**: data action associated from flagging check (I or S)
             
-            **Threshold(s)**: thresholds used for specific flagging_check for associated pollutant 
+            **thresholds**: thresholds used for specific flagging_check for associated pollutant 
             
-            **Unit**: unit associated with threshold data values
+            **unit**: unit associated with threshold data values
             
     Notes
     -----
@@ -132,30 +132,30 @@ def audit_flagging(input_data : pd.DataFrame,
             .groupby([config_dict['site_col'],config_dict['pollutant_col'],config_dict['lat_col'],config_dict['lon_col']])
             .resample('h')[config_dict['value_col']].mean().reset_index())
     # Add empty flagging-related columns - these will be added to over the course of data flagging
-    df['QC_Flag'] = '' 
-    df['Flagging_Reason'] = ''
+    df['qc_flag'] = '' 
+    df['flagging_reason'] = ''
     # Count number of non-NaN entries per site,pollutant pair before any QC (used later on to calculate % of flagged data) 
     full_count = (df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['value_col']]
-                  .count().reset_index().rename(columns = {config_dict['value_col'] :'Full_Count'}))
+                  .count().reset_index().rename(columns = {config_dict['value_col'] :'full_count'}))
     # Inverse pollutant map (just names, to use for easier data mapping later in code)
     inverse_pollutant_map = {config_dict['pollutant_map'][k]['name']: k for k in config_dict['pollutant_map'].keys()}
-    # Add Standard Pollutant column to dataframe
-    df['Standard_Pollutant'] = df[config_dict['pollutant_col']].map(inverse_pollutant_map)
+    # Add standard_pollutant column to dataframe
+    df['standard_pollutant'] = df[config_dict['pollutant_col']].map(inverse_pollutant_map)
     # Define list of standard pollutants that are actually in input data
-    p_in_df = df['Standard_Pollutant'].unique()
+    p_in_df = df['standard_pollutant'].unique()
     
     #-- Validate and prepare thresholds
     
     # Convert default thresholds to units provided in config_dict pollutant_map
     cnv_default_range_thresholds, cnv_default_roc_thresholds, cnv_default_sticking_hrs_thresholds = _convert_thresholds(config_dict)
     # Define generic thresholds for ROC and sticking to reference in dictionary merges below (Note: this generic roc threshold is based on unQCed data)
-    generic_roc = abs(round((df.groupby('Standard_Pollutant')[config_dict['value_col']].mean() * 10),3)).to_dict()
+    generic_roc = abs(round((df.groupby('standard_pollutant')[config_dict['value_col']].mean() * 10),3)).to_dict()
     generic_sticking = {p : cnv_default_sticking_hrs_thresholds.get('Generic') for p in p_in_df}
     
     # Map threshold variable names to default and input variables
-    thresholds_default_map = {'range_thresholds':{'Default':cnv_default_range_thresholds,'Input':range_thresholds},
-                       'roc_thresholds':{'Default':cnv_default_roc_thresholds,'Input':roc_thresholds},
-                       'sticking_hrs_thresholds':{'Default':cnv_default_sticking_hrs_thresholds,'Input':sticking_hrs_thresholds}}  
+    thresholds_default_map = {'range_thresholds':{'default':cnv_default_range_thresholds,'input':range_thresholds},
+                       'roc_thresholds':{'default':cnv_default_roc_thresholds,'input':roc_thresholds},
+                       'sticking_hrs_thresholds':{'default':cnv_default_sticking_hrs_thresholds,'input':sticking_hrs_thresholds}}  
     # Check that input thresholds are correct type and aren't missing any required values or nested keys
     _validate_thresholds(thresholds_default_map,config_dict)
     # Set default or generic thresholds where not defined (for duplicate keys, righthand dict values trump lefthand side in each union pair)
@@ -170,16 +170,16 @@ def audit_flagging(input_data : pd.DataFrame,
     #-- Perform all INVALID data checks
     
     # Perform Range Check
-    df[['Range_Min','Range_Max']] = pd.json_normalize(df['Standard_Pollutant'].map(range_thresholds))
+    df[['range_min','range_max']] = pd.json_normalize(df['standard_pollutant'].map(range_thresholds))
     df.loc[
-        ((df[config_dict['value_col']]<df['Range_Min']) | (df[config_dict['value_col']]>df['Range_Max'])),
-        ['QC_Flag', 'Flagging_Reason']] = ['I','RG']
+        ((df[config_dict['value_col']]<df['range_min']) | (df[config_dict['value_col']]>df['range_max'])),
+        ['qc_flag', 'flagging_reason']] = ['I','RG']
     # Keep dataframe with all data (for plotting later)
-    df['Raw'] = df[config_dict['value_col']]
+    df['raw'] = df[config_dict['value_col']]
     # By default, remove (nan) invalid data. If False, keep.
     if remove_invalid:
         print('Any invalid data removed based on user input.',end='\n\n')
-        df.loc[df['QC_Flag']=='I',config_dict['value_col']] = np.nan
+        df.loc[df['qc_flag']=='I',config_dict['value_col']] = np.nan
     else:
         print('Any invalid data flagged but kept as is in dataset based on user input.',end='\n\n')
     
@@ -188,32 +188,32 @@ def audit_flagging(input_data : pd.DataFrame,
     print('Data are undergoing suspect flagging review...',end='\n\n')
     
     # Perform common error code checks on all data (regardless of pollutant) 
-    common_error_code_check = df[config_dict['value_col']].isin(common_error_codes) & (df['QC_Flag'] != 'I')
-    df.loc[common_error_code_check,['QC_Flag', 'Flagging_Reason']] = ['S','CE'] #Ok to use .loc here, since first time adding suspect flagging reason
+    common_error_code_check = df[config_dict['value_col']].isin(common_error_codes) & (df['qc_flag'] != 'I')
+    df.loc[common_error_code_check,['qc_flag', 'flagging_reason']] = ['S','CE'] #Ok to use .loc here, since first time adding suspect flagging reason
 
     # Perform Rate of Change check
     
     # Calculate rate of change (ROC) and rolling ROC (after invalid data checks) to use across suspect checks
-    df['ROC'] = abs(df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['value_col']].diff().reset_index(drop=True))    
-    df['ROC_roll'] = df.groupby([config_dict['site_col'],config_dict['pollutant_col']])['ROC'].transform(lambda r: r.rolling(window=2, min_periods=1).mean().shift(-1))
+    df['roc'] = abs(df.groupby([config_dict['site_col'],config_dict['pollutant_col']])[config_dict['value_col']].diff().reset_index(drop=True))    
+    df['roc_roll'] = df.groupby([config_dict['site_col'],config_dict['pollutant_col']])['roc'].transform(lambda r: r.rolling(window=2, min_periods=1).mean().shift(-1))
     
     # Apply roc_thresholds to data
-    df['ROC_Check'] = df['Standard_Pollutant'].map(roc_thresholds)
+    df['roc_check'] = df['standard_pollutant'].map(roc_thresholds)
     # Review data and add qc flag and flagging reason
-    roc_check = ((df['ROC_roll']>df['ROC_Check']) & (df['QC_Flag'] != 'I'))
-    df.loc[roc_check, ['QC_Flag']] = 'S'
-    df['Flagging_Reason'] = np.where(roc_check, df['Flagging_Reason'] + 'RC', df['Flagging_Reason'])
+    roc_check = ((df['roc_roll']>df['roc_check']) & (df['qc_flag'] != 'I'))
+    df.loc[roc_check, ['qc_flag']] = 'S'
+    df['flagging_reason'] = np.where(roc_check, df['flagging_reason'] + 'RC', df['flagging_reason'])
     
     #-- Perform Sticking check
 
     # Note: don't need to group by site,pollutant again, since ROC is calculated based on that earlier
-    df['Sticking_Count'] = df.groupby((df['ROC']!=0).cumsum()).transform('size')
+    df['sticking_count'] = df.groupby((df['roc']!=0).cumsum()).transform('size')
     # Apply sticking_hrs_thresholds to data
-    df[['Sticking_Count_Min','Sticking_Val_Min']] = pd.json_normalize(df['Standard_Pollutant'].map(sticking_hrs_thresholds))
+    df[['sticking_count_min','sticking_val_min']] = pd.json_normalize(df['standard_pollutant'].map(sticking_hrs_thresholds))
     # Review data and add qc flag and flagging reason
-    sticking_check =  (df['Sticking_Count']>=df['Sticking_Count_Min']) & (df[config_dict['value_col']]>=df['Sticking_Val_Min']) & (df['QC_Flag'] != 'I')
-    df.loc[sticking_check,'QC_Flag'] = 'S'
-    df['Flagging_Reason'] = np.where(sticking_check, df['Flagging_Reason'] + 'ST', df['Flagging_Reason'])
+    sticking_check =  (df['sticking_count']>=df['sticking_count_min']) & (df[config_dict['value_col']]>=df['sticking_val_min']) & (df['qc_flag'] != 'I')
+    df.loc[sticking_check,'qc_flag'] = 'S'
+    df['flagging_reason'] = np.where(sticking_check, df['flagging_reason'] + 'ST', df['flagging_reason'])
     
     #-- Perform "Unrealistic Pollutant Behavior" checks for relevant pollutants
     
@@ -221,29 +221,29 @@ def audit_flagging(input_data : pd.DataFrame,
     if 'O3' in p_in_df:
         df = _flag_ozone_behavior(df,config_dict)
         # Add this threshold check to the threshold tbl
-        threshold_tbl.append({'Standard_Pollutant':'O3','Flagging_Check':'Unrealistic Pollutant Behavior','QC_Flag':'S','Threshold(s)':'See Documentation...'})
+        threshold_tbl.append({'standard_pollutant':'O3','flagging_check':'Unrealistic Pollutant Behavior','qc_flag':'S','thresholds':'See Documentation...'})
         
-    # Perform remaining "Unrealistic Pollutant Behavior" checks - defined in unr_pollutant_comparisons
+    # Perform remaining "Unrealistic Pollutant Behavior" checks - defined in unrealistic_pollutant_comparisons
     for (p1, p2), unr_flagging_reason in zip(unrealistic_pollutant_comparisons['unr_ps'],unrealistic_pollutant_comparisons['flagging_reason']):
         # Review data for unr checks if all pollutants per comparison pair are present
         if set([p1,p2]).issubset(set(p_in_df)):
             df = _flag_unrealistic_pollutant_behavior(df,p1,p2,unr_flagging_reason,config_dict)
             # Add these unrealistic pollutant checks to the threshold tbl
-            threshold_tbl.append({'Standard_Pollutant':p1,'Flagging_Check':'Unrealistic Pollutant Behavior','QC_Flag':'S','Threshold(s)':f"{p1}>{p2}"})
-            threshold_tbl.append({'Standard_Pollutant':p2,'Flagging_Check':'Unrealistic Pollutant Behavior','QC_Flag':'S','Threshold(s)':f"{p1}>{p2}"})
+            threshold_tbl.append({'standard_pollutant':p1,'flagging_check':'Unrealistic Pollutant Behavior','qc_flag':'S','thresholds':f"{p1}>{p2}"})
+            threshold_tbl.append({'standard_pollutant':p2,'flagging_check':'Unrealistic Pollutant Behavior','qc_flag':'S','thresholds':f"{p1}>{p2}"})
     
     #-- Process Suspect Data
     
-    # Separate Flagging Reason by space (all flagging codes are two letters long)
-    df['Flagging_Reason'] = df['Flagging_Reason'].apply(lambda x: ' '.join(re.findall('..',x)))
+    # Separate flagging_reason by space (all flagging codes are two letters long)
+    df['flagging_reason'] = df['flagging_reason'].apply(lambda x: ' '.join(re.findall('..',x)))
     
     # Remove (nan) suspect data if remove_suspect = True.
     if remove_suspect:
         print('Suspect data removed based on user input. Review it with plot_flagged().',end='\n\n')
-        df.loc[df['QC_Flag']=='S',config_dict['value_col']] = np.nan
+        df.loc[df['qc_flag']=='S',config_dict['value_col']] = np.nan
     
     # Otherwise, if any Suspect data in dataframes and remove_suspect=False, let user know it was kept for review
-    elif 'S' in df['QC_Flag'].unique():
+    elif 'S' in df['qc_flag'].unique():
         print('Suspect data kept as is in dataset. Review it with plot_flagged() and re-run with remove_suspect=True to remove it. Reminder: You can set your own thresholds for data flagging checks if default settings are unideal.',end='\n\n')
        
     print('Data have undergone data flagging review.',end='\n\n')
@@ -254,27 +254,27 @@ def audit_flagging(input_data : pd.DataFrame,
     # Save out qc_tbl if not empty and output_file_path is specified
     if not qc_tbl.empty:
         if output_file_path is not None:
-            qc_tbl.to_csv(Path(output_file_path,'Data Flagging Highlights.csv'),index=False)
-            print(f'Data Flagging Highlights.csv saved to {output_file_path}.')
+            qc_tbl.to_csv(Path(output_file_path,'data_flagging_highlights.csv'),index=False)
+            print(f'data_flagging_highlights.csv saved to {output_file_path}.')
         print('Major data flagging issues (flags >= 1%) have been highlighted in Data Flagging Highlights table. '
               'Recommend reviewing these site(s), pollutant(s) to diagnose cause of recurring data flags.',end='\n\n')
 
     #-- Prepare output
         
-    # Organize and save out threshold table (convert Standard Pollutant column to config pollutant_col and add unit info)
-    threshold_tbl = pd.DataFrame(threshold_tbl).loc[lambda x: x['Standard_Pollutant'].isin(p_in_df)]
-    threshold_tbl['Unit'] = threshold_tbl['Standard_Pollutant'].map(lambda pn: config_dict['pollutant_map'][pn]['unit'])
-    threshold_tbl.insert(0,config_dict['pollutant_col'],threshold_tbl['Standard_Pollutant']
+    # Organize and save out threshold table (convert standard_pollutant column to config pollutant_col and add unit info)
+    threshold_tbl = pd.DataFrame(threshold_tbl).loc[lambda x: x['standard_pollutant'].isin(p_in_df)]
+    threshold_tbl['unit'] = threshold_tbl['standard_pollutant'].map(lambda pn: config_dict['pollutant_map'][pn]['unit'])
+    threshold_tbl.insert(0,config_dict['pollutant_col'],threshold_tbl['standard_pollutant']
             .map(lambda pn: config_dict['pollutant_map'][pn]['name']))
-    threshold_tbl = threshold_tbl.sort_values(by=config_dict['pollutant_col']).drop('Standard_Pollutant',axis=1)
+    threshold_tbl = threshold_tbl.sort_values(by=config_dict['pollutant_col']).drop('standard_pollutant',axis=1)
     if output_file_path is not None:
-        threshold_tbl.to_csv(Path(output_file_path,'Data Flagging Thresholds.csv'),index=False)
+        threshold_tbl.to_csv(Path(output_file_path,'data_flagging_thresholds.csv'),index=False)
         print(f"Thresholds for data flagging have been saved to {output_file_path}.")
     
     # Drop temporary columns from df
-    df = df.drop(['Range_Min','Range_Max','ROC','ROC_Check','ROC_roll','Sticking_Count',
-                  'Sticking_Count_Min','Sticking_Val_Min','Standard_Pollutant'],axis=1)
-    df = df.rename(columns = {'Raw':'Raw_Value'})
+    df = df.drop(['range_min','range_max','roc','roc_check','roc_roll','sticking_count',
+                  'sticking_count_min','sticking_val_min','standard_pollutant'],axis=1)
+    df = df.rename(columns = {'raw':'raw_value'})
 
     return df, qc_tbl, threshold_tbl
 
@@ -287,13 +287,13 @@ def plot_flagged(flagged_df : pd.DataFrame,
     Parameters
     ----------
     flagged_df : pd.DataFrame
-        The flagged_df returned by audit_flagging() (needs QC_Flag, Flagging_Reason, and Raw_Value columns).
+        The flagged_df returned by audit_flagging() (needs qc_flag, flagging_reason, and raw_value columns).
     
     config_dict : dict
         A dictionary containing input_data parameters that was read using one of the helpers.read_aqdata_[x] routines.
     
     output_file_path : str, optional
-        Folder where .html plots should be saved, in a new "Flagged Data for Review" subfolder. If None (default), plots are not saved.
+        Folder where .html plots should be saved, in a new "flagged_data_for_review" subfolder. If None (default), plots are not saved.
     
     Returns
     -------
@@ -313,28 +313,28 @@ def plot_flagged(flagged_df : pd.DataFrame,
     for (site, pol), data in flagged_df.groupby([config_dict['site_col'], config_dict['pollutant_col']]):
         
         # Skip site,pollutant pairs with no flagged (Suspect or Invalid) data
-        if not data['QC_Flag'].isin(['S','I']).any():
+        if not data['qc_flag'].isin(['S','I']).any():
             continue
         
         # Define unit of pollutant to add to plot labels
         unit = unit_map[pol]
 
         # Subset suspect and invalid data for plotting
-        suspect = data[data['QC_Flag']=='S']
-        invalid = data[data['QC_Flag']=='I']
+        suspect = data[data['qc_flag']=='S']
+        invalid = data[data['qc_flag']=='I']
         
         fig = go.Figure()
         # All data (shown as Valid)
-        fig.add_trace(go.Scatter(x=list(data[ts]), y=list(data['Raw_Value']), 
+        fig.add_trace(go.Scatter(x=list(data[ts]), y=list(data['raw_value']), 
                                  name='Valid',mode='lines+markers',marker_color='dimgrey',
                                  hovertemplate=("%{x}<br>" f"{pol}: " + "%{y}<extra></extra>"))) # <extra></extra> in hovertext removes the extra default text
         # Overlay Suspect data
-        fig.add_trace(go.Scatter(x=list(suspect[ts]), y=list(suspect['Raw_Value']), 
-                                 name='Suspect',mode='markers',marker_color='orange',customdata=suspect['Flagging_Reason'],# Need to specify customdata here to use Flagging Reason in hover text
+        fig.add_trace(go.Scatter(x=list(suspect[ts]), y=list(suspect['raw_value']), 
+                                 name='Suspect',mode='markers',marker_color='orange',customdata=suspect['flagging_reason'],# Need to specify customdata here to use flagging_reason in hover text
                                  hovertemplate=("%{x}<br>" f"{pol}: " + "%{y}<br>" "Flagging Reason Code: %{customdata}<extra></extra>")))
         # Overlay Invalid data
-        fig.add_trace(go.Scatter(x=list(invalid[ts]), y=list(invalid['Raw_Value']), 
-                                 name='Invalid',mode='markers',marker_color='red',customdata=invalid['Flagging_Reason'],
+        fig.add_trace(go.Scatter(x=list(invalid[ts]), y=list(invalid['raw_value']), 
+                                 name='Invalid',mode='markers',marker_color='red',customdata=invalid['flagging_reason'],
                                  hovertemplate=("%{x}<br>" f"{pol}: " + "%{y}<br>" "Flagging Reason Code: %{customdata}<extra></extra>")))
         # Add title and axes labels
         title = f'Flagged {pol} at {site}'
@@ -351,16 +351,16 @@ def plot_flagged(flagged_df : pd.DataFrame,
 
         # Save out plots if output_file_path is specified
         if output_file_path is not None:
-            suspect_folder = Path(output_file_path,'Flagged Data for Review/') 
+            suspect_folder = Path(output_file_path,'flagged_data_for_review/') 
             os.makedirs(suspect_folder,exist_ok=True) 
-            filename= title + '.html'
+            filename= title.lower().replace(' ','_') + '.html'
             fig.write_html(suspect_folder / filename)
 
         # Compile figs dictionary to return
         figs[(site, pol)] = fig
 
     if output_file_path is not None:
-        print(f'{len(figs)} plots of flagged data have been saved to subfolder Flagged Data for Review in {output_file_path}.')
+        print(f'{len(figs)} plots of flagged data have been saved to subfolder flagged_data_for_review in {output_file_path}.')
     
     return figs
 
@@ -370,14 +370,14 @@ def _validate_thresholds(thresholds_default_map,config_dict):
     
     for threshold in thresholds_default_map.keys():
         threshold_map = thresholds_default_map[threshold]
-        input_threshold = threshold_map['Input']
+        input_threshold = threshold_map['input']
         #1 - Check that input_threshold is actually a dictionary
         if not isinstance(input_threshold, dict): 
             raise TypeError(f"Thresholds should be structured as dictionaries, got {type(input_threshold).__name__} for {threshold}.")
         # If there are thresholds provided
         if input_threshold:
             #2 - Check threshold contents against default structure per key
-            default_threshold = threshold_map['Default']
+            default_threshold = threshold_map['default']
             default_value_example = list(default_threshold.values())[0]
             datatype = type(default_value_example) # get datatype from first value in default_threshold (same across)
             #2a - Check structure of main dict values
@@ -405,20 +405,20 @@ def _validate_thresholds(thresholds_default_map,config_dict):
 
 def _build_threshold_tbl(p_in_df,range_thresholds,roc_thresholds,sticking_hrs_thresholds):
     
-    thresholds_info_dict = {'range_thresholds':{'Threshold':range_thresholds,'Flagging_Check':'Range','QC_Flag':'I'},
-                       'roc_thresholds':{'Threshold':roc_thresholds,'Flagging_Check':'ROC','QC_Flag':'S'},
-                       'sticking_hrs_thresholds':{'Threshold':sticking_hrs_thresholds,'Flagging_Check':'Sticking','QC_Flag':'S'}}
+    thresholds_info_dict = {'range_thresholds':{'threshold':range_thresholds,'flagging_check':'Range','qc_flag':'I'},
+                       'roc_thresholds':{'threshold':roc_thresholds,'flagging_check':'ROC','qc_flag':'S'},
+                       'sticking_hrs_thresholds':{'threshold':sticking_hrs_thresholds,'flagging_check':'Sticking','qc_flag':'S'}}
     threshold_tbl = []
     for t in thresholds_info_dict:
         t_info = thresholds_info_dict[t]
-        flagging_check = t_info['Flagging_Check']
-        qc_flag = t_info['QC_Flag']
-        threshold = t_info['Threshold']
+        flagging_check = t_info['flagging_check']
+        qc_flag = t_info['qc_flag']
+        threshold = t_info['threshold']
         for k,v in threshold.items():
-            threshold_tbl.append({'Standard_Pollutant':k,'Flagging_Check':flagging_check,'QC_Flag':qc_flag,'Threshold(s)':v})
+            threshold_tbl.append({'standard_pollutant':k,'flagging_check':flagging_check,'qc_flag':qc_flag,'thresholds':v})
     # Add in common error codes for every pollutant in dataframe
     for p in p_in_df:
-        threshold_tbl.append({'Standard_Pollutant':p,'Flagging_Check':'Common Error Codes','QC_Flag':'S','Threshold(s)':common_error_codes})
+        threshold_tbl.append({'standard_pollutant':p,'flagging_check':'Common Error Codes','qc_flag':'S','thresholds':common_error_codes})
             
     return threshold_tbl
 
@@ -430,13 +430,13 @@ def _flag_ozone_behavior(df,config_dict):
     roc_value = _unit_conversions(40,'ppb',o3_unit,'O3')
 
     # Set suspect check condition for O3
-    unr_o3_condition = ((df['Standard_Pollutant']=='O3') 
+    unr_o3_condition = ((df['standard_pollutant']=='O3') 
                         & ((df[config_dict['timestamp_col']].dt.hour >= 23) | (df[config_dict['timestamp_col']].dt.hour <= 6)) 
-                        & ((df[config_dict['value_col']]>high_value) | (df['ROC']>roc_value)))
+                        & ((df[config_dict['value_col']]>high_value) | (df['roc']>roc_value)))
     
     # Review data and add qc flag and flagging reason
-    df.loc[unr_o3_condition & (df['QC_Flag'] != 'I'),'QC_Flag'] = 'S'
-    df['Flagging_Reason'] = np.where(unr_o3_condition & (df['QC_Flag'] != 'I'), df['Flagging_Reason'] + 'UO', df['Flagging_Reason'])
+    df.loc[unr_o3_condition & (df['qc_flag'] != 'I'),'qc_flag'] = 'S'
+    df['flagging_reason'] = np.where(unr_o3_condition & (df['qc_flag'] != 'I'), df['flagging_reason'] + 'UO', df['flagging_reason'])
     
     return df
 
@@ -444,7 +444,7 @@ def _flag_unrealistic_pollutant_behavior(df,p1,p2,unr_flagging_reason,config_dic
     
     # Pivot df wider to find site + timestamp pairs where certain pollutants are showing unrealistic pollutant behavior (just for indexes, not melting back)
     index_cols = [config_dict['timestamp_col'],config_dict['site_col']]
-    df_pivot = df.pivot(index=index_cols,columns='Standard_Pollutant',values = config_dict['value_col']).reset_index()
+    df_pivot = df.pivot(index=index_cols,columns='standard_pollutant',values = config_dict['value_col']).reset_index()
     # Apply unit conversion where p1 and p2 do not have same concentration units - convert to unit of first pollutant in list (data remains the same in df)
     if config_dict['pollutant_map'][p1]['unit'] != config_dict['pollutant_map'][p2]['unit']:
         df_pivot[p2] = (df_pivot[p2]
@@ -452,28 +452,27 @@ def _flag_unrealistic_pollutant_behavior(df,p1,p2,unr_flagging_reason,config_dic
     # Get site + timestamp pair where any unrealistic pollutant comparison (p1>p2)
     unr_sites_dates = pd.MultiIndex.from_frame(df_pivot[(df_pivot[p1] > df_pivot[p2])][[config_dict['site_col'],config_dict['timestamp_col']]])
     # Find rows in df where site and datetime pair equal those identified in unr_sites_dates AND pollutants match
-    unr_idx = pd.MultiIndex.from_frame(df[[config_dict['site_col'],config_dict['timestamp_col']]]).isin(unr_sites_dates) & df['Standard_Pollutant'].isin([p1,p2])
+    unr_idx = pd.MultiIndex.from_frame(df[[config_dict['site_col'],config_dict['timestamp_col']]]).isin(unr_sites_dates) & df['standard_pollutant'].isin([p1,p2])
     # Add qc flag and flagging reason 
-    df.loc[unr_idx & (df['QC_Flag'] != 'I'),'QC_Flag'] = 'S'  
-    df['Flagging_Reason'] = np.where(unr_idx & (df['QC_Flag'] != 'I'), df['Flagging_Reason'] + unr_flagging_reason, df['Flagging_Reason'])
+    df.loc[unr_idx & (df['qc_flag'] != 'I'),'qc_flag'] = 'S'  
+    df['flagging_reason'] = np.where(unr_idx & (df['qc_flag'] != 'I'), df['flagging_reason'] + unr_flagging_reason, df['flagging_reason'])
     
     return df
     
 def _generate_data_flagging_highlights(df,full_count,config_dict):
     
     # Summarize flagged data if flags make up at least 1% of input data
-    qc_tbl = (df[df['QC_Flag'].isin(['I','S'])]
-                .groupby([config_dict['site_col'],config_dict['pollutant_col'],'QC_Flag'])
-                .agg(Flag_Count = (config_dict['value_col'], 'size'),
-                        Flagging_Reasons = ('Flagging_Reason',lambda x: ' '.join(x.unique())))
+    qc_tbl = (df[df['qc_flag'].isin(['I','S'])]
+                .groupby([config_dict['site_col'],config_dict['pollutant_col'],'qc_flag'])
+                .agg(flag_count = (config_dict['value_col'], 'size'),
+                        flagging_reasons = ('flagging_reason',lambda x: ' '.join(x.unique())))
                 .reset_index()
                 .merge(full_count,on=[config_dict['site_col'],config_dict['pollutant_col']])
-                .assign(Flag_Percent = lambda x : round(x['Flag_Count']/x['Full_Count'] * 100,1))
-                .drop(['Flag_Count','Full_Count'],axis=1)
-                .sort_values(by='Flag_Percent',ascending=False)
-                .loc[lambda x: x['Flag_Percent']>=1])
-    re_org_col = qc_tbl.pop('Flag_Percent') # Move Flag_Percent to the 4th column
-    qc_tbl.insert(3,'Flag_Percent',re_org_col)
+                .assign(flag_percent = lambda x : round(x['flag_count']/x['full_count'] * 100,1))
+                .drop(['flag_count','full_count'],axis=1)
+                .sort_values(by='flag_percent',ascending=False)
+                .loc[lambda x: x['flag_percent']>=1])
+    re_org_col = qc_tbl.pop('flag_percent') # Move flag_percent to the 4th column
+    qc_tbl.insert(3,'flag_percent',re_org_col)
 
     return qc_tbl
-            
