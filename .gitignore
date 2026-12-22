@@ -6,3 +6,4 @@ __pycache__
 .vscode/
 config/example_config_output.yaml
 .DS_Store
+examples/example_audit_results/
