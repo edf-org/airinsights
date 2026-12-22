@@ -64,73 +64,73 @@ def audit_performance(input_data : pd.DataFrame,
     network_performance : pd.DataFrame
         A pandas dataframe containing median network performance evaluation results per pollutant:
             
-            **Pollutant**: Pollutant evaluated
+            **pollutant**: Pollutant evaluated
             
-            **Evaluation**: Bias or precision evaluation category (metric grouping)
+            **evaluation**: Bias or precision evaluation category (metric grouping)
             
-            **Metric**: Metric calculated (R-squared, slope, intercept, or COD)
+            **metric**: Metric calculated (R-squared, slope, intercept, or COD)
             
-            **Median Result**: median result per metric across all evaluation site comparisons in network
+            **median_result**: median result per metric across all evaluation site comparisons in network
             
-            **Site Pair Count**: Number of unique evaluation site comparisons that went into the network median result
+            **site_pair_count**: Number of unique evaluation site comparisons that went into the network median result
             
-            **Comparison Days**: # of comparison days that went into the metric calculation for the network median result
+            **comparison_days**: # of comparison days that went into the metric calculation for the network median result
             
-            **Median Comparison Distance (km)**: median evaluation site comparison distance across data that informed the network median result
+            **median_comparison_distance_km**: median evaluation site comparison distance across data that informed the network median result
             
-            **Min Comparison Distance (km)**: minimum evaluation site comparison distance across data that informed the network median result
+            **min_comparison_distance_km**: minimum evaluation site comparison distance across data that informed the network median result
 
-            **Max Comparison Distance (km)**: maximum evaluation site comparison distance across data that informed the network median result
+            **max_comparison_distance_km**: maximum evaluation site comparison distance across data that informed the network median result
             
-            **Meets Criteria**: Whether the network median result meets performance metric criteria. For contextualized bias and precision evaluation results, see Performance Evaluation Summary.txt
+            **meets_criteria**: Whether the network median result meets performance metric criteria. For contextualized bias and precision evaluation results, see performance_evaluation_summary.txt
 
-            **Start Date**: first date of data evaluated for the pollutant
+            **start_date**: first date of data evaluated for the pollutant
 
-            **End Date**: last date of data evaluated for the pollutant
+            **end_date**: last date of data evaluated for the pollutant
 
     site_performance : pd.DataFrame
         A pandas dataframe containing median evaluation results per site and pollutant. 
-        Also saves as Site Median Evaluation Results.csv to output_file_path if provided. 
+        Also saves as site_median_evaluation_results.csv to output_file_path if provided. 
         Contains the following columns:
        
-            **Pollutant**: Pollutant evaluated
+            **pollutant**: Pollutant evaluated
            
-            **Site**: site in input_data
+            **site**: site in input_data
             
-            **Evaluation**: Bias or precision evaluation category (metric grouping)
+            **evaluation**: Bias or precision evaluation category (metric grouping)
             
-            **Metric**: Metric calculated (R-squared, slope, intercept, or COD) 
+            **metric**: Metric calculated (R-squared, slope, intercept, or COD) 
             
-            **Median Result**: Median result per metric across all evaluation site comparisons per site
+            **median_result**: Median result per metric across all evaluation site comparisons per site
             
-            **Site Pair Count**: Number of unique evaluation site comparisons that went into the site median result
+            **site_pair_count**: Number of unique evaluation site comparisons that went into the site median result
             
-            **Comparison Days**: # of comparison days that went into the metric calculation for the site median result
+            **comparison_days**: # of comparison days that went into the metric calculation for the site median result
             
-            **Median Comparison Distance (km)**: median evaluation site comparison distance across data that informed the site median result
+            **median_comparison_distance_km**: median evaluation site comparison distance across data that informed the site median result
 
     pairwise_performance : pd.DataFrame
         A pandas DataFrame of bias and precision results per site comparison (all comparison distances). 
-        Also saves to All Site Comparison Results.csv to output_file_path if provided. 
+        Also saves to all_site_comparison_results.csv to output_file_path if provided. 
         Contains the following columns:
             
-            **Pollutant**: Pollutant evaluated
+            **pollutant**: Pollutant evaluated
            
-            **Site**: site in input_data (will not include regulatory, if present in function input)
+            **site**: site in input_data (will not include regulatory, if present in function input)
             
-            **Comparison Site**: site compared to (will include regulatory, if present in function input)
+            **comparison_site**: site compared to (will include regulatory, if present in function input)
             
-            **Evaluation**: Bias or precision evaluation category (metric grouping)
+            **evaluation**: Bias or precision evaluation category (metric grouping)
             
-            **Metric**: Metric calculated (R-squared, slope, intercept, or COD) 
+            **metric**: Metric calculated (R-squared, slope, intercept, or COD) 
          
-            **Result**: Result of metric calculation for site comparison
+            **result**: Result of metric calculation for site comparison
             
-            **Comparison Days**: # of comparison days that went into the metric calculation for the site pair comparison
+            **comparison_days**: # of comparison days that went into the metric calculation for the site pair comparison
             
-            **Distance (km)**: Distance between the site pair
+            **distance_km**: Distance between the site pair
 
-            **Included in Summary**: Whether the site pair comparison included in the site and network median results and guidance summary.
+            **included_in_summary**: Whether the site pair comparison included in the site and network median results and guidance summary.
     
     Notes
     -----
@@ -138,7 +138,7 @@ def audit_performance(input_data : pd.DataFrame,
     Both Site Median Evaluation and All Site Comparison Results tables are helpful for investigating 
     any sites with issues highlighted in Performance Evaluation Summary.
 
-    Performance Evaluation Summary is printed (also saved as Performance Evaluation Summary.txt to output_file_path if specified).
+    Performance Evaluation Summary is printed (also saved as performance_evaluation_summary.txt to output_file_path if specified).
     It includes text summarizing bias and precision results with data use guidance.
     It will also highlight any issue sites that were flagged during data distribution review or median site performance review.
     
@@ -169,30 +169,30 @@ def audit_performance(input_data : pd.DataFrame,
         prec_df = _calculate_precision_metrics(do_prec_eval,day_df, config_dict,prec_sites)
         
         #--Step 2) - Organize outputs of bias and precision evaluation into full_result_df
-        id_cols = ['Pollutant','Site','Comparison Site','Evaluation','Comparison Days']
+        id_cols = ['pollutant','site','comparison_site','evaluation','comparison_days']
         full_result_df = (pd.concat([bias_df,prec_df],axis=0)
-                           .melt(id_vars = id_cols,var_name = 'Metric',value_name='Result')
-                           .dropna(subset='Result') # remove any rows where the result is NA (metric wasn't calculated for this pair, no data, or data was all negative for COD)
-                           .merge(site_distance_lookup,on=['Site','Comparison Site']) # merge with site pair distances
-                           .sort_values(by = ['Pollutant','Site','Comparison Site','Evaluation'])
-                           [['Pollutant','Site','Comparison Site','Evaluation','Metric','Result', # reorder columns to match standard format
-                             'Comparison Days','Distance (km)']]
+                           .melt(id_vars = id_cols,var_name = 'metric',value_name='result')
+                           .dropna(subset='result') # remove any rows where the result is NA (metric wasn't calculated for this pair, no data, or data was all negative for COD)
+                           .merge(site_distance_lookup,on=['site','comparison_site']) # merge with site pair distances
+                           .sort_values(by = ['pollutant','site','comparison_site','evaluation'])
+                           [['pollutant','site','comparison_site','evaluation','metric','result', # reorder columns to match standard format
+                             'comparison_days','distance_km']]
                            .reset_index(drop=True)
-                           .pipe(_evaluate_distance,eval_comp_dist_km)) # Check site pairs against evaluation distance and add Eval Bool column
-        full_result_df['Result'] = round(full_result_df['Result'],2) # Round results to two decimal places
+                           .pipe(_evaluate_distance,eval_comp_dist_km)) # Check site pairs against evaluation distance and add eval_bool column
+        full_result_df['result'] = round(full_result_df['result'],2) # Round results to two decimal places
         
         #--Step 3) - Summarize results into site and network medians
-        eval_to_metric_dict = (full_result_df[['Evaluation','Metric']].drop_duplicates()
-                               .set_index('Metric').to_dict()['Evaluation'])
+        eval_to_metric_dict = (full_result_df[['evaluation','metric']].drop_duplicates()
+                               .set_index('metric').to_dict()['evaluation'])
         # Create site_median from full_result_df
-        site_median_df = _create_site_summary(full_result_df,config_dict,eval_to_metric_dict)
+        site_median_df = _create_site_summary(full_result_df,eval_to_metric_dict)
         # Subset full_results_df to just unique site comparisons for remainder of dfs (i.e., not keeping both site a vs. site b AND site b vs. site a)
         unique_result_df = full_result_df.copy()
-        unique_result_df['Site Pair'] = unique_result_df[['Site','Comparison Site']].values.tolist()
-        unique_result_df['Site Pair'] = unique_result_df['Site Pair'].apply(lambda x: tuple(sorted(x))) # unique key per pair
-        unique_result_df = unique_result_df.drop_duplicates(subset = ['Pollutant','Metric','Site Pair'])
+        unique_result_df['site_pair'] = unique_result_df[['site','comparison_site']].values.tolist()
+        unique_result_df['site_pair'] = unique_result_df['site_pair'].apply(lambda x: tuple(sorted(x))) # unique key per pair
+        unique_result_df = unique_result_df.drop_duplicates(subset = ['pollutant','metric','site_pair'])
         # Creates network-median df from unique_result_df
-        network_median_df = _create_network_summary(unique_result_df,config_dict,eval_to_metric_dict,performance_metric_criteria)
+        network_median_df = _create_network_summary(unique_result_df,eval_to_metric_dict,performance_metric_criteria)
         
         #-- Step 4) Evaluate results against performance criteria and build data use guidance
         all_p = hr_df[config_dict['pollutant_col']].unique() #list of all pollutants, used in messaging
@@ -216,23 +216,23 @@ def audit_performance(input_data : pd.DataFrame,
         
         #--Step 6) - Add date range to network_median_df (used in plotting)
         date_range = (day_df.groupby(config_dict['pollutant_col'])[config_dict['timestamp_col']]
-                           .agg(['min', 'max']).rename(columns={'min':'Start Date','max':'End Date'}))
-        network_median_df = network_median_df.merge(date_range,left_on='Pollutant',right_index=True)
+                           .agg(['min', 'max']).rename(columns={'min':'start_date','max':'end_date'}))
+        network_median_df = network_median_df.merge(date_range,left_on='pollutant',right_index=True)
 
         # format columns in output
-        full_result_df['Distance (km)'] = full_result_df['Distance (km)'].map(lambda x: f"{x:.{2}f}")
-        full_result_df = full_result_df.rename(columns={'Eval Bool':'Included in Summary'}) # keep column for output (needed in plotting)
+        full_result_df['distance_km'] = full_result_df['distance_km'].map(lambda x: f"{x:.{2}f}")
+        full_result_df = full_result_df.rename(columns={'eval_bool':'included_in_summary'}) # keep column for output (needed in plotting)
         
     # Return empty dfs and eval_msg if could not perform bias and precision evaluation
     else:
-        network_median_df = (pd.DataFrame(columns = ['Pollutant', 'Evaluation', 'Metric', 'Median Result', 'Site Pair Count',
-           'Comparison Days', 'Median Comparison Distance (km)',
-           'Min Comparison Distance (km)', 'Max Comparison Distance (km)',
-           'Meets Criteria', 'Start Date', 'End Date']))
-        site_median_df = pd.DataFrame(columns = ['Pollutant','Site','Evaluation','Metric','Median Result','Site Pair Count',
-                                                 'Comparison Days','Median Comparison Distance (km)'])
-        full_result_df = pd.DataFrame(columns = ['Pollutant','Site','Comparison Site','Evaluation','Metric','Result',
-                                                 'Comparison Days','Distance (km)','Included in Summary'])
+        network_median_df = (pd.DataFrame(columns = ['pollutant', 'evaluation', 'metric', 'median_result', 'site_pair_count',
+           'comparison_days', 'median_comparison_distance_km',
+           'min_comparison_distance_km', 'max_comparison_distance_km',
+           'meets_criteria', 'start_date', 'end_date']))
+        site_median_df = pd.DataFrame(columns = ['pollutant','site','evaluation','metric','median_result','site_pair_count',
+                                                 'comparison_days','median_comparison_distance_km'])
+        full_result_df = pd.DataFrame(columns = ['pollutant','site','comparison_site','evaluation','metric','result',
+                                                 'comparison_days','distance_km','included_in_summary'])
         eval_msg = []
     
     #--Step 7) - Review hourly data distribution for any individual site issues and create guiding msg 
@@ -245,11 +245,11 @@ def audit_performance(input_data : pd.DataFrame,
     #--Step 9) Save out results tables and guidance text if output_file_path is provided
     if output_file_path is not None:
         if not site_median_df.empty:
-            site_median_df.to_csv(Path(output_file_path,'Site Median Evaluation Results.csv'),index=False)
+            site_median_df.to_csv(Path(output_file_path,'site_median_evaluation_results.csv'),index=False)
         if not full_result_df.empty:
-            full_result_df.drop('Included in Summary',axis=1).to_csv(Path(output_file_path,'All Site Comparison Results.csv'),index=False)
+            full_result_df.drop('included_in_summary',axis=1).to_csv(Path(output_file_path,'all_site_comparison_results.csv'),index=False)
         _write_audit_output_msg_file([eval_msg,dist_msg], output_file_path)
-        print(f'The "Performance Evaluation Summary.txt" and any results tables have been saved to {output_file_path}.',end='\n\n')
+        print(f'The "performance_evaluation_summary.txt" and any results tables have been saved to {output_file_path}.',end='\n\n')
 
     # Status statement
     print('Data have undergone performance evaluation. Plot results with plot_performance().')
@@ -260,15 +260,15 @@ def plot_performance(network_performance : pd.DataFrame,
                      pairwise_performance : pd.DataFrame,
                      output_file_path : str = None):
     """Plots performance evaluation results per pollutant as strip plots (one subplot per metric), using the
-    network_performance and pairwise_performance returned from audit_performance_evaluation().
+    network_performance and pairwise_performance returned from audit_performance().
     
     Parameters
     ----------
     network_performance : pd.DataFrame
-        The network_performance returned by audit_performance_evaluation().
+        The network_performance returned by audit_performance().
     
     pairwise_performance : pd.DataFrame
-        The pairwise_performance returned by audit_performance_evaluation().
+        The pairwise_performance returned by audit_performance().
     
     output_file_path : str, optional
         Folder where plots should be saved. If None (default), plots are not saved.
@@ -287,22 +287,22 @@ def plot_performance(network_performance : pd.DataFrame,
 
     # Subset pairwise_performance to just unique site comparisons for remainder of dfs (i.e., not keeping both site a vs. site b AND site b vs. site a)
     df = pairwise_performance.copy()
-    df['Site Pair'] = df[['Site','Comparison Site']].values.tolist()
-    df['Site Pair'] = df['Site Pair'].apply(lambda x: tuple(sorted(x))) # unique key per pair
-    df = df.drop_duplicates(subset = ['Pollutant','Metric','Site Pair'])
+    df['site_pair'] = df[['site','comparison_site']].values.tolist()
+    df['site_pair'] = df['site_pair'].apply(lambda x: tuple(sorted(x))) # unique key per pair
+    df = df.drop_duplicates(subset = ['pollutant','metric','site_pair'])
     
     figs = {}
-    for p in df['Pollutant'].unique():
+    for p in df['pollutant'].unique():
         
         # Subset to pollutant
-        pdf = df[df['Pollutant'] == p]
-        ndf = network_performance[network_performance['Pollutant']==p]
+        pdf = df[df['pollutant'] == p]
+        ndf = network_performance[network_performance['pollutant']==p]
     
         # Get list of evaluation categories and metrics calculated per pollutant
-        evaluation_categories = pdf['Evaluation'].unique()
-        metrics = pdf['Metric'].unique()
-        date_min = ndf['Start Date'].min().strftime('%Y-%m-%d')
-        date_max = ndf['End Date'].max().strftime('%Y-%m-%d')
+        evaluation_categories = pdf['evaluation'].unique()
+        metrics = pdf['metric'].unique()
+        date_min = ndf['start_date'].min().strftime('%Y-%m-%d')
+        date_max = ndf['end_date'].max().strftime('%Y-%m-%d')
     
         #-- Set up figure dimensions and font (dependent on number of subplots)
         plt.rcParams.update({"font.family" : "serif",'font.serif':['Arial']})
@@ -321,11 +321,11 @@ def plot_performance(network_performance : pd.DataFrame,
             
             # Subset data to metric
             m = metrics[i]
-            df_plot = pdf[pdf['Metric'] == m]
-            n_plot = ndf[ndf['Metric'] == m]
+            df_plot = pdf[pdf['metric'] == m]
+            n_plot = ndf[ndf['metric'] == m]
             
-            # Map eval bool column to categories that will be plotted
-            df_plot['Included in Summary'] = np.where(df_plot['Included in Summary'],'Eval','Other')
+            # Map included_in_summary column to categories that will be plotted
+            df_plot['included_in_summary'] = np.where(df_plot['included_in_summary'],'Eval','Other')
             
             # Define x-axis and y-axis range
             min_x, max_x = -1,1
@@ -334,11 +334,11 @@ def plot_performance(network_performance : pd.DataFrame,
                 min_y,max_y = 0,1
             # Slope and intercept have an undefined range, so min,max based on mix of data and metric range
             else:
-                min_y = min(m_min,min(df_plot['Result'])) - 0.5
-                max_y = max(m_max,max(df_plot['Result'])) + 0.5
+                min_y = min(m_min,min(df_plot['result'])) - 0.5
+                max_y = max(m_max,max(df_plot['result'])) + 0.5
             
             # Plot data and configure subplots
-            sns.stripplot(df_plot,hue='Included in Summary',y='Result',size=10,palette = {'Eval':'cornflowerblue','Other':'grey'},edgecolor='white',linewidth=1,legend=False,dodge=True)
+            sns.stripplot(df_plot,hue='included_in_summary',y='result',size=10,palette = {'Eval':'cornflowerblue','Other':'grey'},edgecolor='white',linewidth=1,legend=False,dodge=True)
             plt.ylabel(m,fontsize=16,weight='bold')
             plt.yticks(fontsize=15)
             plt.ylim([min_y,max_y])
@@ -350,24 +350,24 @@ def plot_performance(network_performance : pd.DataFrame,
             ax.add_patch(rect)
             # Include network median results on plot as a horizontal line and comparison distance median and range
             for _,row in n_plot.iterrows():
-                ax.hlines(row['Median Result'],color='cornflowerblue',linestyle='dashed',linewidth=2,xmin=min_x,xmax=max_x)
+                ax.hlines(row['median_result'],color='cornflowerblue',linestyle='dashed',linewidth=2,xmin=min_x,xmax=max_x)
 
         # Create a custom legend describing each plot element
         custom_legend = [patches.Rectangle((0,0),1,1,facecolor='forestgreen',linewidth=0.5,alpha=0.4,label = 'Ideal Result Range' ),
                          Line2D([0], [0],color='cornflowerblue', lw=3,linestyle='dashed',label = 'Network Median'),
                          Line2D([0], [0], marker='o', color='cornflowerblue',linestyle='', markersize=10, label = 'Site Comparisons\n(in network eval)')]
         # Include legend marker for other site comparisons if present in data
-        if df_plot['Included in Summary'].nunique()>1:
+        if df_plot['included_in_summary'].nunique()>1:
             custom_legend.append(Line2D([0], [0], marker='o', color='grey',linestyle='', markersize=10, label = 'Site Comparisons\n(outside network eval)'))
         fig.legend(handles=custom_legend,fontsize=12,loc='outside right upper')
         sns.move_legend(ax,"upper left",bbox_to_anchor=(1,1))
         # Add additional information in plot subtext
         sub_text = [f'Date range: {date_min} - {date_max}']
         if 'Bias' in evaluation_categories:
-            med_dist = ndf[ndf['Evaluation']=='Bias']['Median Comparison Distance (km)'].unique()[0]
+            med_dist = ndf[ndf['evaluation']=='Bias']['median_comparison_distance_km'].unique()[0]
             sub_text += [f"Bias: R-squared, slope, and intercept results from comparison to regulatory sites ({med_dist}km median eval distance)."]
         if 'Precision' in evaluation_categories:
-            med_dist = ndf[ndf['Evaluation']=='Precision']['Median Comparison Distance (km)'].unique()[0]
+            med_dist = ndf[ndf['evaluation']=='Precision']['median_comparison_distance_km'].unique()[0]
             sub_text += [f'Precision: COD results from comparison to other sites ({med_dist}km median eval distance).']
         fig.supxlabel('\n'.join(sub_text),x = 0.01,ha='left',fontsize=10) 
         # Set up figure title and layout depending on the number of plots
@@ -380,7 +380,7 @@ def plot_performance(network_performance : pd.DataFrame,
 
         # Save out figure if output_file_path is provided
         if output_file_path is not None:
-            plt.savefig(Path(output_file_path,f'Daily Performance Evaluation Results for {p}.png'),dpi=300)
+            plt.savefig(Path(output_file_path,f'daily_performance_evaluation_results_for_{p.lower()}.png'),dpi=300)
 
         # Compile figs dictionary for return
         figs[p] = fig
@@ -394,7 +394,7 @@ def plot_performance(network_performance : pd.DataFrame,
 # Future work: consider showing median network R-squared and COD per month to detect any seasonal variability
 
 
-#-- Internal functions used by audit_performance_evaluation()
+#-- Internal functions used by audit_performance()
 
 def _validate_inputs(config_dict,eval_comp_dist_km,sites,regulatory_sites,output_file_path):
     
@@ -488,15 +488,15 @@ def _create_site_distance_lookup(df,config_dict):
     lon = config_dict['lon_col']
     site_col = config_dict['site_col']
     site_latlon = df[[site_col,lat,lon]].drop_duplicates().reset_index(drop=True)
-    site_pair_lookup = site_latlon.join(site_latlon,how="cross",lsuffix='',rsuffix='_Comparison')
+    site_pair_lookup = site_latlon.join(site_latlon,how="cross",lsuffix='',rsuffix='_comparison')
     wsg84 = Geod(ellps='WGS84')
-    site_pair_lookup['Distance (km)'] = (wsg84.inv(site_pair_lookup[lon].to_numpy(),site_pair_lookup[lat].to_numpy(),
-                                                 site_pair_lookup[lon + '_Comparison'].to_numpy(),site_pair_lookup[lat + '_Comparison'].to_numpy())
+    site_pair_lookup['distance_km'] = (wsg84.inv(site_pair_lookup[lon].to_numpy(),site_pair_lookup[lat].to_numpy(),
+                                                 site_pair_lookup[lon + '_comparison'].to_numpy(),site_pair_lookup[lat + '_comparison'].to_numpy())
                                        [-1]/1000) # take distance output (last output of inv) and convert to km
 
     # Drop lat lon columns and rename columns to match standard naming across other dataframes
-    site_pair_lookup = (site_pair_lookup.rename(columns = {site_col:'Site',site_col + '_Comparison' : 'Comparison Site'})
-                        [['Site','Comparison Site','Distance (km)']])
+    site_pair_lookup = (site_pair_lookup.rename(columns = {site_col:'site',site_col + '_comparison' : 'comparison_site'})
+                        [['site','comparison_site','distance_km']])
     
     return site_pair_lookup
 
@@ -562,18 +562,18 @@ def _calculate_bias_metrics(do_eval,df,sites,regulatory_sites,config_dict):
                     #do the linear regression and save statistics
                     res = stats.linregress(dfp[reg], dfp[nonreg],nan_policy='omit')
                     results.append({
-                        "Pollutant": p,
-                        "Site": nonreg,
-                        "Comparison Site": reg,
-                        "Comparison Days": len(dfp[[reg,nonreg]].dropna()),
+                        "pollutant": p,
+                        "site": nonreg,
+                        "comparison_site": reg,
+                        "comparison_days": len(dfp[[reg,nonreg]].dropna()),
                         "Slope": res.slope,
                         "Intercept": res.intercept,
                         "R-squared": res.rvalue**2,
                     })
         summary_df = pd.DataFrame(results)
         
-        # Add Evaluation = Bias column in dataframe and pivot to long format
-        summary_df['Evaluation'] = 'Bias'
+        # Add evaluation = Bias column in dataframe and pivot to long format
+        summary_df['evaluation'] = 'Bias'
 
     else:
         summary_df = pd.DataFrame()
@@ -624,16 +624,16 @@ def _calculate_precision_metrics(do_eval,df,config_dict,non_reg_sites):
                 
                 # Organize results and add to summary_df
                 results = (pd.DataFrame(cod,columns=['COD']).reset_index()
-                           .merge(comparison_days_c.reset_index().rename(columns = {col : 'Comparison Days'}),on = site_col)
-                           .rename(columns = {site_col:'Comparison Site'}))
-                results['Site'] = col
-                results['Pollutant'] = p
+                           .merge(comparison_days_c.reset_index().rename(columns = {col : 'comparison_days'}),on = site_col)
+                           .rename(columns = {site_col:'comparison_site'}))
+                results['site'] = col
+                results['pollutant'] = p
                 summary_df = pd.concat([summary_df,results],axis=0)
     
-        # Remove rows where COD is nan (will happen if input data is all negative data) and where Site = Comparison Site
-        summary_df = summary_df[summary_df['Site'] != summary_df['Comparison Site']]
-        # Add Evaluation = Bias column in dataframe and pivot to long format
-        summary_df['Evaluation'] = 'Precision'
+        # Remove rows where COD is nan (will happen if input data is all negative data) and where site = comparison_site
+        summary_df = summary_df[summary_df['site'] != summary_df['comparison_site']]
+        # Add evaluation = Precision column in dataframe and pivot to long format
+        summary_df['evaluation'] = 'Precision'
         
     else:
         summary_df = pd.DataFrame()
@@ -642,7 +642,7 @@ def _calculate_precision_metrics(do_eval,df,config_dict,non_reg_sites):
     
     return summary_df
 
-#-- Determines whether a site pair should be used for aggregated dfs and guidance text (in new column Eval Bool)
+#-- Determines whether a site pair should be used for aggregated dfs and guidance text (in new column eval_bool)
 def _evaluate_distance(df,eval_comp_dist_km):
     '''
     df should be full_result_df
@@ -650,64 +650,64 @@ def _evaluate_distance(df,eval_comp_dist_km):
     '''
     # Compare to eval_comp_dist_km (with 5% buffer)
     buffered_eval_comp_dist = eval_comp_dist_km + (eval_comp_dist_km * 0.05)
-    df['Eval Bool'] = df['Distance (km)'] <= buffered_eval_comp_dist
+    df['eval_bool'] = df['distance_km'] <= buffered_eval_comp_dist
     # Per pollutant, evaluation category:
         # If any site pairs meet eval_comp_dist, only use these site pairs
         # If no site pairs meet eval_comp_dist, all site pair data should be used regardless of distance (guidance will have warning)
     # Check if any site pairs per pollutant and evaluation meet eval_comp_dist
-    eval_dist_check = df.groupby(['Pollutant','Evaluation'])['Eval Bool'].any().reset_index()
-    # Update Eval Bool column for pollutant,evaluation categories where site pair distances are all outside of eval_comp_dist
-    for _, row in eval_dist_check[~eval_dist_check['Eval Bool']].iterrows():
+    eval_dist_check = df.groupby(['pollutant','evaluation'])['eval_bool'].any().reset_index()
+    # Update eval_bool column for pollutant,evaluation categories where site pair distances are all outside of eval_comp_dist
+    for _, row in eval_dist_check[~eval_dist_check['eval_bool']].iterrows():
         
-        df['Eval Bool'] = np.where((df['Pollutant']==row['Pollutant']) 
-                          & (df['Evaluation']==row['Evaluation']),True,df['Eval Bool'])
+        df['eval_bool'] = np.where((df['pollutant']==row['pollutant']) 
+                          & (df['evaluation']==row['evaluation']),True,df['eval_bool'])
         
     return df
 
 #-- Calculates site median results
-def _create_site_summary(df,config_dict,eval_to_metric_dict):
+def _create_site_summary(df,eval_to_metric_dict):
     '''
     df should be full_result_df
     
     '''
-    # Create site median results (for evaluation subset - Eval Bool)
-    site_summary = (df[df['Eval Bool']]
-                     .groupby(['Pollutant','Site','Metric'])
-                     .agg(**{'Median Result': ('Result', 'median'),
-                             'Site Pair Count': ('Result', 'count'),
-                             'Comparison Days': ('Comparison Days', 'sum'),
-                             'Median Comparison Distance (km)': ('Distance (km)','median')})
+    # Create site median results (for evaluation subset - eval_bool)
+    site_summary = (df[df['eval_bool']]
+                     .groupby(['pollutant','site','metric'])
+                     .agg(**{'median_result': ('result', 'median'),
+                             'site_pair_count': ('result', 'count'),
+                             'comparison_days': ('comparison_days', 'sum'),
+                             'median_comparison_distance_km': ('distance_km','median')})
                      .reset_index())
-    site_summary['Median Result'] = round(site_summary['Median Result'],2)
-    site_summary.insert(2,'Evaluation',site_summary['Metric'].map(eval_to_metric_dict))
+    site_summary['median_result'] = round(site_summary['median_result'],2)
+    site_summary.insert(2,'evaluation',site_summary['metric'].map(eval_to_metric_dict))
 
     # Format distance to 2 decimal places with string formatting
-    site_summary['Median Comparison Distance (km)'] = site_summary['Median Comparison Distance (km)'].map(lambda x: f"{x:.{2}f}")
+    site_summary['median_comparison_distance_km'] = site_summary['median_comparison_distance_km'].map(lambda x: f"{x:.{2}f}")
     
     return site_summary
 
 #-- Calculates network median results
-def _create_network_summary(df,config_dict,eval_to_metric_dict,metric_criteria):
+def _create_network_summary(df,eval_to_metric_dict,metric_criteria):
     '''
     df should be unique_result_df
     
     '''
-    #-- Calculate network median metric per pollutant and compare against metric criteria thresholds (include comparison distance ranges in df) (subset to evaluation comparison distance, Eval_Type = True)
-    network_summary = (df[df['Eval Bool']]
-                         .groupby(['Pollutant','Metric'])
-                         .agg(**{'Median Result': ('Result', 'median'),
-                                  'Site Pair Count': ('Result', 'count'),
-                                  'Comparison Days': ('Comparison Days', 'sum'),
-                                  'Median Comparison Distance (km)': ('Distance (km)','median'),
-                                  'Min Comparison Distance (km)': ('Distance (km)','min'),
-                                  'Max Comparison Distance (km)': ('Distance (km)','max')})
+    #-- Calculate network median metric per pollutant and compare against metric criteria thresholds (include comparison distance ranges in df) (subset to evaluation comparison distance, eval_bool = True)
+    network_summary = (df[df['eval_bool']]
+                         .groupby(['pollutant','metric'])
+                         .agg(**{'median_result': ('result', 'median'),
+                                  'site_pair_count': ('result', 'count'),
+                                  'comparison_days': ('comparison_days', 'sum'),
+                                  'median_comparison_distance_km': ('distance_km','median'),
+                                  'min_comparison_distance_km': ('distance_km','min'),
+                                  'max_comparison_distance_km': ('distance_km','max')})
                           .reset_index()
-                          .pipe(_compare_to_metrics,metric_criteria,'Median Result'))
-    network_summary['Median Result'] = round(network_summary['Median Result'],2)
-    network_summary.insert(1,'Evaluation',network_summary['Metric'].map(eval_to_metric_dict))
+                          .pipe(_compare_to_metrics,metric_criteria,'median_result'))
+    network_summary['median_result'] = round(network_summary['median_result'],2)
+    network_summary.insert(1,'evaluation',network_summary['metric'].map(eval_to_metric_dict))
 
     # Format distance to 2 decimal places with string formatting
-    dist_cols = ['Median Comparison Distance (km)','Min Comparison Distance (km)','Max Comparison Distance (km)']
+    dist_cols = ['median_comparison_distance_km','min_comparison_distance_km','max_comparison_distance_km']
     for dc in dist_cols:
         network_summary[dc] = network_summary[dc].map(lambda x: f"{x:.{2}f}")
     
@@ -716,12 +716,12 @@ def _create_network_summary(df,config_dict,eval_to_metric_dict,metric_criteria):
 #-- Simple function for comparing dataframe results to performance metric criteria min, max
 def _compare_to_metrics(df,metric_criteria,result_col):
     '''
-    df needs to have a Metric and some kind of result column (long data format)
+    df needs to have a metric and some kind of result column (long data format)
     
     '''
-    df[['Min','Max']] = df['Metric'].map(metric_criteria).tolist()
-    df['Meets Criteria'] = np.where((df[result_col]>= df['Min']) & (df[result_col]<= df['Max']),True,False)
-    df = df.drop(['Min','Max'],axis=1)
+    df[['min','max']] = df['metric'].map(metric_criteria).tolist()
+    df['meets_criteria'] = np.where((df[result_col]>= df['min']) & (df[result_col]<= df['max']),True,False)
+    df = df.drop(['min','max'],axis=1)
     
     return df
     
@@ -735,21 +735,21 @@ def _create_bias_guidance(df,eval_comp_dist_km,all_p):
     bias_summary_df = []
     
     # Subset df to bias-related data
-    network_bias = df[df['Evaluation'] == 'Bias']
+    network_bias = df[df['evaluation'] == 'Bias']
     
     if not network_bias.empty:
     
         # Get list of bias-related metrics for message output
-        bias_metrics = network_bias['Metric'].unique()
-        bias_p = network_bias['Pollutant'].unique()
+        bias_metrics = network_bias['metric'].unique()
+        bias_p = network_bias['pollutant'].unique()
         
         #-- Setup and add warnings to message
         # Identify any pollutants that are not in this eval category but are in the input data
         missing_polls = [p for p in all_p if p not in bias_p]
         # Identify any pollutants where minimum comparisons distance is greater than evaluation comparison distance (for later warning)
-        warning_dist_polls = network_bias[network_bias['Min Comparison Distance (km)'].astype(float) > eval_comp_dist_km]['Pollutant'].unique()
+        warning_dist_polls = network_bias[network_bias['min_comparison_distance_km'].astype(float) > eval_comp_dist_km]['pollutant'].unique()
         # Identify any pollutants where the # of comparison days is less than 2 weeks (for later warning)
-        warning_time_polls = network_bias[network_bias['Comparison Days'] < 14]['Pollutant'].unique()
+        warning_time_polls = network_bias[network_bias['comparison_days'] < 14]['pollutant'].unique()
         # Print warning text if any warning_polls
         if len(warning_dist_polls)>0:
             bias_msg += [f"WARNING: Review bias guidance for {', '.join(warning_dist_polls)} with caution. No site comparisons "
@@ -761,28 +761,28 @@ def _create_bias_guidance(df,eval_comp_dist_km,all_p):
         # Loop through pollutants and add network bias guidance
         for p in bias_p:
             
-            pdf = network_bias[network_bias['Pollutant']==p]
-            med_dist = pdf['Median Comparison Distance (km)'].unique()[0]
-            min_dist = pdf['Min Comparison Distance (km)'].unique()[0]
-            max_dist = pdf['Max Comparison Distance (km)'].unique()[0]
-            pdf = pdf.pivot(index='Pollutant',columns='Metric',values='Meets Criteria')
+            pdf = network_bias[network_bias['pollutant']==p]
+            med_dist = pdf['median_comparison_distance_km'].unique()[0]
+            min_dist = pdf['min_comparison_distance_km'].unique()[0]
+            max_dist = pdf['max_comparison_distance_km'].unique()[0]
+            pdf = pdf.pivot(index='pollutant',columns='metric',values='meets_criteria')
     
             if pdf['R-squared'].item():
                 
                 # option 1) R-squared and all other criteria met
                 if (pdf[['Slope','Intercept']]).all().all():
                     bias_msg += [f"  {p} - Yes, data are accurate (all criteria met ({', '.join(bias_metrics)}))."]
-                    bias_summary_df.append({'Pollutant':p,'Evaluation':'Bias','Pass':True})
+                    bias_summary_df.append({'pollutant':p,'evaluation':'Bias','pass':True})
                 
                 # option 2) R-squared met but slope and/or intercept not met
                 else:
                     bias_msg += [f'  {p} - Maybe, but data correction may be needed (R-squared criteria met, but intercept and/or slope criteria outside of ideal range.)']
-                    bias_summary_df.append({'Pollutant':p,'Evaluation':'Bias','Pass':True})
+                    bias_summary_df.append({'pollutant':p,'evaluation':'Bias','pass':True})
     
             # option 3) R-squared not met
             else:
                 bias_msg += [f"  {p} - No, data are not accurate (most important criteria, R-squared, was not met.)"]
-                bias_summary_df.append({'Pollutant':p,'Evaluation':'Bias','Pass':False})
+                bias_summary_df.append({'pollutant':p,'evaluation':'Bias','pass':False})
             
             # Add median and range of eval comparison distances for pollutants that were outside of set eval_comp_dist
             if p in warning_dist_polls:
@@ -810,22 +810,22 @@ def _create_precision_guidance(df,eval_comp_dist_km,all_p,metric_criteria):
     prec_summary_df = []
     
     # Subset df to precision-related data
-    network_prec = df[df['Evaluation'] == 'Precision']
+    network_prec = df[df['evaluation'] == 'Precision']
     
     if not network_prec.empty:
     
         # Get list of pollutants with precision results
-        prec_p = network_prec['Pollutant'].unique()
+        prec_p = network_prec['pollutant'].unique()
         
         #-- Setup and add warnings to message
         # Identify any pollutants that are not in this eval category but in the input data
         missing_polls = [p for p in all_p if p not in prec_p]
         # Identify any pollutants where minimum comparisons distance is greater than evaluation comparison distance (for later warning)
-        warning_dist_polls = network_prec[network_prec['Min Comparison Distance (km)'].astype(float) > eval_comp_dist_km]['Pollutant'].unique()
+        warning_dist_polls = network_prec[network_prec['min_comparison_distance_km'].astype(float) > eval_comp_dist_km]['pollutant'].unique()
         # Identify any pollutants where the # of comparison days is less than 2 weeks (for later warning)
-        warning_time_polls = network_prec[network_prec['Comparison Days'] < 14]['Pollutant'].unique()
+        warning_time_polls = network_prec[network_prec['comparison_days'] < 14]['pollutant'].unique()
         # Identify any pollutants where there are fewer than 3 site comparisons
-        warning_pair_polls = network_prec[(network_prec['Site Pair Count'] < 3)]['Pollutant'].unique()
+        warning_pair_polls = network_prec[(network_prec['site_pair_count'] < 3)]['pollutant'].unique()
         
         # Print warning text if any warning_polls
         if len(warning_dist_polls)>0:
@@ -841,30 +841,30 @@ def _create_precision_guidance(df,eval_comp_dist_km,all_p,metric_criteria):
         # Loop through pollutants and add network precision guidance
         for p in prec_p:
             
-            pdf = network_prec[network_prec['Pollutant']==p]
-            med_dist = pdf['Median Comparison Distance (km)'].unique()[0]
-            min_dist = pdf['Min Comparison Distance (km)'].unique()[0]
-            max_dist = pdf['Max Comparison Distance (km)'].unique()[0]
+            pdf = network_prec[network_prec['pollutant']==p]
+            med_dist = pdf['median_comparison_distance_km'].unique()[0]
+            min_dist = pdf['min_comparison_distance_km'].unique()[0]
+            max_dist = pdf['max_comparison_distance_km'].unique()[0]
 
-            if pdf['Meets Criteria'].item():
+            if pdf['meets_criteria'].item():
                 
                 # option 1) COD criteria is met and divergence is low
-                if (pdf['Median Result'] <= 0.3).item():
+                if (pdf['median_result'] <= 0.3).item():
                     prec_msg += [f"  {p} - Yes, data are precise/comparable (COD<=0.3)."]
-                    prec_summary_df.append({'Pollutant':p,'Evaluation':'Precision','Pass':True})
+                    prec_summary_df.append({'pollutant':p,'evaluation':'Precision','pass':True})
 
                 # option 2) COD criteria is met but there is some divergence 
                 else:
                     prec_msg += [f"  {p} - Maybe, but some divergence found on median across sites (0.3  < COD <= 0.45). "
                                  "Could be real or a sign of imprecise data."]
                     
-                    prec_summary_df.append({'Pollutant':p,'Evaluation':'Precision','Pass':True})
+                    prec_summary_df.append({'pollutant':p,'evaluation':'Precision','pass':True})
 
             # option 3) COD criteria is not met
             else:
                 prec_msg += [f"  {p} - No, data are not precise (COD>={metric_criteria['COD'][1]})."]
                 
-                prec_summary_df.append({'Pollutant':p,'Evaluation':'Precision','Pass':False})
+                prec_summary_df.append({'pollutant':p,'evaluation':'Precision','pass':False})
             
             # Add median and range of eval comparison distances for pollutants that were outside of set eval_comp_dist
             if p in warning_dist_polls:
@@ -887,10 +887,10 @@ def _site_median_issues(df,metric_criteria,performance_summary):
     
     '''
     # Identify any sites per pollutant where network-level evaluation passed but site-median levels don't meet criteria (focused on R-squared and COD)
-    issue_sites = (df.pipe(_compare_to_metrics,metric_criteria,'Median Result')
-                   .merge(pd.DataFrame(performance_summary),on=['Pollutant','Evaluation'])
-                   .loc[lambda x: x['Metric'].isin(['R-squared','COD']) & ~x['Meets Criteria'] & x['Pass']]
-                   .groupby(['Site','Pollutant'])['Metric'].apply(list)
+    issue_sites = (df.pipe(_compare_to_metrics,metric_criteria,'median_result')
+                   .merge(pd.DataFrame(performance_summary),on=['pollutant','evaluation'])
+                   .loc[lambda x: x['metric'].isin(['R-squared','COD']) & ~x['meets_criteria'] & x['pass']]
+                   .groupby(['site','pollutant'])['metric'].apply(list)
                    .reset_index())
     # List out issue sites in summary text file
     if not issue_sites.empty:
@@ -898,9 +898,9 @@ def _site_median_issues(df,metric_criteria,performance_summary):
                      'network-level criteria are met. Recommend review - there may be issues with siting, instrumentation, '
                      'data processing, or influence from real local sources.']
         for _,row in issue_sites.iterrows():
-            issue_pollutant = row['Pollutant']
-            issue_site = row['Site']
-            issue_metrics = ', '.join(row['Metric'])
+            issue_pollutant = row['pollutant']
+            issue_site = row['site']
+            issue_metrics = ', '.join(row['metric'])
             issue_msg += [f"  {issue_pollutant} at {issue_site} ({issue_metrics})"]
         issue_msg += ['Review further detail in Site Median Evaluation Results table']
     else:
@@ -920,14 +920,8 @@ def _write_audit_output_msg_file(msg_lists,output_file_path):
         combined_msg += msg
     combined_msg = '\n\n'.join(combined_msg)
     
-    summary_text_file = Path(output_file_path,'Performance Evaluation Summary.txt')
+    summary_text_file = Path(output_file_path,'performance_evaluation_summary.txt')
     with open(summary_text_file, 'w', encoding='utf-8') as f:
         print(combined_msg,file=f) # write msg file
         
     return summary_text_file
-        
-         
-        
-    
-
-
