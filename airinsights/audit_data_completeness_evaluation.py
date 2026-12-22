@@ -270,7 +270,7 @@ def plot_completeness(
     if output_file_path:
         for name, fig in figs.items():
             fig.savefig(
-                Path(output_file_path, f" {name}.png"),
+                Path(output_file_path, f"{name}.png"),
                 dpi=300,
             )
         print(
@@ -680,7 +680,7 @@ def _grouped_plotting(
         plt.legend(handles=legend, loc="center left", bbox_to_anchor=(1, 0.5))
         plt.title(title + f"\n{title_period}", fontsize=16)
         plt.tight_layout()
-        name_snakecase = (title + " " + title_period).strip().lower().replace(" ", "_")
+        name_snakecase = (title + " " + title_period).strip().lower().replace(" ", "_").replace("/", "_")
         figs[name_snakecase] = fig
 
         # Move on to next group for plotting
