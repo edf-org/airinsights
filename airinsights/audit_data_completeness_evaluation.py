@@ -92,6 +92,9 @@ def audit_completeness(
     # Check time resolution of measurements and exclude data that is not exactly hourly
     hr_df = _validate_hourly(input_data, config_dict)
 
+    if output_file_path is not None and not Path(output_file_path).exists():
+            raise ValueError('Provided output_file_path does not exist.')
+    
     # Flag issues with completeness threshold or data length
     _validate_inputs(hr_df, config_dict, comp_threshold)
 
@@ -189,6 +192,10 @@ def plot_completeness(
             Time series of network-wide daily completeness per pollutant to review finer scale
             changes over time.
     """
+    
+    if output_file_path is not None and not Path(output_file_path).exists():
+            raise ValueError('Provided output_file_path does not exist.')
+    
     # Create site-specific data completeness heatmaps
 
     figs = {}
@@ -351,7 +358,7 @@ def summarize_completeness(
     intro_attention_msg_list = [
         textwrap.fill(
             "IMPORTANT: Before proceeding with analysis, also review data use guidance "
-            "from the audit_performance_evaluation() tool for bias and precision information.",
+            "from the audit_performance() tool for bias and precision information.",
             width=100,
         )
     ]
