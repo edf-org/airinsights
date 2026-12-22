@@ -1,0 +1,12 @@
+local_tz: Etc/GMT+3
+timestamp_col: datetime
+timestamp_format: '%Y-%m-%d %H:%M:%S UTC'
+timestamp_tz: GMT
+site_col: site_name
+lat_col: lat
+lon_col: lon
+pollutant_map:
+  PM2_5:
+    name: pm25
+    unit: ug/m3
+value_col: Value
