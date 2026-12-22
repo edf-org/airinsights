@@ -22,7 +22,7 @@ maintainers = [
 description = "A suite of open-source analysis tools that turn complex air quality datasets into localized insights to drive targeted clean-air actions."
 readme = "README.md"
 license = "Apache-2.0"
-license-files = ["LICENSE.txt"]
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -45,7 +45,12 @@ dependencies = [
     "rioxarray >= 0.23.0",
     "rasterio >= 1.5.0",
     "shapely >= 2.2.0",
-    "scikit-learn >= 1.8.0"
+    "scikit-learn >= 1.8.0",
+    "matplotlib >= 3.11.2",
+    "plotly >= 7.1.0",
+    "pyproj >= 3.8.0",
+    "scipy >= 1.18.1",
+    "seaborn >= 0.13.2"
 ]
 
 [project.optional-dependencies]
