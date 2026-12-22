@@ -15,7 +15,7 @@
 import numpy as np
 import pandas as pd
 
-from airinsights.helpers import STANDARD_UNITS, _validate_hourly
+from airinsights.helpers import STANDARD_UNITS
 
 # -- Default QC thresholds for audit_data_flagging()
 # Range - invalid
