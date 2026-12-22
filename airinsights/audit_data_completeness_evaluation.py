@@ -122,21 +122,6 @@ def audit_completeness(
     )
     month_df["month_year"] = month_df[config_dict["timestamp_col"]].dt.strftime("%m/%Y")
 
-    # # Rename and subset columns
-    # annual_df = annual_df.rename(
-    #     columns={
-    #         config_dict["value_col"]: "complete_annual_average",
-    #     }
-    # )
-    # annual_df = annual_df[
-    #     [
-    #         config_dict["site_col"],
-    #         config_dict["pollutant_col"],
-    #         "Annual_Period",
-    #         "Complete_Annual_Average",
-    #     ]
-    # ]
-
     summarize_completeness(
         day_df,
         month_df,
@@ -811,8 +796,7 @@ def _generate_daily_comp_visual(day_df, config_dict, output_file_path, avg_perio
     plt.suptitle(title, fontsize=16, y=0.98)
     plt.title("(% of sites with complete data)", fontsize=12)
     plt.tight_layout()
-    plt.savefig(Path(output_file_path, title + " Time Series.png"), dpi=300)
-    snake_case_title = title.strip().lower().replace(" ", "_")
+    snake_case_title = title.strip().lower().replace(" ", "_") + '_time_series'
     return {snake_case_title: fig}
 
 
