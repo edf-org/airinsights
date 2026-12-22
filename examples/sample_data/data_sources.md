@@ -20,11 +20,11 @@
 - **Description**: Data from 100 low-cost black carbon monitors in West Oakland, California, United States
 - **Time period**: May 19 - August 26, 2017
 - **Pollutants**: Black Carbon
-- **Source**: 
+- **Source**: Data described in Julien J. Caubel, Troy E. Cados, Chelsea V. Preble, Thomas W. Kirchstetter; A Distributed Network of 100 Black Carbon Sensors for 100 Days of Air Quality Monitoring in West Oakland, California. Environ. Sci. Technol. 2 July 2019; 53 (13): 7564–7573. https://doi.org/10.1021/acs.est.9b00282; data set accessible via [OpenAQ](https://explore.openaq.org/)
 
 ### `rio_sensor_and_reference_openaq_09_2025_to_08_2026.csv`
 
 - **Description**: Air sensor and reference data from Rio de Janeiro, Brazil
 - **Time period**: September 2025 - August 2026
 - **Pollutants**: PM2.5
-- **Source**: Rio City Hall data via [OpenAQ](https://explore.openaq.org/)
+- **Source**: Rio City Hall, Secretaria Municipal de Meio Ambiente e Clima (SMAC); data via [OpenAQ](https://explore.openaq.org/)
