@@ -13,7 +13,6 @@
 # limitations under the License.
 
 import datetime
-import os
 import textwrap
 import warnings
 from pathlib import Path
@@ -123,21 +122,6 @@ def audit_completeness(
     )
     month_df["month_year"] = month_df[config_dict["timestamp_col"]].dt.strftime("%m/%Y")
 
-    # Rename and subset columns
-    annual_df = annual_df.rename(
-        columns={
-            config_dict["value_col"]: "complete_annual_average",
-        }
-    )
-    annual_df = annual_df[
-        [
-            config_dict["site_col"],
-            config_dict["pollutant_col"],
-            "Annual_Period",
-            "Complete_Annual_Average",
-        ]
-    ]
-
     summarize_completeness(
         day_df,
         month_df,
@@ -224,18 +208,18 @@ def plot_completeness(
             p,
             month_dfp,
             config_dict,
+            "month_year", 
             comp_threshold,
-            avg_period="Monthly",
-            output_file_path=output_file_path,
+            avg_period="Monthly"
         )
 
         annual_heatmap_by_site = _generate_site_heatmap(
             p,
             annual_dfp,
             config_dict,
+            "annual_period", 
             comp_threshold,
-            avg_period="Annual",
-            output_file_path=output_file_path,
+            avg_period="Annual"
         )
 
         figs = figs | monthly_heatmap_by_site | annual_heatmap_by_site
@@ -254,17 +238,17 @@ def plot_completeness(
             month_df,
             config_dict,
             comp_threshold,
+            "month_year", 
             network_size,
             avg_period="Monthly",
-            output_file_path=output_file_path,
         )
         annual_network_heatmap = _generate_network_heatmap(
             annual_df,
             config_dict,
             comp_threshold,
+            "annual_period",
             network_size,
             avg_period="Annual",
-            output_file_path=output_file_path,
         )
 
         figs = figs | monthly_network_heatmap | annual_network_heatmap
@@ -295,7 +279,7 @@ def plot_completeness(
         )
 
     # close all plotting devices
-    for _, fig in figs.items:
+    for fig in figs.values():
         plt.close(fig)
 
     return figs
@@ -355,7 +339,7 @@ def summarize_completeness(
 
         # Generate data analysis guidance based on annual completeness
         guidance_msg_list += _create_annual_data_completeness_msg(
-            p, pollutant_df, config_dict, comp_threshold, network_size
+            p, pollutant_df, config_dict, "annual_period" ,comp_threshold, network_size
         )
 
     # Review daily network completeness for any major issues and add to output guidance text
@@ -513,22 +497,23 @@ def _generate_site_heatmap(
 
 
 def _generate_network_heatmap(
-    df, config_dict, comp_threshold, network_size_dict, avg_period
+    df, config_dict, comp_threshold, label_col_name, network_size_dict, avg_period
 ):
     """
-    df should be the output from _daily_comp, _month_comp, _annual_comp WITH a 'Formatted_Name'
+    df should be the output from _daily_comp, _month_comp, _annual_comp WITH a 
+    string column to be used for time-axes labels 
     network_size_dict is a dictionary
     avg_period = Monthly, Annual, etc. string (for plot titles and file names)
     """
 
     # Compute network-level completeness per pollutant
     col_order = df.sort_values(by=config_dict["timestamp_col"])[
-        "Formatted_Name"
+        label_col_name
     ].unique()
     # need to sort values, because df is grouped by
     # site,date which can cause order issues if certain sites came online later
     df_network = (
-        df.groupby(["Formatted_Name", config_dict["pollutant_col"]])
+        df.groupby([label_col_name, config_dict["pollutant_col"]])
         .agg(Complete_Site_Count=(config_dict["value_col"], "count"))
         .reset_index()
         .assign(
@@ -550,13 +535,13 @@ def _generate_network_heatmap(
     # Pivot dataframe for heatmap (retain same column order as in long format)
     df_network_pv = df_network.pivot(
         index="Pollutant_Site_Count",
-        columns="Formatted_Name",
+        columns=label_col_name,
         values="Network_Category",
     )[col_order].fillna(0)
     # Create pivoted dataframe to annotate heatmap cells with actual network %s
     df_network_annot = df_network.pivot(
         index="Pollutant_Site_Count",
-        columns="Formatted_Name",
+        columns=label_col_name,
         values="Network_Fraction",
     )[col_order].fillna(0)
 
@@ -729,7 +714,7 @@ def _generate_daily_comp_visual(day_df, config_dict, output_file_path, avg_perio
         network_completeness_by_day_and_pollutant.pivot(
             index=config_dict["timestamp_col"],
             columns=config_dict["pollutant_col"],
-            values="Network_Perct",
+            values="percent_of_network_sites_complete",
         )
     )
 
@@ -811,8 +796,7 @@ def _generate_daily_comp_visual(day_df, config_dict, output_file_path, avg_perio
     plt.suptitle(title, fontsize=16, y=0.98)
     plt.title("(% of sites with complete data)", fontsize=12)
     plt.tight_layout()
-    plt.savefig(Path(output_file_path, title + " Time Series.png"), dpi=300)
-    snake_case_title = title.strip().lower().replace(" ", "_")
+    snake_case_title = title.strip().lower().replace(" ", "_") + '_time_series'
     return {snake_case_title: fig}
 
 
@@ -853,67 +837,39 @@ def _assign_network_category(d):
 
 # -- Provide data use guidance based on annual data completeness per annual_period
 def _create_annual_data_completeness_msg(
-    p, pollutant_df, config_dict, comp_threshold, network_size
+    p, pollutant_df, config_dict, label_col_name, comp_threshold, network_size
 ):
     """
     pollutant_df should be annual_data completeness summary for pollutant p
     """
 
-    # TODO: technical debt lives here: copy-pasted below code from _generate_site_heatmap
-    # Compute network-level completeness per pollutant
-    col_order = pollutant_df.sort_values(by=config_dict["timestamp_col"])[
-        "Formatted_Name"
-    ].unique()
-    # need to sort values, because df is grouped by
-    # site,date which can cause order issues if certain sites came online later
-    df_network = (
-        pollutant_df.groupby(["Formatted_Name", config_dict["pollutant_col"]])
-        .agg(Complete_Site_Count=(config_dict["value_col"], "count"))
-        .reset_index()
-        .assign(
-            Total_Site_Count=lambda d: d[config_dict["pollutant_col"]].map(
-                network_size
-            ),
-            Network_Fraction=lambda d: d["Complete_Site_Count"] / d["Total_Site_Count"],
-            Network_Category=lambda d: d["Network_Fraction"].apply(
-                _assign_network_category
-            ),
-            Pollutant_Site_Count=lambda d: (
-                d[config_dict["pollutant_col"]]
-                + " ("
-                + d["Total_Site_Count"].astype(str)
-                + " sites)"
-            ),
-        )
-    )  # used for network heatmap y axis label
-
-    # Pivot dataframe for heatmap (retain same column order as in long format)
-    df_network_pv = df_network.pivot(
-        index="Pollutant_Site_Count",
-        columns="Formatted_Name",
-        values="Network_Category",
-    )[col_order].fillna(0)
-
     # Start guidance message list
     msg_list = [f"{p} annual data completeness summary:"]
 
-    # Loop through annual period completeness and provide data use guidance for seasonal analysis
-    years = df_network_pv.columns
-    for year in years:
-        # Provide both the # and list of complete sites per period in text
-        comp_p_sites = df_network_pv[df_network_pv[year] == 1].index.tolist()
-        total_p_sites = network_size[p]
+    for year, year_df in pollutant_df.groupby(label_col_name):
 
-        if len(comp_p_sites) >= 1:
-            msg_list += [
-                f"- {year}: {len(comp_p_sites)} out of {total_p_sites} site(s) in your network have complete {p} data for this year"
-            ]
-            msg_list += [f"Complete sites: {', '.join(comp_p_sites)}"]
+        complete_sites = year_df.loc[
+            year_df[config_dict["value_col"]].notna(),
+            config_dict["site_col"]
+        ].unique()
+
+        total_sites = network_size[p]
+
+        if len(complete_sites) >= 1:
+            msg_list.append(
+                f"- {year}: {len(complete_sites)} out of {total_sites} site(s) in your network have complete {p} data for this year"
+            )
+
+            msg_list.append(
+                f"Complete sites: {', '.join(map(str, complete_sites))}"
+            )
+
         else:
-            msg_list += [
-                f"- {year} - no sites meet the data completeness threshold ({comp_threshold}%)."
-            ]
-
+            msg_list.append(
+                f"- {year}: No sites meet the data completeness "
+                f"threshold ({comp_threshold}%)."
+            )
+    
         # If end of annual period is in the future, add note to end of guidance.
         if pd.to_datetime(year.split("-")[-1]) > datetime.datetime.now():
             msg_list += ["Note: the end of this period is in the future."]
@@ -956,14 +912,14 @@ def _review_daily_comp_for_issues(day_df, config_dict, network_size):
     msg_list = []
     # -- Issue Check #1 - Check for pollutants with high data completeness variability (CV >= 30%)
     cv = round(
-        daily_comp_summary.groupby(config_dict["pollutant_col"])["Network_Perct"].std()
+        daily_comp_summary.groupby(config_dict["pollutant_col"])["percent_of_network_sites_complete"].std()
         / daily_comp_summary.groupby(config_dict["pollutant_col"])[
-            "Network_Perct"
+            "percent_of_network_sites_complete"
         ].mean(),
         2,
     )
     cv_check = (
-        cv[cv >= 0.30].reset_index().rename(columns={"Network_Perct": "Network_CV"})
+        cv[cv >= 0.30].reset_index().rename(columns={"percent_of_network_sites_complete": "Network_CV"})
     )
     # Add any pollutants with high completeness variability to msg_list with data review guidance
     if not cv_check.empty:
@@ -985,7 +941,7 @@ def _review_daily_comp_for_issues(day_df, config_dict, network_size):
         ]
 
     # -- Issue Check #2a - For each pollutant, check for days where no sites in the network were complete
-    zero_check = daily_comp_summary[daily_comp_summary["Network_Perct"] == 0]
+    zero_check = daily_comp_summary[daily_comp_summary["percent_of_network_sites_complete"] == 0]
     # Add pollutants that had network-wide incomplete data and cumulative # of days when
     # this occurred to msg_list with data review guidance
     if not zero_check.empty:
@@ -994,7 +950,7 @@ def _review_daily_comp_for_issues(day_df, config_dict, network_size):
         ]
         zero_count = (
             zero_check.groupby(config_dict["pollutant_col"])
-            .agg(Day_Count=("Network_Perct", "count"))
+            .agg(Day_Count=("percent_of_network_sites_complete", "count"))
             .reset_index()
         )
         for __, row in zero_count.iterrows():
@@ -1007,7 +963,7 @@ def _review_daily_comp_for_issues(day_df, config_dict, network_size):
         n_pol = daily_comp_summary[config_dict["pollutant_col"]].nunique()
         if n_pol > 1:
             zero_all_check = zero_check.groupby(config_dict["timestamp_col"])[
-                "Network_Perct"
+                "percent_of_network_sites_complete"
             ].count()
             zero_all_count = zero_all_check[zero_all_check == n_pol].reset_index()
 

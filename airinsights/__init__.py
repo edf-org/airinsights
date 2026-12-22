@@ -26,5 +26,5 @@ from .anomalous_sites import anomalous_sites
 from .source_area import source_area
 from .audit_helpers import default_range_thresholds, default_roc_thresholds, default_sticking_hrs_thresholds, common_error_codes
 from .audit_performance_evaluation import audit_performance_evaluation,plot_performance
-from .audit_data_completeness_evaluation import audit_data_completeness_evaluation
+from .audit_data_completeness_evaluation import audit_completeness
 from .audit_data_flagging import audit_data_flagging, plot_flagged
