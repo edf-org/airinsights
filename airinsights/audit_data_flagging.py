@@ -22,7 +22,7 @@ from pathlib import Path
 from airinsights.helpers import _validate_hourly
 from airinsights.audit_helpers import common_error_codes, unrealistic_pollutant_comparisons,_unit_conversions,_convert_thresholds
 
-def audit_data_flagging(input_data : pd.DataFrame,
+def audit_flagging(input_data : pd.DataFrame,
                     config_dict : dict,
                     range_thresholds : dict = {}, 
                     roc_thresholds : dict = {},
@@ -282,12 +282,12 @@ def plot_flagged(flagged_df : pd.DataFrame,
                  config_dict : dict,
                  output_file_path : str = None):
     """Plots interactive time series of flagged data (Suspect and Invalid) for each site,
-    pollutant pair in the flagged_df returned from audit_data_flagging().
+    pollutant pair in the flagged_df returned from audit_flagging().
     
     Parameters
     ----------
     flagged_df : pd.DataFrame
-        The flagged_df returned by audit_data_flagging() (needs QC_Flag, Flagging_Reason, and Raw_Value columns).
+        The flagged_df returned by audit_flagging() (needs QC_Flag, Flagging_Reason, and Raw_Value columns).
     
     config_dict : dict
         A dictionary containing input_data parameters that was read using one of the helpers.read_aqdata_[x] routines.
@@ -364,7 +364,7 @@ def plot_flagged(flagged_df : pd.DataFrame,
     
     return figs
 
-#-- Internal functions used by audit_data_flagging()
+#-- Internal functions used by audit_flagging()
 
 def _validate_thresholds(thresholds_default_map,config_dict):
     

@@ -17,7 +17,7 @@ import pandas as pd
 
 from airinsights.helpers import STANDARD_UNITS
 
-# -- Default QC thresholds for audit_data_flagging()
+# -- Default QC thresholds for audit_flagging()
 # Range - invalid
 default_range_thresholds = {
     "BC": {"min": -400, "max": 500000},
@@ -64,7 +64,7 @@ default_sticking_hrs_thresholds = {
 # Unrealistic pollutant comparisons, unr_ps: list of [x,y]  where unrealistic pollutant check is for x > y, 
 # and Flagging_Reason code needs to match order of [x,y]}
 # Note: this does not include unrealistic pollutant behavior for O3 which is defined separately 
-# in the audit_data_flagging code documentation
+# in the audit_flagging code documentation
 unrealistic_pollutant_comparisons = {
     "unr_ps": [["PM2_5", "PM10"], ["NO2", "NOx"], ["NO", "NOx"]],
     "flagging_reason": ["UP", "U2", "UN"],

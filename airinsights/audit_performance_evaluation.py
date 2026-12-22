@@ -27,7 +27,7 @@ import matplotlib.patches as patches
 from airinsights.audit_helpers import _daily_comp, performance_metric_criteria
 
 
-def audit_performance_evaluation(input_data : pd.DataFrame,
+def audit_performance(input_data : pd.DataFrame,
                     config_dict : dict,
                     eval_comp_dist_km : int | float = 1.5,
                     regulatory_sites : list = [],
